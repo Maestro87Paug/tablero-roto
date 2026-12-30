@@ -3623,6 +3623,11 @@ function start(data) {
 window.claude?.hot?.snapshot(() => lesson ? lesson.kept : ({run, G}));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start);
 else start(window.claude?.hot?.data ?? {});
+
+/* On the web, sw.js keeps a copy of the game on the device. A local file needs none. */
+try {
+  if (location.protocol.startsWith("http")) navigator.serviceWorker?.register("sw.js").catch(() => {});
+} catch (e) {}
 </script>
 </body>
 </html>
