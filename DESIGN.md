@@ -15,7 +15,7 @@ Recreativa antigua en pixel art, en vertical u horizontal. Referencia de estilo:
 - Carril rosa para gambitos, crema para la reserva y crema con borde azul para los trucos; hueco vacío = punto.
 - En horizontal, gambitos y reserva son columnas a los lados del tablero. En un móvil sujetado al revés de lo elegido, el juego entero gira 90°.
 - Iconos y piezas: sprites con contorno de 1px generados en un canvas, escalados sin suavizado.
-- Tipografía Pixelify Sans, con ligaduras desactivadas.
+- Tipografía Pixelify Sans incluida en el archivo (solo el alfabeto latino), con ligaduras desactivadas.
 
 ## Movimiento y espectáculo
 - Portada con letras de colores que ondean y piezas saltando.

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Tablero Roto</title>
-<meta name="claude:search" content="Tablero Roto es un roguelike de ajedrez para móvil con pixel art, en vertical u horizontal: el rival enseña con flechas su próxima jugada, el tablero se derrumba y entre combates compras gambitos, piezas, casillas y trucos, o pruebas suerte en la tragaperras. Tres fases, cada una con un jefe.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
+<meta name="claude:search" content="Tablero Roto es un roguelike de ajedrez para móvil con pixel art, en vertical u horizontal: el rival enseña con flechas su próxima jugada, el tablero se derrumba y entre combates compras gambitos, piezas, casillas y trucos, o pruebas suerte en la tragaperras. Cinco fases, cada una con un jefe, y seis rangos de dificultad.">
 <style>
+  /* Pixelify Sans, inside the file so the game looks the same offline. Copyright 2021 The Pixelify Sans Project Authors, SIL Open Font License 1.1 (see LICENCIA-LETRA.txt). */
+  @font-face{font-family:"Pixelify Sans";font-weight:400 700;src:url(data:font/woff2;base64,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) format("woff2")}
   :root{--ink:#160c18;--cream:#f8e9bd;--cream2:#fff6da;--rose:#8d4852;--rose2:#733844;--rose3:#54283a;--sq-light:#f0d9a8;--sq-dark:#9d5559;--gold:#f4b740;--green:#3f8a4f;--blue:#465f98;--red:#e8443f;--blotch:#5c1650;--night:#130e20}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overscroll-behavior:none}
@@ -156,6 +156,8 @@
   .choices{display:flex;gap:10px;justify-content:center}
   .choices button{flex:1;min-height:38px;font-size:13px;padding:0 2px}
   .screenpick{padding-top:10px}
+  .saved{align-self:center;min-width:60%;padding:7px 14px;font-size:14px;line-height:1.3}
+  .warn{color:var(--gold);font-weight:700}
 
   /* Landscape: reserve and gambits become side columns. */
   .wide #app{max-width:920px;display:grid;grid-template-columns:132px 52px minmax(0,1fr) 52px 100px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head res area gam tray" "msg res area gam tray";gap:6px 8px;padding:9px 10px}
@@ -313,7 +315,64 @@
   .wide .logo span{font-size:50px}
   .wide .parade img{width:36px}
 
-  @media (prefers-reduced-motion:reduce){body{animation:none}#rays,#motes{display:none}.banner{animation:none!important}}
+  /* Four round buttons share the header with the name. */
+  #stage:not(.wide) header{gap:7px}
+  #stage:not(.wide) header button{width:33px}
+  .wide #app{grid-template-columns:152px 52px minmax(0,1fr) 52px 100px}
+  .wide header{gap:9px 7px}
+  .wide header button{width:auto;flex:1 1 0}
+  .choices .tune{flex:0 0 48px;display:flex;align-items:center;justify-content:center;padding:0}
+  .tune img{width:22px}
+  .foot{align-self:center;width:100%;max-width:300px}
+  .foot .big{flex:1;min-width:0;height:46px;font-size:19px}
+
+  .crownpick{position:absolute;z-index:32;display:flex;justify-content:center;padding:3px 6px;animation:popin .22s cubic-bezier(.3,1.6,.5,1)}
+  .crownpick .slot{flex:none;align-items:center}
+  .crownpick .slot img{width:82%;margin:0}
+  .crownpick .slot:active{background:rgba(244,183,64,.55)}
+
+  /* Ranks, collection, graveyard and achievements. */
+  .item.piecef>img,.yard .item>img{width:38px}
+  .yard .item{background:#3b3560}
+  .troop{flex-wrap:nowrap;background:var(--cream);border:3px solid var(--rose);border-radius:9px;box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink);padding:0 4px;gap:0;min-height:44px}
+  .troop .slot{flex:0 1 42px;min-width:0;border:0;height:40px}
+  .troop .slot img{animation:none;width:32px;max-width:100%}
+  .pair{align-self:center;width:100%;max-width:330px}
+  .pair button{min-height:44px;font-size:16px;font-weight:700}
+  .screenpick .choices button{min-height:36px}
+  .rank{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;font-size:13px;line-height:1.2;min-height:62px}
+  .rank img{width:34px;flex:none}
+  .rank b{display:block;font-size:17px}
+  .col>.sign+.rank{padding-top:20px}
+  .tip{font-size:13px;text-shadow:0 2px 0 var(--ink)}
+  .wheel{flex-wrap:nowrap;padding:8px 0 4px}
+  .wheel .reel{width:62px;height:68px}
+  .wheel .reel img{width:46px}
+  .wheel.spinning .reel:first-child img{animation:none}
+  .tabs{gap:6px;flex-wrap:wrap}
+  .tabs button{flex:1 1 29%;min-height:34px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:9px;padding:6px 5px 9px;overflow-y:auto;background:var(--rose2);border-radius:9px}
+  .find{height:48px;display:flex;align-items:center;justify-content:center;position:relative;padding:0;min-width:0}
+  .find>img{width:30px}
+  .find.shut{background:var(--rose3)!important}
+  .find.shut>img{width:22px;opacity:.75}
+  .find.tilef{background:#2f9fb8}.find.trickf{background:#27a35a}
+  .find.sel{outline:3px solid #fff;outline-offset:2px}
+  .grid.lairs{grid-template-columns:repeat(2,1fr)}
+  .find.lair{height:58px;background:#2a1a3e;overflow:hidden}
+  .find canvas{width:96px;height:52px;image-rendering:pixelated}
+  .find .won{position:absolute;right:3px;bottom:3px;width:18px}
+  .toast{position:absolute;left:50%;top:10px;display:flex;align-items:center;gap:10px;width:max-content;max-width:92%;padding:7px 14px;background:var(--cream);color:var(--ink);border:3px solid var(--gold);border-radius:9px;box-shadow:0 0 0 2px var(--ink),0 5px 0 2px var(--ink);font-size:13px;line-height:1.2;animation:toast 2.6s cubic-bezier(.3,1.4,.5,1) both}
+  .toast img{width:30px}
+  .toast b{display:block;font-size:16px}
+  @keyframes toast{0%,100%{transform:translate(-50%,-140%)}10%,90%{transform:translate(-50%,0)}}
+  #go small{font-size:13px;white-space:nowrap}
+  #go img{width:13px;vertical-align:-1px}
+  .wide .rank{font-size:12px;min-height:54px;padding:5px 9px}
+  .wide .col>.sign+.rank{padding-top:18px}
+  .wide .wheel .reel{width:54px;height:58px}
+
+  @media (prefers-reduced-motion:reduce){.toast{transform:translate(-50%,0)}body{animation:none}#rays,#motes{display:none}.banner{animation:none!important}}
   /* The idle delay set on each piece must not skip the one-off animations. */
   .piece.hop img,.piece.sel img,.piece.ko img{animation-delay:0s!important}
   .piece.arrive img{animation-delay:var(--wait,0s)!important}
@@ -326,10 +385,11 @@
 <div id="sky"><div id="rays"></div><div id="motes"></div></div>
 <div id="app">
   <header>
-    <button id="help" aria-label="Cómo se juega">?</button>
+    <button id="menu" aria-label="Menú: guardar, salir y ayuda"></button>
     <div id="title" class="plate"><b id="name"></b><span class="sub"><span id="stageNo"></span><span id="hearts"></span></span></div>
     <button id="rotate"></button>
-    <button id="mute" aria-label="Sonido"></button>
+    <button id="tune"></button>
+    <button id="mute"></button>
     <div id="coins" class="plate"></div>
   </header>
   <div id="gambits" class="rail" aria-label="Gambitos"></div>
@@ -352,7 +412,7 @@
 const NAMES = {P: "Peón", N: "Caballo", B: "Alfil", R: "Torre", Q: "Dama", K: "Rey"};
 const VALUE = {P: 1, N: 3, B: 3, R: 5, Q: 9, K: 4};
 const COIN = {P: 1, N: 2, B: 2, R: 3, Q: 5, K: 3};
-const PIECE_PRICE = {P: 3, N: 6, B: 6, R: 8, Q: 13};
+const PIECE_PRICE = {P: 3, N: 6, B: 6, R: 8, Q: 13, K: 5};
 const GAMBITS = {
   botin:      {n: "Botín del borde", r: "common", p: 4,  d: "Capturar una pieza en el borde da +2 monedas."},
   veterano:   {n: "Peón veterano",   r: "common", p: 4,  d: "Un peón que ya ha capturado puede retroceder."},
@@ -368,14 +428,67 @@ const GAMBITS = {
   pertiga:    {n: "Pértiga",         r: "rare",   p: 7,  d: "Tus torres, alfiles y damas saltan por encima de los huecos."},
   ultima:     {n: "Última en pie",   r: "epic",   p: 10, d: "Si solo te queda una pieza, se mueve también como una dama."},
   relevo:     {n: "Relevo",          r: "epic",   p: 10, d: "La primera pieza que pierdas en cada combate vuelve a la reserva."},
-  trueno:     {n: "Trueno",          r: "epic",   p: 10, d: "Al capturar con un peón, vuelves a jugar."}
+  trueno:     {n: "Trueno",          r: "epic",   p: 10, d: "Al capturar con un peón, vuelves a jugar."},
+  alarde:     {n: "Alarde",          r: "common", p: 5,  d: "Ganar un combate en menos de 12 turnos da +5 monedas."},
+  refuerzos:  {n: "Refuerzos",       r: "common", p: 4,  d: "Desplegar una pieza da +2 monedas."},
+  vigia:      {n: "Vigía",           r: "common", p: 5,  d: "Cada torre tuya en la mesa da +2 monedas al empezar el combate."},
+  diezmo:     {n: "Diezmo",          r: "common", p: 4,  d: "Cada alfil tuyo en la mesa da +2 monedas al empezar el combate."},
+  orgullo:    {n: "Orgullo herido",  r: "common", p: 5,  d: "Si te capturan una dama, recibes dos peones fantasma en la reserva."},
+  herradura:  {n: "Herradura",       r: "common", p: 4,  d: "Si te capturan un caballo, +4 monedas."},
+  regateo:    {n: "Regateo",         r: "common", p: 6,  d: "Todo lo que compras en la tienda cuesta un 20% menos."},
+  tratante:   {n: "Tratante",        r: "common", p: 5,  d: "Vendes piezas y gambitos por su precio entero."},
+  hucha:      {n: "Hucha",           r: "common", p: 4,  d: "Su precio de venta sube +2 con cada combate ganado."},
+  traspie:    {n: "Traspié",         r: "common", p: 5,  d: "1 de cada 8 turnos, el rival resbala y no juega."},
+  trampero:   {n: "Trampero",        r: "common", p: 4,  d: "Cada rival que cae en un cepo da +4 monedas."},
+  horquilla:  {n: "Horquilla",       r: "rare",   p: 7,  d: "La primera vez que tu caballo amenaza a dos rivales en cada combate, vuelves a jugar."},
+  rana:       {n: "Salto de rana",   r: "rare",   p: 7,  d: "Al desplegar, la mitad de las veces no gastas turno."},
+  guardia:    {n: "Guardia real",    r: "rare",   p: 7,  d: "Al empezar, las piezas que están junto a tu rey reciben armadura."},
+  emboscada:  {n: "Emboscada",       r: "rare",   p: 7,  d: "La primera captura de tu alfil en cada combate te da otro turno."},
+  asedio:     {n: "Asedio",          r: "rare",   p: 8,  d: "Si tu torre captura una pieza que está sola, vuelves a jugar."},
+  semillero:  {n: "Semillero",       r: "rare",   p: 6,  d: "Empiezas cada combate con un peón fantasma en la reserva."},
+  medium:     {n: "Médium",          r: "rare",   p: 8,  d: "Empiezas cada combate con la copia fantasma de una pieza tuya en la reserva."},
+  venganza:   {n: "Venganza",        r: "rare",   p: 6,  d: "Quien captura a un peón tuyo cae en un cepo y pierde un turno."},
+  baluarte:   {n: "Baluarte",        r: "rare",   p: 8,  d: "Tu torre puede dar además un paso en diagonal."},
+  corcel:     {n: "Corcel real",     r: "epic",   p: 11, d: "Tu caballo se mueve también como una torre."},
+  jinete:     {n: "Peón jinete",     r: "epic",   p: 10, d: "Tus peones saltan también como un caballo."},
+  anarquia:   {n: "Anarquía",        r: "epic",   p: 10, d: "Todas tus piezas pueden dar además un paso en cualquier dirección."},
+  corona:     {n: "Corona eterna",   r: "epic",   p: 10, d: "Un peón que corona y sobrevive al combate conserva su nueva pieza para siempre."},
+  arena:      {n: "Reloj de arena",  r: "epic",   p: 9,  d: "Cada 5 turnos, el rival no juega."},
+  paciencia:  {n: "Paciencia",       r: "epic",   p: 9,  d: "La primera vez que esperas en cada combate, corona tu peón más avanzado."},
+  cosecha:    {n: "Cosecha",         r: "common", p: 5,  d: "Al ganar, +2 monedas por cada peón tuyo que siga en la mesa."},
+  familia:    {n: "Familia real",    r: "common", p: 5,  d: "Al ganar, +3 monedas por cada pieza tuya que esté junto a tu rey."},
+  reservista: {n: "Reservistas",     r: "common", p: 5,  d: "Al empezar el combate, +2 monedas por cada pieza en la reserva."},
+  camada:     {n: "Camada",          r: "common", p: 5,  d: "Al comprar una pieza, la mitad de las veces viene un peón de regalo."},
+  chatarra:   {n: "Chatarra",        r: "common", p: 4,  d: "Romper la armadura de un rival da +3 monedas."},
+  minero:     {n: "Buscador de oro", r: "common", p: 5,  d: "En todos los combates hay un rival de oro, que da +4 monedas."},
+  siesta:     {n: "Siesta",          r: "common", p: 4,  d: "Esperar da +2 monedas, hasta 3 veces por combate."},
+  banquero:   {n: "Banquero",        r: "common", p: 6,  d: "El interés por ahorrar puede llegar a +10 monedas en vez de +5."},
+  sombras:    {n: "Entre sombras",   r: "common", p: 5,  d: "Cada captura en una casilla oscura da +2 monedas."},
+  herrero:    {n: "Herrero",         r: "rare",   p: 7,  d: "Tus torres empiezan cada combate con armadura."},
+  minas:      {n: "Campo de cepos",  r: "rare",   p: 7,  d: "Al empezar, aparecen dos cepos en el centro del tablero."},
+  capilla:    {n: "Capilla",         r: "rare",   p: 6,  d: "Al empezar, la casilla de cada alfil tuyo se vuelve bendita."},
+  chivo:      {n: "Chivo expiatorio", r: "rare",  p: 6,  d: "Si te capturan un alfil, recibes un caballo fantasma en la reserva."},
+  herencia:   {n: "Herencia",        r: "rare",   p: 6,  d: "Si te capturan un rey, recibes una torre fantasma en la reserva."},
+  relincho:   {n: "Relincho",        r: "rare",   p: 7,  d: "La primera captura de tu caballo en cada combate deja un caballo fantasma en la reserva."},
+  trofeo:     {n: "Trofeo",          r: "rare",   p: 8,  d: "La primera captura de tu dama en cada combate deja una copia fantasma de su presa en la reserva."},
+  tregua:     {n: "Tregua",          r: "rare",   p: 6,  d: "El derrumbe tarda 2 turnos más en empezar."},
+  jaque:      {n: "Jaque mate",      r: "rare",   p: 7,  d: "Al capturar un rey rival, vuelves a jugar."},
+  papal:      {n: "Sumo alfil",      r: "epic",   p: 11, d: "Tu alfil se mueve también como una torre."},
+  goliat:     {n: "Matagigantes",    r: "epic",   p: 9,  d: "La primera vez que capturas una pieza más valiosa que la tuya en cada combate, vuelves a jugar."},
+  jinetes:    {n: "Cabalgata final", r: "epic",   p: 10, d: "Al perder una pieza, recibes un caballo fantasma. Hasta 2 por combate."},
+  mellizos:   {n: "Mellizos",        r: "epic",   p: 10, d: "La primera pieza que despliegas en cada combate deja una copia fantasma en la reserva."},
+  aliento:    {n: "Segundo aliento", r: "epic",   p: 9,  d: "Si caes en un combate, no pierdes el corazón. Después este gambito se rompe."},
+  contactos:  {n: "Contactos",       r: "epic",   p: 8,  d: "La tienda solo te ofrece gambitos raros y legendarios."},
+  trucados:   {n: "Dados trucados",  r: "epic",   p: 8,  d: "Todo lo que depende de la suerte en tus gambitos ocurre el doble."}
 };
 const TILES = {
   oro:       {n: "Casilla de oro", p: 4, d: "La pieza que capture saliendo de aquí cobra el doble."},
   santuario: {n: "Santuario",      p: 5, d: "La pieza que llega aquí no puede ser capturada ese turno."},
   cepo:      {n: "Cepo",           p: 4, d: "El rival que caiga aquí no se mueve en el turno siguiente. Vale una vez por combate."},
-  bendita:   {n: "Casilla bendita", p: 5, d: "Si capturan tu pieza aquí, vuelve a la reserva."}
+  bendita:   {n: "Casilla bendita", p: 5, d: "Si capturan tu pieza aquí, vuelve a la reserva."},
+  espejo:    {n: "Espejo",        p: 6, d: "La primera pieza tuya que llega deja una copia fantasma en la reserva. Vale una vez por combate."}
 };
+const GHOST_TEXT = "Los fantasmas desaparecen al acabar el combate.";
 const CURSE_TEXT = "Casilla maldita: tu pieza que la pise se convierte en peón.";
 /* Tricks: one use each, and using one does not spend your turn. */
 const ITEMS = {
@@ -387,22 +500,50 @@ const BOSSES = {
   marea:     {n: "La Marea",     d: "Cada 3 turnos inunda tu fila más baja que siga seca."},
   carcelero: {n: "El Carcelero", d: "Tu reserva está encerrada: no puedes desplegar."},
   niebla:    {n: "La Niebla",    d: "Uno de cada dos turnos no ves sus flechas."},
-  maldito:   {n: "El Maldito",   d: "Siembra tres casillas malditas que convierten tus piezas en peones."}
+  maldito:   {n: "El Maldito",   d: "Siembra tres casillas malditas que convierten tus piezas en peones."},
+  urraca:    {n: "La Urraca",    d: "Cada vez que captura, te roba también una pieza de la reserva."},
+  telon:     {n: "El Telón",     d: "No ves sus piezas hasta que empieza el combate."},
+  medusa:    {n: "La Medusa",    d: "Cada turno vuelve de piedra a dos de sus piezas: no se pueden capturar."},
+  trilero:   {n: "El Trilero",   d: "Al empezar el combate baraja la posición de tus piezas."},
+  relojero:  {n: "El Relojero",  d: "Si te captura una pieza, pierdes tu siguiente turno."},
+  damero:    {n: "El Damero",    d: "Si capturas en una casilla oscura, esa casilla se agrieta."}
 };
-/* Three stages: two fights and a boss. */
+const FINAL = {n: "El Gran Roto"};
+/* Ranks: each one keeps the rules of those before it. */
+const TIERS = [
+  {n: "Peón",    p: "P", d: "Las reglas normales. En la tienda hay un cementerio para recuperar piezas."},
+  {n: "Torre",   p: "R", d: "La tienda cuesta un 20% más y esperar cuesta 1 moneda."},
+  {n: "Caballo", p: "N", d: "Pierdes el primer turno de cada combate, no se venden damas y el cementerio cierra."},
+  {n: "Alfil",   p: "B", d: "El derrumbe agrieta dos casillas a la vez y los intereses son la mitad."},
+  {n: "Dama",    p: "Q", d: "Cada combate trae un rival más."},
+  {n: "Rey",     p: "K", d: "Empiezas con 2 corazones y al final te espera un sexto jefe."}
+];
+/* Five stages: two fights and a boss. The last entry is only for the top rank. */
 const FIGHTS = [
   {n: "La avanzadilla", cols: 5, rows: 5, army: ["P", "P", "N"], actions: 1},
-  {n: "La guardia",     cols: 5, rows: 5, army: ["K", "B", "P", "P"], armor: ["K"], actions: 1},
-  {stageBoss: 0,        cols: 5, rows: 6, army: ["K", "N", "B", "P", "P"], armor: ["K"], actions: 1},
-  {n: "El torreón",     cols: 5, rows: 6, army: ["R", "N", "P", "P", "P"], armor: ["R"], actions: 2},
-  {n: "La caballería",  cols: 6, rows: 6, army: ["N", "N", "K", "P", "P"], armor: ["K"], actions: 2},
-  {stageBoss: 1,        cols: 6, rows: 7, army: ["K", "R", "N", "P", "P", "P"], armor: ["K"], actions: 2},
-  {n: "Las murallas",   cols: 6, rows: 7, army: ["R", "R", "B", "P", "P", "P"], armor: ["R"], actions: 2},
-  {n: "La corte",       cols: 6, rows: 7, army: ["Q", "K", "N", "P", "P", "P"], armor: ["K"], actions: 2},
-  {stageBoss: 2,        cols: 6, rows: 7, army: ["Q", "K", "R", "B", "P", "P", "P"], armor: ["K", "R"], actions: 2}
+  {n: "La guardia",     cols: 5, rows: 5, army: ["K", "B", "P", "P", "P"], armor: ["K"], actions: 1},
+  {stageBoss: 0,        cols: 5, rows: 6, army: ["K", "N", "B", "P", "P", "P"], armor: ["K"], actions: 2},
+  {n: "El torreón",     cols: 5, rows: 6, army: ["R", "N", "B", "P", "P", "P"], armor: ["R"], actions: 2},
+  {n: "La caballería",  cols: 6, rows: 6, army: ["N", "N", "N", "K", "P", "P", "P"], armor: ["K"], actions: 2},
+  {stageBoss: 1,        cols: 6, rows: 6, army: ["K", "R", "N", "B", "P", "P", "P"], armor: ["K", "R"], actions: 2},
+  {n: "La catedral",    cols: 6, rows: 6, army: ["B", "B", "R", "N", "P", "P", "P"], armor: ["R", "B"], actions: 2},
+  {n: "Las murallas",   cols: 6, rows: 7, army: ["R", "R", "B", "P", "P", "P", "P"], armor: ["R"], actions: 2},
+  {stageBoss: 2,        cols: 6, rows: 7, army: ["Q", "K", "R", "N", "P", "P", "P"], armor: ["K", "R"], actions: 2},
+  {n: "La estampida",   cols: 6, rows: 7, army: ["N", "N", "N", "N", "B", "P", "P", "P"], armor: ["B"], actions: 3},
+  {n: "La corte",       cols: 6, rows: 7, army: ["Q", "K", "N", "B", "P", "P", "P", "P"], armor: ["K"], actions: 3},
+  {stageBoss: 3,        cols: 6, rows: 7, army: ["Q", "K", "R", "B", "P", "P", "P", "P"], armor: ["K", "R"], actions: 3},
+  {n: "La fortaleza",   cols: 7, rows: 7, army: ["R", "R", "B", "B", "P", "P", "P", "P"], armor: ["R"], actions: 3},
+  {n: "La gran corte",  cols: 7, rows: 7, army: ["Q", "K", "R", "N", "N", "P", "P", "P", "P"], armor: ["Q", "K"], actions: 3},
+  {stageBoss: 4,        cols: 7, rows: 7, army: ["Q", "K", "R", "B", "N", "P", "P", "P", "P"], armor: ["Q", "K", "R"], actions: 3},
+  {stageBoss: 5,        cols: 7, rows: 7, army: ["Q", "Q", "K", "R", "B", "N", "P", "P", "P", "P"], armor: ["Q", "K"], actions: 3}
 ];
 const MAX_ARMY = 8, MAX_GAMBITS = 5, MAX_ITEMS = 2, MAX_TILES = 3, QUIET_LIMIT = 4;
-const BOARD_COST = {4: 7, 5: 11}, SPIN_COST = 3, PACK_COST = 6;
+const BOARD_COST = {4: 7, 5: 11, 6: 15}, SPIN_COST = 3, PACK_COST = 6, GRAVE_SIZE = 5, MIN_ARMY = 3;
+const PACKS = {
+  gambit: {n: "Sobre de gambitos", d: "Tres gambitos a elegir uno, con más opciones de raros y legendarios."},
+  piece:  {n: "Sobre de piezas",   d: "Tres piezas a elegir una."},
+  tile:   {n: "Sobre de casillas", d: "Tres casillas a elegir una."}
+};
 
 /* ===== rules ===== */
 const key = (x, y) => x + "," + y;
@@ -412,13 +553,21 @@ const at = (G, x, y) => G.pieces.find(p => p.x === x && p.y === y);
 const has = (G, id) => G.gambits.includes(id);
 const forward = side => side === "me" ? -1 : 1;
 const onBorder = (G, x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !inside(G, x + a, y + b));
-const fogged = G => G.boss === "niebla" && G.turn % 2 === 1;
+/* The hidden last boss plays by the rules of two others at once. */
+const bossIs = (G, id) => G.boss === id || !!(G.twins && G.twins.includes(id));
+const fogged = G => bossIs(G, "niebla") && G.turn % 2 === 1;
+const isDark = (x, y) => (x + y) % 2 === 1;
+/* Remembers which gambits went off, so the screen can make them jump. */
+const fire = (G, id) => { (G.fired = G.fired || []).push(id); };
+const lucky = (G, chance, rnd) => rnd() < (has(G, "trucados") ? Math.min(1, chance * 2) : chance);
+/* A reserve entry is a piece letter, with a star if it is a ghost. */
+const ghostly = r => r.length > 1;
 
 const DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]], ORTHO = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const JUMPS = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 
 function isProtected(G, p) {
-  if (p.side !== "me") return false;
+  if (p.side !== "me") return !!p.stone;
   if (p.shield) return true;
   return has(G, "muro") && p.type === "P" &&
     G.pieces.some(o => o !== p && o.side === "me" && o.type === "P" && o.y === p.y && Math.abs(o.x - p.x) === 1);
@@ -449,17 +598,23 @@ function moves(G, p) {
     for (const a of [-1, 1]) { const q = at(G, p.x + a, p.y + f); if (q && canLand(p.x + a, p.y + f)) add(p.x + a, p.y + f); }
     if (p.side === "me" && p.vet && has(G, "veterano") && inside(G, p.x, p.y - f) && !at(G, p.x, p.y - f)) add(p.x, p.y - f);
   }
-  if (p.type === "N") step(JUMPS);
+  if (p.type === "N" || (p.type === "P" && p.side === "me" && has(G, "jinete"))) step(JUMPS);
   if (p.type === "K") step([...DIAG, ...ORTHO]);
   if (p.type === "B" || p.type === "Q") slide(DIAG);
   if (p.type === "R" || p.type === "Q") slide(ORTHO);
-  if (p.type === "B" && p.side === "me" && has(G, "torcido")) step(ORTHO);
+  if (p.side === "me") {
+    if (p.type === "N" && has(G, "corcel")) slide(ORTHO);
+    if (p.type === "B" && has(G, "papal")) slide(ORTHO);
+    if (p.type === "B" && has(G, "torcido")) step(ORTHO);
+    if (p.type === "R" && has(G, "baluarte")) step(DIAG);
+    if (has(G, "anarquia")) step([...DIAG, ...ORTHO]);
+  }
   if (lastStanding(G, p)) slide([...DIAG, ...ORTHO]);
   return out;
 }
 
 function deploySquares(G) {
-  if (G.boss === "carcelero") return [];
+  if (bossIs(G, "carcelero") || G.skip) return [];
   const para = has(G, "paracaidas") && !G.paraUsed;
   const from = para ? Math.floor(G.rows / 2) : G.rows - 2;
   const out = [];
@@ -469,58 +624,125 @@ function deploySquares(G) {
   return out;
 }
 
+/* One of your pieces is gone for good, unless it was a ghost. */
+function lost(G, p) { if (p.side === "me" && !p.ghost) (G.lost = G.lost || []).push(p.base || p.type); }
+
 function capture(G, victim) {
   G.pieces.splice(G.pieces.indexOf(victim), 1);
   G.quiet = 0;
   if (victim.side !== "me") return;
-  if (G.tiles[key(victim.x, victim.y)] === "bendita") G.reserve.push(victim.type);
-  else if (has(G, "relevo") && !G.relayUsed) { G.reserve.push(victim.type); G.relayUsed = true; }
+  const base = victim.base || victim.type, k = key(victim.x, victim.y);
+  if (bossIs(G, "relojero") && !G.skipped) G.skip = true;
+  if (bossIs(G, "urraca") && G.reserve.length) {
+    const stolen = G.reserve.pop();
+    lost(G, {side: "me", ghost: ghostly(stolen), type: stolen[0]});
+    G.stolen = stolen[0];
+  }
+  if (victim.type === "N" && has(G, "herradura")) { G.earned += 4; fire(G, "herradura"); }
+  if (victim.type === "Q" && has(G, "orgullo")) { G.reserve.push("P*", "P*"); fire(G, "orgullo"); }
+  if (victim.ghost) return;
+  if (G.tiles[k] === "bendita") G.reserve.push(base);
+  else if (has(G, "relevo") && !G.relayUsed) { G.reserve.push(base); G.relayUsed = true; fire(G, "relevo"); }
+  else lost(G, victim);
+  if (victim.type === "B" && has(G, "chivo")) { G.reserve.push("N*"); fire(G, "chivo"); }
+  if (victim.type === "K" && has(G, "herencia")) { G.reserve.push("R*"); fire(G, "herencia"); }
+  if (has(G, "jinetes") && (G.riders || 0) < 2) { G.reserve.push("N*"); G.riders = (G.riders || 0) + 1; fire(G, "jinetes"); }
+  if (victim.type === "P" && has(G, "venganza")) { G.tiles[k] = "cepo"; fire(G, "venganza"); }
 }
 
-function arrive(G, p, x, y) {
+const CROWNS = ["Q", "R", "B", "N"];
+function crown(G, p, type = "Q") {
+  p.type = CROWNS.includes(type) ? type : "Q";
+  if (p.side !== "me") return;
+  G.crowned = (G.crowned || 0) + 1;
+  if (has(G, "cantera")) { G.earned += 4; fire(G, "cantera"); }
+}
+
+/* The pawn of yours that this action would crown, if any. */
+const mostAdvanced = G => G.pieces.filter(p => p.side === "me" && p.type === "P").sort((a, b) => a.y - b.y)[0];
+function crowns(G, action) {
+  if (G.skip) return null;
+  if (action.kind === "pass") return has(G, "paciencia") && !G.patient && mostAdvanced(G) || null;
+  const p = action.kind === "move" && G.pieces.find(o => o.id === action.id), target = at(G, action.x, action.y);
+  return p && p.type === "P" && action.y === 0 && !(target && target.armor) ? p : null;
+}
+
+function arrive(G, p, x, y, promote) {
   p.x = x; p.y = y;
   const k = key(x, y), tile = G.tiles[k];
-  if (p.type === "P" && y === (p.side === "me" ? 0 : G.rows - 1)) {
-    p.type = "Q";
-    if (p.side === "me" && has(G, "cantera")) G.earned += 4;
-  }
+  if (p.type === "P" && y === (p.side === "me" ? 0 : G.rows - 1)) crown(G, p, promote);
   if (p.side === "me") {
     if (tile === "santuario") p.shield = 1;
+    if (tile === "espejo") { G.reserve.push((p.base || p.type) + "*"); delete G.tiles[k]; }
     if (tile === "maldita" && p.type !== "P") { p.type = "P"; delete G.tiles[k]; }
-  } else if (tile === "cepo") { p.stuck = 2; delete G.tiles[k]; }
+  } else if (tile === "cepo") {
+    p.stuck = 2; delete G.tiles[k];
+    if (has(G, "trampero")) { G.earned += 4; fire(G, "trampero"); }
+  }
 }
 
 /* The player's action. Returns {extra} when it does not end the turn. */
-function playerAct(G, action) {
+function playerAct(G, action, rnd = Math.random) {
+  G.skipped = !!G.skip;
   if (action.kind === "deploy") {
-    const type = G.reserve.splice(action.index, 1)[0];
-    const p = {id: G.nextId++, type, side: "me", x: action.x, y: action.y};
+    const entry = G.reserve.splice(action.index, 1)[0];
+    const p = {id: G.nextId++, type: entry[0], base: entry[0], side: "me", x: action.x, y: action.y};
+    if (ghostly(entry)) p.ghost = 1;
     G.pieces.push(p);
     arrive(G, p, action.x, action.y);
-    const free = has(G, "paracaidas") && !G.paraUsed;
+    if (has(G, "mellizos") && !G.twinned) { G.reserve.push(entry[0] + "*"); G.twinned = true; fire(G, "mellizos"); }
+    if (has(G, "refuerzos")) { G.earned += 2; fire(G, "refuerzos"); }
+    let extra = has(G, "paracaidas") && !G.paraUsed;
+    if (extra) fire(G, "paracaidas");
     G.paraUsed = true;
-    return {extra: free};
+    if (!extra && has(G, "rana") && lucky(G, .5, rnd)) { extra = true; fire(G, "rana"); }
+    return {extra};
   }
-  if (action.kind === "pass") return {extra: false};
+  if (action.kind === "pass") {
+    if (G.skip) { G.skip = false; return {extra: false}; }
+    if (G.toll && G.purse + G.earned > 0) G.earned--;
+    if (has(G, "siesta") && (G.naps || 0) < 3) { G.earned += 2; G.naps = (G.naps || 0) + 1; fire(G, "siesta"); }
+    if (has(G, "paciencia") && !G.patient) {
+      const pawn = mostAdvanced(G);
+      if (pawn) { G.patient = true; crown(G, pawn, action.promote); fire(G, "paciencia"); }
+    }
+    return {extra: false};
+  }
   const p = G.pieces.find(o => o.id === action.id), target = at(G, action.x, action.y);
-  const ox = p.x, oy = p.y;
+  const ox = p.x, oy = p.y, was = p.type;
   let extra = false;
+  const again = id => { extra = true; fire(G, id); };
   /* Armour takes the first hit: it breaks and the attacker stays put. */
-  if (target && target.armor) { target.armor = 0; G.quiet = 0; return {extra: false}; }
+  if (target && target.armor) {
+    target.armor = 0; G.quiet = 0;
+    if (has(G, "chatarra")) { G.earned += 3; fire(G, "chatarra"); }
+    return {extra: false};
+  }
   if (target) {
     let gain = COIN[target.type] * (G.tiles[key(ox, oy)] === "oro" ? 2 : 1);
-    if (has(G, "botin") && onBorder(G, target.x, target.y)) gain += 2;
-    if (has(G, "cazador") && p.type === "P") gain += 2;
-    if (has(G, "estreno") && !G.debut) gain += 3;
+    if (target.gold) gain += 4;
+    if (has(G, "botin") && onBorder(G, target.x, target.y)) { gain += 2; fire(G, "botin"); }
+    if (has(G, "cazador") && was === "P") { gain += 2; fire(G, "cazador"); }
+    if (has(G, "estreno") && !G.debut) { gain += 3; fire(G, "estreno"); }
+    if (has(G, "sombras") && isDark(target.x, target.y)) { gain += 2; fire(G, "sombras"); }
     G.debut = true;
     G.earned += gain;
-    if (p.type === "N" && has(G, "carga") && !G.charged) { extra = true; G.charged = true; }
-    if (p.type === "P" && has(G, "trueno")) extra = true;
+    if (was === "N" && has(G, "relincho") && !G.neighed) { G.reserve.push("N*"); G.neighed = true; fire(G, "relincho"); }
+    if (was === "Q" && has(G, "trofeo") && !G.trophy) { G.reserve.push(target.type + "*"); G.trophy = true; fire(G, "trofeo"); }
+    if (target.type === "K" && has(G, "jaque")) again("jaque");
+    if (VALUE[target.type] > VALUE[was] && has(G, "goliat") && !G.slain) { again("goliat"); G.slain = true; }
+    if (was === "N" && has(G, "carga") && !G.charged) { again("carga"); G.charged = true; }
+    if (was === "B" && has(G, "emboscada") && !G.ambushed) { again("emboscada"); G.ambushed = true; }
+    if (was === "P" && has(G, "trueno")) again("trueno");
+    if (was === "R" && has(G, "asedio") && !G.pieces.some(o => o !== target && o !== p && Math.max(Math.abs(o.x - target.x), Math.abs(o.y - target.y)) === 1)) again("asedio");
     capture(G, target);
     p.vet = true;
+    if (bossIs(G, "damero") && isDark(action.x, action.y)) (G.pending = G.pending || []).push(key(action.x, action.y));
   }
-  arrive(G, p, action.x, action.y);
-  if (target && has(G, "quemada")) { G.holes.push(key(ox, oy)); delete G.tiles[key(ox, oy)]; }
+  arrive(G, p, action.x, action.y, action.promote);
+  if (target && has(G, "quemada")) { G.holes.push(key(ox, oy)); delete G.tiles[key(ox, oy)]; fire(G, "quemada"); }
+  if (was === "N" && has(G, "horquilla") && !G.forked &&
+      JUMPS.filter(([a, b]) => { const q = at(G, p.x + a, p.y + b); return q && q.side === "foe" && !q.stone; }).length > 1) { again("horquilla"); G.forked = true; }
   return {extra};
 }
 
@@ -561,12 +783,19 @@ function resolveIntent(G, it) {
 
 function attacks(G, p) {
   if (p.type !== "P") return moves(G, p);
-  const f = forward(p.side);
-  return [[p.x - 1, p.y + f], [p.x + 1, p.y + f]].filter(([x, y]) => inside(G, x, y));
+  const f = forward(p.side), out = [[p.x - 1, p.y + f], [p.x + 1, p.y + f]].filter(([x, y]) => inside(G, x, y));
+  return p.side === "me" && (has(G, "jinete") || has(G, "anarquia")) ? [...out, ...moves(G, p).filter(([x, y]) => x !== p.x)] : out;
 }
 
 function planEnemy(G, rnd = Math.random) {
   G.intents = [];
+  if (bossIs(G, "medusa")) {
+    const foes = G.pieces.filter(o => o.side === "foe");
+    foes.forEach(p => { delete p.stone; });
+    shuffle([...foes], rnd).slice(0, Math.min(2, foes.length - 1)).forEach(p => { p.stone = 1; });
+  }
+  if (has(G, "arena") && G.turn % 5 === 4) { fire(G, "arena"); return; }
+  if (has(G, "traspie") && lucky(G, 1 / 8, rnd)) { fire(G, "traspie"); return; }
   const sim = clone(G), used = new Set();
   for (let n = 0; n < G.actions; n++) {
     let best = null;
@@ -603,7 +832,9 @@ function nextTideRow(G) {
   for (let y = G.rows - 1; y >= 3; y--) if ([...Array(G.cols).keys()].some(x => inside(G, x, y))) return y;
   return -1;
 }
-const tideDue = G => G.boss === "marea" && G.turn % 3 === 2 ? nextTideRow(G) : -1;
+const tideDue = G => bossIs(G, "marea") && G.turn % 3 === 2 ? nextTideRow(G) : -1;
+
+const quietLimit = G => QUIET_LIMIT + (has(G, "tregua") ? 2 : 0);
 
 /* Everything that happens after the enemy has moved. */
 function endTurn(G, rnd = Math.random) {
@@ -613,22 +844,23 @@ function endTurn(G, rnd = Math.random) {
     if (p && p.side === "me" && has(G, "cimientos")) continue;
     if (!G.holes.includes(k)) G.holes.push(k);
     delete G.tiles[k];
-    if (p) G.pieces.splice(G.pieces.indexOf(p), 1);
+    if (p) { G.pieces.splice(G.pieces.indexOf(p), 1); lost(G, p); }
   }
-  G.cracked = [];
+  G.cracked = (G.pending || []).filter(k => !G.holes.includes(k));
+  G.pending = [];
   const flood = tideDue(G);
   if (flood >= 0) for (let x = 0; x < G.cols; x++) {
     const k = key(x, flood), p = at(G, x, flood);
     if (!G.holes.includes(k)) G.holes.push(k);
     G.water.push(k);
     delete G.tiles[k];
-    if (p) G.pieces.splice(G.pieces.indexOf(p), 1);
+    if (p) { G.pieces.splice(G.pieces.indexOf(p), 1); lost(G, p); }
   }
   G.turn++; G.quiet++;
-  if (G.quiet >= QUIET_LIMIT) {
+  if (G.quiet >= quietLimit(G)) {
     const edge = [];
-    for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && onBorder(G, x, y)) edge.push(key(x, y));
-    if (edge.length) G.cracked = [edge[Math.floor(rnd() * edge.length)]];
+    for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && onBorder(G, x, y) && !G.cracked.includes(key(x, y))) edge.push(key(x, y));
+    for (let n = 0; n < (G.quake || 1) && edge.length; n++) G.cracked.push(edge.splice(Math.floor(rnd() * edge.length), 1)[0]);
   }
 }
 
@@ -642,7 +874,7 @@ function outcome(G) {
 function danger(G, action) {
   const c = clone(G);
   const id = action.kind === "deploy" ? c.nextId : action.id;
-  const {extra} = playerAct(c, action);
+  const {extra} = playerAct(c, action, () => .99);
   if (outcome(c) === "win" || extra) return false;
   for (const it of c.intents) resolveIntent(c, it);
   endTurn(c, () => 0);
@@ -678,15 +910,36 @@ function shuffle(list, rnd) {
   return list;
 }
 
-function newRun(rnd = Math.random) {
-  return {fight: 0, hearts: 3, coins: 3, army: ["R", "N", "P", "P"], gambits: [], tiles: [], items: ["pausa"], board: 4,
-          bosses: shuffle(Object.keys(BOSSES), rnd).slice(0, 3), wins: 0, shop: null};
+/* The starting squad: one pawn and three pieces from the wheel. */
+const WHEEL = ["P", "N", "N", "B", "B", "R", "R", "K"];
+const spinWheel = rnd => ["P", ...[0, 1, 2].map(() => WHEEL[Math.floor(rnd() * WHEEL.length)])];
+
+function newRun(rnd = Math.random, tier = 1) {
+  return upgradeSave({v: 3, tier, fight: 0, hearts: tier >= 6 ? 2 : 3, coins: 3, army: spinWheel(rnd), rolls: 1, gambits: [], tiles: [], items: ["pausa"], board: 4,
+          bosses: shuffle(Object.keys(BOSSES), rnd), wins: 0, shop: null});
 }
+/* Fills in whatever a run saved by an earlier version does not have. */
+function upgradeSave(run) {
+  const base = {tier: 1, grave: [], buried: 0, piggy: 0, dead: 0, taken: 0, heartsLost: 0};
+  for (const k in base) if (run[k] === undefined) run[k] = base[k];
+  run.bosses = [...run.bosses, ...Object.keys(BOSSES).filter(b => !run.bosses.includes(b))];
+  if (run.shop && !run.shop.pieces) { run.shop.pieces = run.shop.piece ? [run.shop.piece] : []; run.shop.packKind = "gambit"; }
+  return run;
+}
+const runLength = run => run.tier >= 6 ? FIGHTS.length : FIGHTS.length - 1;
+/* What something costs or sells for in this run. */
+const cost = (run, n) => Math.max(1, Math.round(n * (run.tier >= 2 ? 1.2 : 1) * (run.gambits.includes("regateo") ? .8 : 1)));
+const resale = (run, n) => run.gambits.includes("tratante") ? n : Math.floor(n / 2);
+const gambitResale = (run, id) => resale(run, GAMBITS[id].p) + (id === "hucha" ? run.piggy : 0);
 
 /* The current fight, with its boss filled in. */
 function fightInfo(run) {
   const f = FIGHTS[run.fight];
   if (f.stageBoss === undefined) return {...f, boss: null};
+  if (f.stageBoss === 5) {
+    const twins = run.bosses.slice(5).filter(b => b !== "carcelero" && b !== "telon").slice(0, 2);
+    return {...f, boss: "roto", twins, n: FINAL.n, rule: twins.map(b => BOSSES[b].d).join(" ")};
+  }
   const boss = run.bosses[f.stageBoss];
   return {...f, boss, n: BOSSES[boss].n, rule: BOSSES[boss].d};
 }
@@ -695,25 +948,61 @@ function fightInfo(run) {
 function newFight(run, rnd = Math.random) {
   const f = fightInfo(run);
   const G = {cols: f.cols, rows: f.rows, actions: f.actions, boss: f.boss, pieces: [], reserve: [], holes: [], water: [], cracked: [],
-             tiles: {}, gambits: [...run.gambits], intents: [], turn: 0, quiet: 0, earned: 0, nextId: 1, started: false};
+             tiles: {}, gambits: [...run.gambits], intents: [], turn: 0, quiet: 0, earned: 0, nextId: 1, started: false,
+             twins: f.twins || null, lost: [], pending: [], purse: run.coins, toll: run.tier >= 2, quake: run.tier >= 4 ? 2 : 1, slow: run.tier >= 3};
+  const foes = run.tier >= 5 ? [...f.army, rnd() < .5 ? "N" : "B"] : f.army;
   for (const pawns of [false, true]) {
-    const list = f.army.filter(t => (t === "P") === pawns), cols = shuffle([...Array(f.cols).keys()], rnd);
+    const list = foes.filter(t => (t === "P") === pawns), cols = shuffle([...Array(f.cols).keys()], rnd);
     list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, side: "foe", x: cols[i], y: pawns ? 1 : 0, armor: (f.armor || []).includes(type) ? 1 : 0}));
+  }
+  /* Some fights hide a golden piece that pays extra. */
+  if (rnd() < .35 || run.gambits.includes("minero")) {
+    const plain = G.pieces.filter(p => !p.armor);
+    plain[Math.floor(rnd() * plain.length)].gold = 1;
   }
   const placed = run.army.slice(0, run.board), big = placed.filter(t => t !== "P");
   const back = big.slice(0, f.cols), front = [...big.slice(f.cols), ...placed.filter(t => t === "P")];
   G.reserve = [...front.slice(f.cols), ...run.army.slice(run.board)];
   [back, front.slice(0, f.cols)].forEach((list, row) => {
     const start = Math.floor((f.cols - list.length) / 2);
-    list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, side: "me", x: start + i, y: f.rows - 1 - row}));
+    list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, base: type, side: "me", x: start + i, y: f.rows - 1 - row}));
   });
   for (const t of run.tiles) if (t.x !== null && t.x < f.cols && t.up < f.rows - 2) G.tiles[key(t.x, f.rows - 1 - t.up)] = t.type;
-  if (f.boss === "maldito") {
+  if (bossIs(G, "maldito")) {
     const spots = [];
     for (let y = 2; y < f.rows - 2; y++) for (let x = 0; x < f.cols; x++) if (!at(G, x, y) && !G.tiles[key(x, y)]) spots.push(key(x, y));
     for (const k of shuffle(spots, rnd).slice(0, 3)) G.tiles[k] = "maldita";
   }
   return G;
+}
+
+/* Everything that happens between placing your pieces and your first move. */
+function beginFight(G, rnd = Math.random) {
+  G.started = true;
+  const mine = G.pieces.filter(p => p.side === "me");
+  if (bossIs(G, "trilero")) {
+    const spots = shuffle(mine.map(p => [p.x, p.y]), rnd);
+    mine.forEach((p, i) => { [p.x, p.y] = spots[i]; });
+  }
+  for (const [id, type] of [["vigia", "R"], ["diezmo", "B"]]) {
+    const n = mine.filter(p => p.type === type).length;
+    if (n && has(G, id)) { G.earned += 2 * n; fire(G, id); }
+  }
+  if (has(G, "reservista") && G.reserve.length) { G.earned += 2 * G.reserve.length; fire(G, "reservista"); }
+  if (has(G, "herrero")) for (const p of mine) if (p.type === "R") { p.armor = 1; fire(G, "herrero"); }
+  if (has(G, "capilla")) for (const p of mine) if (p.type === "B" && !G.tiles[key(p.x, p.y)]) { G.tiles[key(p.x, p.y)] = "bendita"; fire(G, "capilla"); }
+  if (has(G, "minas")) {
+    const free = [];
+    for (let y = 2; y < G.rows - 2; y++) for (let x = 0; x < G.cols; x++) if (!at(G, x, y) && !G.tiles[key(x, y)]) free.push(key(x, y));
+    for (const k of shuffle(free, rnd).slice(0, 2)) G.tiles[k] = "cepo";
+    fire(G, "minas");
+  }
+  const king = mine.find(p => p.type === "K");
+  if (king && has(G, "guardia")) for (const p of mine) if (p !== king && Math.max(Math.abs(p.x - king.x), Math.abs(p.y - king.y)) === 1) { p.armor = 1; fire(G, "guardia"); }
+  if (has(G, "semillero")) { G.reserve.push("P*"); fire(G, "semillero"); }
+  if (has(G, "medium") && mine.length) { G.reserve.push(mine[Math.floor(rnd() * mine.length)].type + "*"); fire(G, "medium"); }
+  if (G.slow) G.skip = true;
+  planEnemy(G, rnd);
 }
 
 function drawGambits(run, weight, count, rnd) {
@@ -727,9 +1016,34 @@ function drawGambits(run, weight, count, rnd) {
 }
 
 function makeShop(run, rnd = Math.random) {
-  const pieces = ["P", "P", "N", "N", "B", "B", "R", "Q"];
-  return {gambits: drawGambits(run, {common: 6, rare: 3, epic: 1}, 3, rnd), piece: pieces[Math.floor(rnd() * pieces.length)],
-          tiles: shuffle(Object.keys(TILES), rnd).slice(0, 2), items: shuffle(Object.keys(ITEMS), rnd).slice(0, 2), spin: null, pack: null};
+  const pool = shopPool(run), any = list => list[Math.floor(rnd() * list.length)];
+  return {gambits: drawGambits(run, run.gambits.includes("contactos") ? {common: 0, rare: 3, epic: 1} : {common: 6, rare: 3, epic: 1}, 3, rnd), pieces: [any(pool), any(pool)],
+          tiles: shuffle(Object.keys(TILES), rnd).slice(0, 1), items: shuffle(Object.keys(ITEMS), rnd).slice(0, 2), spin: null,
+          pack: null, packKind: any(["gambit", "gambit", "piece", "tile"])};
+}
+const shopPool = run => ["P", "P", "N", "N", "B", "B", "R", "K", "Q"].filter(t => t !== "Q" || run.tier < 3);
+
+/* The graveyard sells back your last losses, and each one you buy makes the rest dearer. */
+const graveOpen = run => run.tier < 3 && run.grave.length > 0;
+const graveCost = (run, type) => cost(run, Math.ceil(PIECE_PRICE[type] * .6) + run.buried);
+function revive(run, i) {
+  const type = run.grave[i];
+  if (!graveOpen(run) || !type || run.army.length >= MAX_ARMY || run.coins < graveCost(run, type)) return false;
+  run.coins -= graveCost(run, type);
+  run.grave.splice(i, 1); run.army.push(type); run.buried++;
+  return true;
+}
+/* A piece bought in the shop. It may bring a pawn along. */
+function enlist(run, type, rnd = Math.random) {
+  run.army.push(type);
+  if (run.gambits.includes("camada") && run.army.length < MAX_ARMY && lucky(run, .5, rnd)) { run.army.push("P"); return true; }
+  return false;
+}
+function sellPiece(run, i) {
+  if (run.army.length <= MIN_ARMY) return false;
+  run.coins += resale(run, PIECE_PRICE[run.army[i]]);
+  run.army.splice(i, 1);
+  return true;
 }
 
 /* Slot machine: one pull per shop. Three alike wins a prize, a pair returns the price. */
@@ -762,40 +1076,70 @@ function spin(run, rnd = Math.random) {
   return run.shop.spin;
 }
 
-/* Mystery envelope: pick one of three gambits, with better odds of rare ones. */
+/* Mystery envelope: pick one of three gambits, pieces or tiles, depending on the shop. */
+const packFull = run => ({gambit: run.gambits.length >= MAX_GAMBITS, piece: run.army.length >= MAX_ARMY, tile: run.tiles.length >= MAX_TILES})[run.shop.packKind];
 function openPack(run, rnd = Math.random) {
-  if (!run.shop || run.shop.pack || run.coins < PACK_COST || run.gambits.length >= MAX_GAMBITS) return false;
-  run.coins -= PACK_COST;
-  run.shop.pack = drawGambits(run, {common: 2, rare: 4, epic: 3}, 3, rnd);
+  const s = run.shop, price = cost(run, PACK_COST);
+  if (!s || s.pack || run.coins < price || packFull(run)) return false;
+  run.coins -= price;
+  s.pack = s.packKind === "gambit" ? drawGambits(run, {common: 2, rare: 4, epic: 3}, 3, rnd)
+    : s.packKind === "tile" ? shuffle(Object.keys(TILES), rnd).slice(0, 3)
+    : shuffle([...new Set([...shopPool(run), "R"])].filter(t => t !== "P"), rnd).slice(0, 3);
   return true;
 }
 function takeFromPack(run, id) {
-  if (!Array.isArray(run.shop.pack) || !run.shop.pack.includes(id)) return false;
-  run.gambits.push(id);
-  run.shop.gambits = run.shop.gambits.filter(x => x !== id);
-  run.shop.pack = "done";
+  const s = run.shop;
+  if (!Array.isArray(s.pack) || !s.pack.includes(id)) return false;
+  if (s.packKind === "piece") run.army.push(id);
+  else if (s.packKind === "tile") run.tiles.push({type: id, x: null, up: 0});
+  else { run.gambits.push(id); s.gambits = s.gambits.filter(x => x !== id); }
+  s.pack = "done";
   return true;
 }
 function upgradeBoard(run) {
-  const cost = BOARD_COST[run.board];
-  if (!cost || run.coins < cost) return false;
-  run.coins -= cost; run.board++;
+  const price = BOARD_COST[run.board] && cost(run, BOARD_COST[run.board]);
+  if (!price || run.coins < price) return false;
+  run.coins -= price; run.board++;
   return true;
 }
 
-const interest = coins => Math.min(5, Math.floor(coins / 5));
+const interest = (coins, tier = 1, most = 5) => Math.min(most, Math.floor(coins / (tier >= 4 ? 10 : 5)));
+
+/* Pieces lost in a won fight leave the army. If too few are left, pawns volunteer. */
+function buryLosses(run, G) {
+  const crowned = G.gambits.includes("corona") ? G.pieces.filter(p => p.side === "me" && p.type !== "P" && p.base === "P" && !p.ghost).map(p => p.type) : [];
+  for (const type of G.lost || []) {
+    const i = run.army.indexOf(type);
+    if (i < 0) continue;
+    run.army.splice(i, 1); run.grave.push(type); run.dead++;
+  }
+  run.grave = run.grave.slice(-GRAVE_SIZE);
+  for (const type of crowned) { const i = run.army.indexOf("P"); if (i >= 0) run.army[i] = type; }
+  let recruits = 0;
+  while (run.army.length < MIN_ARMY) { run.army.push("P"); recruits++; }
+  return recruits;
+}
 
 /* Applies the result of a fight to the run. */
 function finishFight(run, G, result, rnd = Math.random) {
   const report = {result, captured: G.earned, bonus: 0, interest: 0};
   if (result === "win") {
-    report.bonus = FIGHTS[run.fight].stageBoss === undefined ? 4 : 7; report.interest = interest(run.coins);
+    report.bonus = FIGHTS[run.fight].stageBoss === undefined ? 4 : 7; report.interest = interest(run.coins, run.tier, G.gambits.includes("banquero") ? 10 : 5);
+    const mine = G.pieces.filter(p => p.side === "me"), king = mine.find(p => p.type === "K");
+    if (G.gambits.includes("cosecha")) report.bonus += 2 * mine.filter(p => p.type === "P").length;
+    if (G.gambits.includes("familia") && king) report.bonus += 3 * mine.filter(p => p !== king && Math.max(Math.abs(p.x - king.x), Math.abs(p.y - king.y)) === 1).length;
+    if (G.gambits.includes("alarde") && G.turn < 12) report.bonus += 5;
+    if (G.gambits.includes("hucha")) run.piggy += 2;
+    report.lost = [...(G.lost || [])];
+    report.recruits = buryLosses(run, G);
     run.coins += G.earned + report.bonus + report.interest;
     run.wins++;
-    if (run.fight === FIGHTS.length - 1) return report;
+    if (run.fight === runLength(run) - 1) return report;
     run.fight++;
   } else {
-    run.hearts--;
+    const spare = run.gambits.indexOf("aliento");
+    if (spare >= 0) { run.gambits.splice(spare, 1); report.spared = true; }
+    else { run.hearts--; run.heartsLost++; }
     run.coins += 2;
   }
   if (run.hearts > 0) run.shop = makeShop(run, rnd);
@@ -818,9 +1162,12 @@ const SKINS = {
   me:    {"#": "#f1dcae", "+": "#fff8e0", "-": "#c1926f", o: "#160c18", line: "#160c18"},
   safe:  {"#": "#f1dcae", "+": "#fff8e0", "-": "#c1926f", o: "#160c18", line: "#2f66c4"},
   foe:   {"#": "#63283f", "+": "#97455a", "-": "#3d1730", o: "#f1dcae", line: "#12060f"},
+  gold:  {"#": "#e0a21c", "+": "#fff0a0", "-": "#8a5a10", o: "#12060f", line: "#12060f"},
+  stone: {"#": "#868c84", "+": "#c4cabd", "-": "#565c55", o: "#2b2f2b", line: "#12060f"},
+  ghost: {"#": "#9ad4ff", "+": "#ecfbff", "-": "#5b8fd8", o: "#1c2c66", line: "#24357a"},
   steel: {"#": "#77809f", "+": "#c3cbe0", "-": "#464d6c", o: "#12060f", line: "#12060f"}
 };
-const INK = {k: "#160c18", w: "#fff4d6", y: "#f7bd3a", d: "#b9741f", o: "#ee7f32", r: "#e2453c", g: "#62b957", b: "#4f8fe0", s: "#9aa3bd", line: "#160c18"};
+const INK = {k: "#160c18", w: "#fff4d6", y: "#f7bd3a", d: "#b9741f", o: "#ee7f32", r: "#e2453c", g: "#62b957", b: "#4f8fe0", s: "#9aa3bd", v: "#a86bf0", c: "#7fe6ff", line: "#160c18"};
 const ICON_ART = {
   botin: [".....dd",  "....dyyd", ".....oo", "....yyyy", "..yyyyyyyy", ".yyywwyyyyd", ".yywyyyyyyd", ".yyywwyyyyd", ".yyyyyywyyd", ".yyywwwyydd", "..yyyyyydd", "...dddddd"],
   veterano: [".rr....bb", ".rrr..bbb", "..rrrbbb", "...rrbb", "....yy", "..yyyyyy", ".yywyyyyd", ".ywyyyyyd", ".yyyyyyyd", ".yyyyyydd", "..yyyydd", "....dd"],
@@ -869,7 +1216,7 @@ const iconURL = name => sprite(ICON_ART[name], INK, Math.max(...ICON_ART[name].m
 const icon = (name, cls = "") => `<img src="${iconURL(name)}" class="${cls}" alt="">`;
 
 /* Blotchy backdrop, one colour per fight. */
-const MOODS = [["#110d1f", "#57154d"], ["#0b120f", "#1c3b23"], ["#14111c", "#5a5236"], ["#0b1022", "#174568"]];
+const MOODS = [["#110d1f", "#57154d"], ["#0b120f", "#1c3b23"], ["#14111c", "#5a5236"], ["#0b1022", "#174568"], ["#170d10", "#62301a"], ["#0b1218", "#17525a"]];
 function backdrop(mood) {
   const N = 128, c = document.createElement("canvas"); c.width = c.height = N;
   const g = c.getContext("2d");
@@ -910,6 +1257,65 @@ Object.assign(ICON_ART, {
   slot: ["..rrrrrr", "rrrrrrrrrr..rr", "rwwrwwrwwr..rr", "rwwrwwrwwr..s", "rwwrwwrwwr.s", "rrrrrrrrrrss", "rryyyyyyrr", "rrrrrrrrrr", "dddddddddd"],
   star: [".....y", "....yyy", "....yyy", "yyyyyyyyyyy", ".yyyywyyyy", "..yyyyyyy", "...yyyyy", "..yyy.yyy", "..yy...yy", ".yy.....yy"],
   rotate: ["...wwwww", "..w.....w..w", ".w.......w.w", "w.........ww", "w........www", "", "www........w", "ww.........w", "w.w.......w", "w..w.....w", "....wwwww"],
+  menu: ["wwwwwwwwww", "wwwwwwwwww", "", "", "wwwwwwwwww", "wwwwwwwwww", "", "", "wwwwwwwwww", "wwwwwwwwww"],
+  alarde: ["..rrrrrrr", ".rrrrrrrrr", ".rr.....rr", "yyyyyyyyyyy", "yywwyyyyyyd", ".yywyyyyyd", "..yyyyydd", "...yyydd", "....yd", "...yyyd", "..dddddd"],
+  refuerzos: ["....gg", "...gggg", "..gg..gg", ".gg....gg", "....gg", "...gggg", "..gg..gg", ".gg....gg", "", ".yyyyyyyy", ".dddddddd"],
+  vigia: ["w.ww.ww.w", "wwwwwwwww", ".sssssss", "..swwws", "..swkws", "..swwws", "..sssss", "..ssdss", "..sdkds", ".ssdkdss", "sssssssss"],
+  diezmo: ["....y", "...yyy", "....y", "..vvvvv", ".vvvyvvv", ".vvyyyvv", ".vvvyvvv", ".vvvvvvv", "..vvvvv", ".yyyyyyy", ".ddddddd"],
+  orgullo: ["..rrr.rrr", ".rrrr.rrrr", "rrwrr.rrrrr", "rrrr.rrrrrr", "rrrrr.rrrrr", ".rrr.rrrrr", "..rrr.rrr", "...r.rrr", "....r.r", ".....r"],
+  herradura: [".sss..sss", "sws....sss", "ss......ss", "sk......ks", "ss......ss", "sk......ks", "ss......ss", ".ss....ss", ".sks..sks", "..ssssss", "...ssss"],
+  regateo: ["......gggg", ".....ggggg", "....gggkgg", "...ggggggg", "..ggwggggg", ".gggggwgg", "ggwggggg", ".gggggg", "..gggg", "...gg"],
+  tratante: ["....yyyy", "...yywyyd", "...yyyyyd", "....yyyd", "", "ww..wwwwww", "wwwwwwwwwww", "wwwwwwwww", "ww.wwwww", "ww"],
+  hucha: [".....yy", "...rrrrrr.r", ".rrrrrrrrrr", "rrkrrrrrrr", "wrrrrrrrrr", "wrrrrrrrrr", ".rrrrrrrr", "..rrrrrrr", "..rr..rr", "..dd..dd"],
+  traspie: ["d", "yy", "yyy", ".yyy", ".yywy", "..yywyy", "..yyywyyy", "...yyyyyyyyd", "....yyyyyyd", "......yyy"],
+  trampero: ["ddd.....ddd", "ddd.....ddd", "ddd.....ddd", "ddd.....ddd", "ddd..y..ddd", "dddd.yy.dddd", "dddddyyydddd", ".dddddddddd", "", ".ssssssssss"],
+  horquilla: ["s...s...s", "s...s...s", "s...s...s", "ss..s..ss", ".sssssss", "..sssss", "....s", "....d", "....d", "....d", "....d"],
+  rana: ["..gg...gg", ".gwkg.gwkg", ".gggggggggg", "gggggggggggg", "gkkkkkkkkkkg", ".gggggggggg", "g..gggggg..g", "gg.g....g.gg", ".ggg....ggg"],
+  guardia: ["y..y..y", "yyyyyyy", "yyyyyyy", "", "bbbbbbb.ss", "bwwbbbb.ss", "bwbbbbb.ss", ".bbbbb.ssss", "..bbb...dd", "...b....dd"],
+  emboscada: [".....vv", "....vvvv", "...vvvvvv", "..vvkkkkvv", "..vkyvykvv", "..vvkkkkvv", ".vvvvvvvvv", ".vvvvvvvvvv", "vvvvvvvvvvv", "vvv.vvv.vvv"],
+  asedio: ["........kk", ".......kkkk", "...d...kkkk", "..dd....kk", ".dd..dd", "dd..dd", "ddddd", ".dddddddddd", "..ss...ss", ".swws.swws", "..ss...ss"],
+  semillero: ["...gg.gg", "..gggggg", "...gwgg", "....gg", "....gg", ".cccccccc", ".cwccccccc", "..cccccc", "..cccccc", "...cccc"],
+  medium: ["...cccc", "..cwwccc", ".cwwccccc", ".cwccccvc", ".ccccccvc", ".cccccvvc", "..ccvvcc", "...cccc", "..dddddd", ".dddddddd"],
+  venganza: ["r........r", ".r......r", "..ss..ss", "...ssss", "....ss", "...ssss", "..ss..ss", ".dd....dd", "yd......dy", "yy......yy"],
+  baluarte: ["w.w.w.w.w", "wwwwwwwww", "sssssssss", "ss.sss.ss", "sssssssss", "ssssdssss", "sssdddsss", "sssdddsss", "g.......g", ".g.....g"],
+  corcel: ["....y.y.y", "....yyyyy", "...oooo", "..ookooo", ".oooooooo", ".oo.oooooo", "....oooooo", "...oooooo", "..ooooooo", ".yyyyyyyyy", ".ddddddddd"],
+  jinete: [".....yy", "....yyyy", ".....yy", "..o.yyyy", ".ooo.yyy", "okooooooooo", "ooooooooooo", ".o.oooooooo", "...oo...oo", "...oo...oo", "...dd...dd"],
+  anarquia: ["r...rrr...r", ".r.r...r.r", "..r..r..r", ".r..rrr..r", "r...r.r...r", "r..rr.rr..r", "rrrrrrrrrrr", ".rr.....rr", ".rr.....rr", "..rrrrrrr"],
+  corona: ["....cc", "...cccc", "y...cc...y", "yy..yy..yy", "yyyyyyyyyy", "ywyyrryyyy", "yyyyrryyyy", "yyyyyyyyyy", "", "yyyyyyyyyy", "dddddddddd"],
+  arena: ["ddddddddddd", ".cccccccc", ".cyyyyyyc", "..cyyyyc", "...cyyc", "....yy", "...cy.c", "..c.y..c", ".c.yyy..c", ".cyyyyyyc", "ddddddddddd"],
+  paciencia: ["....ggg", "...ggggg", "..gggwggg", "...ggggg", "....ggg", ".....d", "....dd", ".oooooooo", "..oooooo", "..oooooo", "...oooo"],
+  trucados: [".wwwwwww", ".wkwwwkw", ".wwwwwww", ".wwwkwww", ".wwwwwww", ".wkwwwkw", ".wwwwwww.rr", ".....rrrrwrr", ".....rwrrrrr", ".....rrrrwrr", ".....rrrrrr"],
+  cosecha: [".....y..y", "..y.yy.yy", ".yy.yy.yy", ".yy.yy.y", "..yyyyy", "...ddd", "..rrrrr", "...ddd", "..ddddd", ".dd.d.dd", ".d..d..d"],
+  familia: ["....y.y.y", "....yyyyy", "....wwwww", "y.y.wkwkw", "yyy.wwwww", "www..www", "wkw.rrrrr", "www.rrrrr", "bbb.rrrrr", "bbb.rrrrr", "bbb.rrrrr"],
+  reservista: ["..dddddd", ".dooooood", ".dodooood", ".doddoood", ".dooooood", "ddddddddddd", "doooyyooood", "doooyyooood", "dooooooood", "ddddddddddd"],
+  camada: ["....ww", "...wwww", "....ww", "...wwww", "..wwwwww", "", ".w...w...w", "www.www.www", ".w...w...w", "www.www.www"],
+  chatarra: ["ss...ss", "ssss.sss", ".ssss.sss", "..sss..ss", "s..s....s", "ss..y..ss", "sss...sss", ".sss.ssss", "..ss.sss", "...s..s"],
+  minero: ["..ssssss", ".ss.dd.ss", "ss..dd..ss", "s...dd...s", "....dd", "....dd", "..y.dd.yy", ".yyydd.yyy", "yywyyyyywyy", ".yyyyyyyyy"],
+  siesta: ["......bbbb", "........b", ".......b", "......bbbb", "...bbb", ".....b", "....b", "...bbb", "bb", ".b", "bb"],
+  banquero: [".....w", "...wwwww", ".wwwwwwwww", "wwwwwwwwwww", ".yy.yy.yy", ".yy.yy.yy", ".yy.yy.yy", ".yy.yy.yy", "ddddddddddd", "wwwwwwwwwww"],
+  sombras: ["wwwwwkkkkk", "wwwwwkkkkk", "wwwwwkkykk", "wwwwwkyyyk", "wwwwwkkykk", "kkkkkwwwww", "kkykkwwwww", "kyyykwwwww", "kkykkwwwww", "kkkkkwwwww"],
+  herrero: [".......sss", "......ssss", "......ssd", ".....d", "....d", ".kkkkkkkkk", "kkssssssss", "..kksssss", "....kkk", "...kkkkk", "..kkkkkkk"],
+  minas: ["w.w.w", "sssss", "k.k.k", "sssss....w", "w.w.w..w.w", "......sssss", "......k.k.k", "......sssss", "......w.w.w"],
+  capilla: ["....y", "...yyy", "....y", "....w", "...www", "..wwwww", ".wwwbwww", "wwwwbwwww", ".wwbbbww", ".wwwbwww", ".wwdddww"],
+  chivo: ["ss.....ss", "s.s...s.s", "s.wwwww.s", ".wwwwwww", "wwkwwwkww", "..wwwww", "..wwwww", "...wkw", "...www", "....w", "....w"],
+  herencia: ["wwwwwwwww", ".wkkkkkkw", ".wwwwwwww", ".wkkkkkww", ".wwwwwwww", ".wkkkwrrr", ".wwwwrrrrr", "..wwwrryrr", "wwwwwrrrrr", "......rrr"],
+  relincho: ["....o.o", "...ooooo..w", "..ookooo.w", ".oooooooo..w", ".oooo.ooo.w", ".kk..oooo", ".....oooo.w", "....ooooo", "...oooooo", "..ooooooo"],
+  trofeo: ["..dddddd", ".dwwwwwwd", "dw.wwww.wd", "dw.wwww.wd", "dwkwwwwkwd", "dwwwwwwwwd", ".dwwkkwwd", "..dwwwwd", "...dwwd", "....dd"],
+  tregua: ["wwwwww", "wwwwwwww", "wwwwwwwww", "wwwwwwwww", "w.wwwwwww", "w...wwww", "d", "d", "d", "d", "d"],
+  jaque: ["rr......rr", "rrr.yy.rrr", ".rrryyrrr", "..rrrrrr", "y..rrrr..y", "yy.rrrr.yy", "yyrrrrrryy", "yrrryyrrry", "rrryyyyrrr", "rr.yyyy.rr"],
+  papal: ["....w", "...www", "..wwyww", ".wwyyyww", ".wwwywww", ".wwwywww", ".wwwwwww", ".yyyyyyy", "..www.ww", "..rr..rr", "..yy..yy"],
+  goliat: [".......dd", "......d..d", ".....d..d", "ss...d.d", "sss.oooo", ".ss..oo", "....oo", "...oo", "..oo", ".oo", "oo"],
+  jinetes: ["......cc", ".....cccc", "....cckccc", "...cccccc", "...c.cccc", ".cc..ccccc", "cccc.ccccc", "c..cccccc", "..c.c.c.c", ".c...c...c"],
+  mellizos: ["..ww..cc", ".wwwwcccc", ".wwwwcccc", "..ww..cc", ".wwwwcccc", "..ww..cc", "..ww..cc", ".wwwwcccc", "wwwwwccccc", "wwwwwccccc"],
+  aliento: [".rrr.ccc", "rrrrrwccc", "rwrrwwwcc", "rrrwwwccc", "rrrrwwwcc", ".rrrrwcc", "..rrrcc", "...rrc", "....r"],
+  contactos: ["yyyyyyyyyyy", "ywwwwwwwwwy", "ywrrwkkkkwy", "ywrrwwwwwwy", "yrrrrkkkwwy", "yrrrrwwwwwy", "ywwwwwwwwwy", "ywkkkkkkkwy", "yyyyyyyyyyy"],
+  note: ["....wwwwww", "....wwwwww", "....w....w", "....w....w", "....w....w", "....w....w", ".www..www", "wwww.wwww", "wwww.wwww", ".ww...ww"],
+  nonote: ["r...wwwwww", "rr..wwwwww", ".rr.w....w", "..rrw....w", "...rr....w", "....rr...w", ".wwwwrrww", "wwww.wrrw", "wwww.wwrr", ".ww...wwrr"],
+  espejo: ["...yyyyy", "..yccccwy", ".yccccwccy", ".ycccwcccy", ".yccwccccy", ".ycwcccccy", "..ycccccy", "...yyyyy", "....ddd", "....ddd", "....ddd"],
+  lock: ["...ssss", "..ss..ss", "..s....s", "..s....s", ".yyyyyyyy", ".yywyyyyd", ".yyykkyyd", ".yyykkyyd", ".yyyyyyyd", ".dddddddd"],
+  cup: ["yyyyyyyyyyy", "y.yywyyyy.y", "y.ywyyyyd.y", ".yyyyyyydy", "...yyyyd", "....yyd", ".....y", ".....y", "...yyyyy", "...ddddd"],
+  book: ["rrrrr.rrrrr", "rwwwwrwwwwr", "rwbwwrwwbwr", "rwwwwrwwwwr", "rwbbwrwbbwr", "rwwwwrwwwwr", "rwbwwrwbbwr", "rwwwwrwwwwr", "rrrrrrrrrrr", ".ddddddddd"],
+  tomb: ["...ssss", "..swssss", ".swsssssd", ".sskkkksd", ".ssskkssd", ".ssskkssd", ".ssssssd", ".sssssssd", "gsssssssdg", "gggggggggg"],
   fog: ["..wwww", ".ww..ww", ".....ww", "....ww", "...ww", "...ww", "", "...ww", "...ww"]
 });
 
@@ -940,6 +1346,31 @@ const SFX = {
   lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, i * .13, .18, "triangle", .1))
 };
 document.addEventListener("pointerdown", unlock);
+
+/* Background music: a bass line and a tune per scene, written as semitones above A2. */
+const SONGS = {
+  calm:  {step: .19, bass: [0, null, 7, null, 3, null, 7, null, -4, null, 3, null, -2, null, 5, null], lead: [12, null, null, 15, null, 19, null, 17, 15, null, null, 12, null, 14, null, null]},
+  fight: {step: .15, bass: [0, 0, 12, 0, 0, 12, 0, 10, -4, -4, 8, -4, -2, -2, 10, -2], lead: [12, null, 15, 19, null, 17, 15, null, 20, null, 19, 15, 17, null, 14, null]},
+  boss:  {step: .13, bass: [0, 0, 1, 0, 0, 6, 0, 5, 0, 0, 1, 0, 8, 7, 6, 5], lead: [12, null, 13, null, 18, null, 17, null, 12, 13, null, 20, 19, null, 18, null]}
+};
+let music = true, songStep = 0, songAt = 0;
+const scene = () => !G || G.done || $("screen").classList.contains("show") ? "calm" : G.boss ? "boss" : "fight";
+function note1(semi, at, dur, type, vol) {
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.value = 110 * Math.pow(2, semi / 12);
+  g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.0008, at + dur);
+  o.connect(g); g.connect(audio.destination); o.start(at); o.stop(at + dur);
+}
+setInterval(() => {
+  if (!music || !audio || audio.state !== "running" || document.hidden) { songAt = 0; return; }
+  if (songAt < audio.currentTime) songAt = audio.currentTime + .05;
+  while (songAt < audio.currentTime + .35) {
+    const song = SONGS[scene()], i = songStep % 16, up = Math.floor(songStep / 32) % 2 ? 5 : 0;
+    if (song.bass[i] !== null) note1(song.bass[i] + up, songAt, song.step * 1.6, "triangle", .06);
+    if (song.lead[i] !== null && Math.floor(songStep / 16) % 4 !== 3) note1(song.lead[i] + up + 12, songAt, song.step * 1.3, "square", .012);
+    songStep++; songAt += song.step;
+  }
+}, 120);
 
 
 /* ===================== show: particles, banners, mascot and bosses ===================== */
@@ -1100,6 +1531,88 @@ const BEASTS = {
       b.blobs([[x, y, R * .22]], "#f2e9d0"); b.box(x - R * .12, y + R * .14, R * .24, R * .14, "#f2e9d0");
       for (const s of [-1, 1]) b.disc(x + s * R * .09, y - R * .02, R * .07, "#4a1763");
     }
+  },
+  urraca(b, cx, cy, R, t) {
+    const flap = Math.sin(t * 5);
+    for (const s of [-1, 1]) {
+      const wing = [];
+      for (let i = 0; i < 9; i++) wing.push([cx + s * R * (.6 + i * .2), cy + R * .15 - flap * i * R * .1 - i * R * .03, R * (.46 - i * .035)]);
+      b.blobs(wing, "#2a3170");
+      for (let i = 4; i < 9; i++) b.disc(wing[i][0], wing[i][1] + R * .18, R * .1, "#f2f4ff");
+    }
+    b.blobs([[cx, cy + R * .4, R * .8], [cx, cy - R * .3, R * .66]], "#1a1f4a");
+    b.disc(cx, cy + R * .6, R * .5, "#f2f4ff");
+    for (const s of [-1, 1]) { b.disc(cx + s * R * .28, cy - R * .4, R * .2, "#ffffff"); b.disc(cx + s * R * .28 + Math.sin(t * 1.4) * 2, cy - R * .4, R * .09, "#0d0612"); }
+    for (let i = 0; i < R * .5; i++) b.rect(cx - R * .22 + i * .44, cy - R * .12 + i, R * .44 - i * .88, 1, i < 2 ? "#0d0612" : "#ffb52e");
+    b.blobs([[cx, cy + R * .5 + Math.sin(t * 3) * 2, R * .2]], "#ffd84d"); b.disc(cx - R * .05, cy + R * .45 + Math.sin(t * 3) * 2, R * .06, "#fff6c8");
+  },
+  telon(b, cx, cy, R, t) {
+    b.box(cx - R * 2.4, cy - R * 1.05, R * 4.8, R * 2.1, "#2a0a1c");
+    const peek = Math.sin(t * .9) * R * .12;
+    b.blobs([[cx + peek, cy, R * .62]], "#f6ead0");
+    for (const s of [-1, 1]) { b.rect(cx + peek + s * R * .24 - R * .13, cy - R * .16, R * .26, R * .14, "#0d0612"); b.rect(cx + peek + s * R * .24 - 1, cy - R * .14, 2, 2, "#ff4d5e"); }
+    for (let i = -3; i <= 3; i++) b.rect(cx + peek + i * R * .1, cy + R * (.3 - Math.abs(i) * .035), 2, 2, "#c11f3a");
+    for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
+      const w = R * .34, x = cx + s * (R * (.62 + i * .32) + Math.sin(t * 1.5 + i) * 1.5) - (s < 0 ? w : 0);
+      b.rect(x - 1, cy - R * 1.05, w + 2, R * 2.1, "#0d0612"); b.rect(x, cy - R * 1.05, w, R * 2.05, i % 2 ? "#a8182f" : "#d8304a");
+    }
+    for (let i = -6; i <= 6; i++) b.blobs([[cx + i * R * .4, cy - R * 1.02, R * .2]], "#ffcb3d");
+  },
+  medusa(b, cx, cy, R, t) {
+    for (let i = 0; i < 8; i++) {
+      const a = Math.PI + (i + .5) / 8 * Math.PI, snake = [];
+      for (let s = 0; s < 9; s++) snake.push([cx + Math.cos(a) * R * (.75 + s * .13) + Math.sin(t * 3 + i + s * .8) * R * .1, cy + Math.sin(a) * R * (.7 + s * .09) + Math.cos(t * 2.4 + i * 2 + s) * R * .05, R * (.15 - s * .005)]);
+      b.blobs(snake, i % 2 ? "#2f9e56" : "#4cc26c");
+      const head = snake[8]; b.disc(head[0], head[1], 1, "#ffe45c");
+    }
+    b.blobs([[cx, cy, R * .82], [cx, cy + R * .35, R * .6]], "#a6d9a0");
+    const glare = Math.sin(t * 2) > .5 ? "#ffffff" : "#ffe45c";
+    for (const s of [-1, 1]) { b.blobs([[cx + s * R * .33, cy - R * .02, R * .2]], glare); b.rect(cx + s * R * .33 - 1, cy - R * .12, 2, R * .22, "#0d0612"); }
+    b.rect(cx - R * .25, cy + R * .48, R * .5, 3, "#7a1f3a");
+    for (const s of [-1, 1]) b.rect(cx + s * R * .16 - 1, cy + R * .5, 2, R * .16, "#ffffff");
+  },
+  trilero(b, cx, cy, R, t) {
+    b.blobs([[cx, cy - R * .1, R * .62]], "#f0bd8c");
+    b.box(cx - R * .95, cy - R * .62, R * 1.9, R * .16, "#2b1c52"); b.box(cx - R * .55, cy - R * 1.3, R * 1.1, R * .7, "#3c2a70"); b.rect(cx - R * .55, cy - R * .82, R * 1.1, R * .14, "#ff4d5e");
+    for (const s of [-1, 1]) b.rect(cx + s * R * .25 - R * .1, cy - R * .24, R * .2, (t % 3 < .2) ? 1 : R * .16, "#0d0612");
+    for (const s of [-1, 1]) for (let i = 0; i < 5; i++) b.rect(cx + s * i * R * .1, cy + R * (.12 - i * .03 * (i > 2 ? 2 : 0)), 3, 3, "#4a2a16");
+    const beat = Math.floor(t * 1.4), k = t * 1.4 - beat, ease = k * k * (3 - 2 * k), swap = [[0, 1], [1, 2], [0, 2]][beat % 3], spot = [-1, 0, 1];
+    for (let i = 0; i < 3; i++) {
+      let x = spot[i], y = 0;
+      if (swap.includes(i)) { const o = swap[0] === i ? swap[1] : swap[0]; x += (spot[o] - spot[i]) * ease; y = Math.sin(k * Math.PI) * (swap[0] === i ? -1 : 1) * R * .25; }
+      const px = cx + x * R * 1.25, py = cy + R * .62 + y;
+      for (let r = 0; r < R * .62; r++) { const h = R * (.2 + r / (R * .62) * .16); b.rect(px - h - 1, py - R * .3 + r, h * 2 + 2, 1, "#0d0612"); b.rect(px - h, py - R * .3 + r, h * 2, 1, r > R * .42 ? "#ffcb3d" : "#e23f4f"); }
+    }
+  },
+  relojero(b, cx, cy, R, t) {
+    const ring = Math.sin(t * 22) * (t % 4 < .8 ? 2 : 0);
+    for (const s of [-1, 1]) { b.blobs([[cx + s * R * .62 + ring, cy - R * .92, R * .34]], "#ffb52e"); b.blobs([[cx + s * R * .55 + ring, cy + R * .95, R * .18]], "#8a5a10"); }
+    b.blobs([[cx + ring, cy, R]], "#d9792b"); b.disc(cx + ring, cy, R * .8, "#fff3cf");
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; b.rect(cx + ring + Math.cos(a) * R * .66 - 1, cy + Math.sin(a) * R * .66 - 1, 2, 2, "#0d0612"); }
+    for (const s of [-1, 1]) { b.disc(cx + ring + s * R * .28, cy - R * .18, R * .13, "#0d0612"); b.rect(cx + ring + s * R * .28, cy - R * .24, 2, 2, "#ff5a3d"); }
+    for (const [speed, len, color] of [[2.2, .58, "#c11f3a"], [.35, .4, "#0d0612"]])
+      for (let i = 0; i < R * len; i++) b.rect(cx + ring + Math.cos(t * speed) * i - 1, cy + Math.sin(t * speed) * i - 1, 2, 2, color);
+    for (const s of [-1, 1]) { const x = cx + s * R * 1.75, y = cy + Math.sin(t * 1.6 + s) * R * .15; b.blobs([[x, y, R * .32]], "#9aa3bd"); for (let i = 0; i < 6; i++) { const a = t * s * 1.5 + i * Math.PI / 3; b.rect(x + Math.cos(a) * R * .38 - 2, y + Math.sin(a) * R * .38 - 2, 4, 4, "#9aa3bd"); } b.disc(x, y, R * .12, "#0d0612"); }
+  },
+  damero(b, cx, cy, R, t) {
+    const n = 6, u = Math.max(3, Math.round(R * .3)), x0 = Math.round(cx - n * u / 2), y0 = Math.round(cy - R), step = Math.floor(t * 1.5);
+    b.box(x0, y0, n * u, n * u, "#0d0612");
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) b.rect(x0 + x * u, y0 + y * u, u, u, (x + y + step) % 2 ? "#5b3a8c" : "#efe6ff");
+    for (const s of [-1, 1]) {
+      b.box(cx + s * u * 1.4 - u * .7, cy - R * .5, u * 1.4, u * 1.1, "#0d0612"); b.rect(cx + s * u * 1.4 - 2 + Math.sin(t * 2) * 2, cy - R * .5 + 2, 4, u * .8, "#ff4f9a");
+      for (let i = 0; i < 4; i++) { const x = cx + s * (n * u / 2 + u * (.9 + i * .95)), y = cy + Math.sin(t * 2.5 + i * .8 + s) * R * .25; b.box(x - u * .4, y - u * .4, u * .8, u * .8, i % 2 ? "#efe6ff" : "#5b3a8c"); }
+    }
+    for (let i = 0; i < 5; i++) b.rect(cx - u * 1.5 + i * u * .65, cy + R * .3 + (i % 2) * 2, u * .5, u * .5, "#0d0612");
+  },
+  roto(b, cx, cy, R, t) {
+    for (let i = 0; i < 9; i++) { const a = t * .5 + i * .7, x = cx + Math.cos(a) * R * 2, y = cy + Math.sin(a) * R * .6; b.box(x - R * .12, y - R * .12, R * .24, R * .24, i % 2 ? "#f1dcae" : "#8a2c54"); }
+    const pulse = .5 + .5 * Math.sin(t * 3);
+    for (let y = 0; y < R * 1.5; y++) { const h = R * (.62 + y / (R * 1.5) * .5); b.rect(cx - h - 1, cy - R * .4 + y, h * 2 + 2, 1, "#0d0612"); b.rect(cx - h, cy - R * .4 + y, h * 2, 1, "#2a1238"); }
+    for (const [x, h] of [[-.7, .5], [-.35, .75], [0, 1], [.35, .75], [.7, .5]]) { b.box(cx + x * R - R * .13, cy - R * (.4 + h * .75), R * .26, R * h * .75, "#ffcb3d"); b.disc(cx + x * R, cy - R * (.45 + h * .75), R * .1, "#ff3df0"); }
+    b.box(cx - R * .88, cy - R * .5, R * 1.76, R * .22, "#ffcb3d");
+    let x = cx - R * .1;
+    for (let y = 0; y < R * 1.4; y++) { x += Math.sin(y * 1.7) * 1.1; b.rect(x, cy - R * .3 + y, 2, 1, pulse > .5 ? "#ff8df7" : "#ff3df0"); }
+    for (const [ex, ey, r] of [[-.42, .05, .2], [.42, .05, .2], [-.62, .5, .1], [.62, .5, .1], [-.25, .55, .08], [.28, .6, .08]]) { b.disc(cx + ex * R, cy + ey * R, r * R, "#ff3df0"); b.rect(cx + ex * R - 1 + Math.sin(t * 1.3) * 2, cy + ey * R - 1, 2, 3, "#ffffff"); }
   }
 };
 let beastTimer = 0;
@@ -1147,7 +1660,7 @@ function layout() {
 }
 function setView(v) {
   view = v;
-  try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+  store(VIEW_KEY, v);
   layout();
   if (G && !busy) render();
 }
@@ -1157,22 +1670,113 @@ const KEY = "tablero-roto.v2";
 let run = newRun(), G = null, sel = null, busy = false, cell = 60, note = "", shopSel = null;
 let seen = new Map(), seenHoles = new Set(), pieceEls = new Map(), mood = -1;
 let enterAt = -1e9, firing = new Set(), shownCoins = null;
-const RAYS = ["#ff4f9a", "#3fe0a0", "#ffb13d", "#4fb4ff"];
-const BOSS_RAY = {marea: "#35c8ff", carcelero: "#ffa53d", niebla: "#b3a4ff", maldito: "#8dff5a"};
+const RAYS = ["#ff4f9a", "#3fe0a0", "#ffb13d", "#4fb4ff", "#ff7a3d", "#3fd6e0"];
+const BOSS_RAY = {marea: "#35c8ff", carcelero: "#ffa53d", niebla: "#b3a4ff", maldito: "#8dff5a", urraca: "#6f86ff", telon: "#ff4d5e",
+  medusa: "#7be08a", trilero: "#ffd23d", relojero: "#ff9f5a", damero: "#d9ccff", roto: "#ff3df0"};
 
-function save() { try { localStorage.setItem(KEY, JSON.stringify({run, G, muted})); } catch (e) {} }
+const SOUND_KEY = "tablero-roto.sonido", MUSIC_KEY = "tablero-roto.musica", PACE_KEY = "tablero-roto.ritmo", PROFILE_KEY = "tablero-roto.perfil";
+let fast = false;
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+/* What outlives a run: ranks, records, things found and achievements. */
+const profile = {runs: 0, wins: 0, fights: 0, captures: 0, tier: 1, best: 0, helped: false, board: "clasico", found: {}, beaten: {}, done: {}};
+try {
+  Object.assign(profile, JSON.parse(localStorage.getItem(PROFILE_KEY)) || {});
+  music = localStorage.getItem(MUSIC_KEY) !== "off"; fast = localStorage.getItem(PACE_KEY) === "fast";
+} catch (e) {}
+const saveProfile = () => store(PROFILE_KEY, JSON.stringify(profile));
+const foundOf = list => Object.keys(list).filter(id => profile.found[id]).length;
+
+/* Each test gets c: the finished fight and its report. */
+const DEEDS = {
+  primera:   {n: "Primera sangre",    d: "Gana un combate.", t: c => c.win},
+  jefe:      {n: "Cazajefes",         d: "Vence a un jefe.", t: c => c.win && c.boss},
+  partida:   {n: "Tablero limpio",    d: "Completa una partida.", t: c => c.cleared},
+  relampago: {n: "Relámpago",         d: "Gana un combate en 6 turnos o menos.", t: c => c.win && c.G.turn <= 6},
+  intacto:   {n: "Sin un rasguño",    d: "Vence a un jefe sin perder ninguna pieza.", t: c => c.win && c.boss && !c.r.lost.length},
+  humilde:   {n: "A pelo",            d: "Vence a un jefe sin tener gambitos.", t: c => c.win && c.boss && !c.G.gambits.length},
+  solo:      {n: "El último",         d: "Gana un combate con una sola pieza en pie y la reserva vacía.", t: c => c.win && !c.G.reserve.length && c.G.pieces.length === 1},
+  coronas:   {n: "Día de coronación", d: "Corona dos peones en el mismo combate.", t: c => c.G.crowned >= 2},
+  damas:     {n: "Consejo de damas",  d: "Ten tres damas en tu ejército.", t: c => run.army.filter(t => t === "Q").length >= 3},
+  rico:      {n: "Ricachón",          d: "Junta 40 monedas.", t: c => run.coins >= 40},
+  lleno:     {n: "Mano llena",        d: "Lleva cinco gambitos a la vez.", t: c => run.gambits.length >= 5},
+  leyenda:   {n: "De leyenda",        d: "Lleva tres gambitos legendarios a la vez.", t: c => run.gambits.filter(id => GAMBITS[id].r === "epic").length >= 3},
+  corazon:   {n: "De una pieza",      d: "Completa una partida sin perder corazones.", t: c => c.cleared && !run.heartsLost},
+  cien:      {n: "Cien capturas",     d: "Captura 100 piezas entre todas tus partidas.", t: () => profile.captures >= 100},
+  bestiario: {n: "Bestiario",         d: "Vence a los diez jefes.", t: () => Object.keys(BOSSES).every(b => profile.beaten[b])},
+  sabio:     {n: "Coleccionista",     d: "Consigue 25 gambitos distintos entre todas tus partidas.", t: () => foundOf(GAMBITS) >= 25},
+  torre:     {n: "Rango Torre",       d: "Completa una partida en el rango Torre.", t: c => c.cleared && run.tier >= 2},
+  alfil:     {n: "Rango Alfil",       d: "Completa una partida en el rango Alfil.", t: c => c.cleared && run.tier >= 4},
+  final:     {n: "El tablero entero", d: "Vence a El Gran Roto.", t: c => c.win && c.boss === "roto"}
+};
+const BOARDS = {
+  clasico: {n: "Clásico", c: ["#f0d9a8", "#9d5559"], d: "El de siempre.", t: () => true},
+  bosque:  {n: "Bosque",  c: ["#e6edc0", "#4f8a58"], d: "Vence a un jefe.", t: () => profile.done.jefe},
+  noche:   {n: "Noche",   c: ["#bcc5ea", "#4d529a"], d: "Completa una partida.", t: () => profile.done.partida},
+  hielo:   {n: "Hielo",   c: ["#e4f6ff", "#5fa3cf"], d: "Vence a un jefe sin tener gambitos.", t: () => profile.done.humilde},
+  lava:    {n: "Lava",    c: ["#ffb978", "#8a2433"], d: "Captura 100 piezas.", t: () => profile.done.cien},
+  oro:     {n: "Oro",     c: ["#fff0b0", "#c98a1c"], d: "Consigue 25 gambitos distintos.", t: () => profile.done.sabio},
+  rubi:    {n: "Rubí",    c: ["#ffd9d0", "#b32a48"], d: "Completa 3 partidas.", t: () => profile.wins >= 3},
+  vacio:   {n: "Vacío",   c: ["#cdb9ff", "#472480"], d: "Vence a El Gran Roto.", t: () => profile.done.final}
+};
+function paintBoard() {
+  const [light, dark] = (BOARDS[profile.board] || BOARDS.clasico).c;
+  $("stage").style.setProperty("--sq-light", light); $("stage").style.setProperty("--sq-dark", dark);
+}
+
+let toastAt = 0;
+function toast(title, text, art) {
+  const now = performance.now(), at = Math.max(now, toastAt);
+  toastAt = at + 2700;
+  setTimeout(() => { spawn($("fx"), "toast", `${icon(art)}<span><b>${title}</b>${text}</span>`, "", 2600); SFX.buy(); }, at - now);
+}
+/* Writes down what this run has shown, and hands out what it earned. */
+function discover() {
+  let news = false;
+  for (const id of [...run.gambits, ...run.tiles.map(t => t.type), ...run.items]) if (!profile.found[id]) { profile.found[id] = 1; news = true; }
+  if (G && G.boss && !profile.found[G.boss]) { profile.found[G.boss] = 1; news = true; }
+  if (news) saveProfile();
+}
+function reward(c) {
+  discover();
+  const open = Object.keys(BOARDS).filter(id => BOARDS[id].t());
+  for (const id in DEEDS) if (!profile.done[id] && DEEDS[id].t(c)) { profile.done[id] = 1; toast("¡Logro! " + DEEDS[id].n, DEEDS[id].d, "cup"); }
+  for (const id in BOARDS) if (!open.includes(id) && BOARDS[id].t()) toast("Tablero nuevo", BOARDS[id].n, "star");
+  saveProfile();
+}
+
+let saveOk = true;
+const isOver = () => !!(G && G.done) && (run.hearts <= 0 || (G.done.result === "win" && !run.shop));
+
+/* The run lives in this browser. A finished run is cleared, so there is nothing stale to continue. */
+function save(state = G) {
+  try {
+    if (isOver()) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, JSON.stringify({run, G: state}));
+    saveOk = true;
+  } catch (e) { saveOk = false; }
+  discover();
+}
 function load(data) {
   let s = data && data.run ? data : null;
   if (!s) { try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
-  if (!s || !s.run || !s.run.bosses || !FIGHTS[s.run.fight]) return false;
-  run = s.run; G = s.G; muted = !!s.muted;
+  try {
+    const m = localStorage.getItem(SOUND_KEY); muted = m === null ? !!(s && s.muted) : m === "off";
+    /* Whoever had silenced the game before music had its own switch keeps it silent. */
+    if (muted && localStorage.getItem(MUSIC_KEY) === null) music = false;
+  } catch (e) {}
+  if (!s || !s.run || !s.run.bosses || !FIGHTS[s.run.fight] || !s.G || !Array.isArray(s.G.pieces)) return false;
+  run = upgradeSave(s.run); G = s.G; G.fired = [];
+  if (isOver()) { G = null; return false; }
   return true;
 }
 
 const myPiece = id => G.pieces.find(p => p.id === id);
 const HOW = {P: "Avanza 1 y captura en diagonal.", N: "Salta en L.", B: "Va en diagonal.", R: "Va en línea recta.", Q: "Va recto y en diagonal.", K: "Da un paso en cualquier dirección."};
-const skinOf = p => p.side === "foe" ? (p.armor ? "steel" : "foe") : (isProtected(G, p) ? "safe" : "me");
-const pieceImg = (type, skin = "me") => `<img src="${pieceURL(type, skin)}" alt="">`;
+const skinOf = p => p.side === "foe" ? (p.stone ? "stone" : p.armor ? "steel" : p.gold ? "gold" : "foe") : p.ghost ? "ghost" : isProtected(G, p) ? "safe" : "me";
+const pieceImg = (type, skin = type.length > 1 ? "ghost" : "me") => `<img src="${pieceURL(type[0], skin)}" alt="">`;
+const manName = r => NAMES[r[0]] + (ghostly(r) ? " fantasma" : "");
+const veiled = p => p.side === "foe" && !G.started && bossIs(G, "telon");
 const tileText = t => t === "maldita" ? CURSE_TEXT : TILES[t].d;
 
 /* ===================== drawing ===================== */
@@ -1184,7 +1788,7 @@ function options() {
     if (sel.id === "cemento") for (const k of [...G.holes, ...G.cracked]) if (!G.water.includes(k)) { const [x, y] = k.split(",").map(Number); map.set(k, {kind: "item", x, y}); }
     return map;
   }
-  if (!G.started) return map;
+  if (!G.started || G.skip) return map;
   if (sel.kind === "piece") {
     const p = myPiece(sel.id);
     if (p) for (const [x, y] of moves(G, p)) map.set(key(x, y), {kind: "move", id: p.id, x, y});
@@ -1208,11 +1812,11 @@ function slot(parent, html, label, fn) {
 function render() {
   const f = fightInfo(run);
   const stageNo = Math.floor(run.fight / 3);
-  const moodNow = f.boss ? 3 : stageNo % 3;
+  const moodNow = f.boss ? 3 : [0, 1, 2, 4, 5][stageNo % 5];
   if (mood !== moodNow) { mood = moodNow; backdrop(mood); $("stage").style.setProperty("--ray", RAYS[mood]); }
   $("stage").style.setProperty("--ray", BOSS_RAY[f.boss] || RAYS[mood]);
   $("name").textContent = f.n;
-  $("stageNo").textContent = (run.fight + 1) + "/" + FIGHTS.length;
+  $("stageNo").textContent = (run.fight + 1) + "/" + runLength(run);
   $("title").classList.toggle("boss", !!f.boss);
   $("hearts").innerHTML = icon("heart").repeat(Math.max(0, run.hearts));
   $("hearts").setAttribute("aria-label", run.hearts + " corazones");
@@ -1221,6 +1825,10 @@ function render() {
   if (shownCoins !== null && purse !== shownCoins) { $("coins").classList.remove("bump"); void $("coins").offsetWidth; $("coins").classList.add("bump"); }
   shownCoins = purse;
   $("mute").innerHTML = icon(muted ? "silent" : "sound");
+  $("mute").setAttribute("aria-label", muted ? "Poner efectos de sonido" : "Quitar efectos de sonido");
+  $("tune").innerHTML = icon(music ? "note" : "nonote");
+  $("tune").setAttribute("aria-label", music ? "Quitar música" : "Poner música");
+  $("menu").innerHTML = icon("menu");
   $("rotate").innerHTML = icon("rotate");
   $("rotate").setAttribute("aria-label", wide ? "Jugar en vertical" : "Jugar en horizontal");
 
@@ -1239,7 +1847,7 @@ function render() {
   cell = Math.floor(Math.max(30, Math.min(62, (area.clientWidth - 18) / G.cols, (area.clientHeight - 18 - lair) / (G.rows + .2))));
   const board = $("board");
   board.style.width = G.cols * cell + "px"; board.style.height = G.rows * cell + "px";
-  board.querySelectorAll(".sq,.mark,.nametag,#arrows").forEach(e => e.remove());
+  board.querySelectorAll(".sq,.mark,.nametag,.crownpick,#arrows").forEach(e => e.remove());
 
   const opts = options(), flood = G.started ? tideDue(G) : -1;
   const placing = !!sel && sel.kind === "tile", mending = !!sel && sel.kind === "item" && sel.id === "cemento";
@@ -1263,6 +1871,7 @@ function render() {
   effects(board);
 
   for (const p of G.pieces) {
+    if (veiled(p)) continue;
     let el = pieceEls.get(p.id);
     const fresh = !el;
     if (fresh) {
@@ -1313,42 +1922,69 @@ function render() {
     board.appendChild(tag);
   }
   drawArrows(board);
+  if (sel && sel.kind === "crown") drawCrown(board);
   drawReserve(f);
   beast();
   drawItems();
 
-  const hint = f.boss ? f.n + ": " + f.rule
+  const hint = G.skip ? "Este turno lo pierdes: el rival juega primero. Mira sus flechas y pulsa el botón."
+    : f.boss ? f.n + ": " + f.rule
     : G.started ? "Las flechas rojas son lo que hará el rival después de tu jugada."
     : "Coloca tus piezas: toca una y luego una casilla sin rayas.";
   say(note || (G.started && fogged(G) ? "La Niebla oculta sus flechas este turno." : hint));
-  $("dots").innerHTML = Array.from({length: QUIET_LIMIT}, (_, i) => `<i class="${G.started && i < G.quiet ? "on" : ""}"></i>`).join("");
+  $("dots").innerHTML = Array.from({length: quietLimit(G)}, (_, i) => `<i class="${G.started && i < G.quiet ? "on" : ""}"></i>`).join("");
   $("crumble").classList.toggle("alert", G.cracked.length > 0);
   const go = $("go");
-  go.textContent = G.started ? "Esperar" : "¡Al ataque!";
-  go.className = G.started ? "" : "green";
+  go.innerHTML = !G.started ? "¡Al ataque!" : G.skip ? "Turno perdido" : G.toll ? `Esperar <small>${icon("coin")}1</small>` : "Esperar";
+  go.className = !G.started || G.skip ? "green" : "";
   go.disabled = busy;
   $("turn").innerHTML = !G.started ? `Piezas <b>${G.pieces.filter(p => p.side === "me").length}/${run.board}</b>` : busy ? "Rival..." : "¡Tu turno!";
 }
 
+/* Four pieces to choose from, right below the square where the pawn is crowned. */
+function drawCrown(board) {
+  const a = sel.action, p = crowns(G, a);
+  if (!p) return;
+  const x = a.kind === "move" ? a.x : p.x, y = a.kind === "move" ? a.y : p.y, size = Math.max(cell, 44), width = size * 4 + 18;
+  const spot = document.createElement("div");
+  spot.className = "mark cursor"; place(spot, x, y); board.appendChild(spot);
+  const box = document.createElement("div");
+  box.className = "crownpick card";
+  const middle = Math.max(width / 2 - 6, Math.min(G.cols * cell - width / 2 + 6, (x + .5) * cell));
+  box.style.left = middle - width / 2 + "px"; box.style.width = width + "px";
+  box.style.top = (y < G.rows - 2 ? (y + 1) * cell + 6 : y * cell - size - 18) + "px";
+  for (const type of CROWNS) {
+    const b = slot(box, pieceImg(type), "Coronar como " + NAMES[type].toLowerCase(), () => { if (!busy) act({...a, promote: type}); });
+    b.style.width = b.style.height = size + "px";
+  }
+  board.appendChild(box);
+}
+/* A move that crowns a pawn asks for the piece first. Tapping anywhere else calls it off. */
+function request(action) {
+  if (!crowns(G, action)) return act(action);
+  sel = {kind: "crown", action}; note = "¡Tu peón corona! Elige su nueva pieza, o toca otra casilla para cancelar.";
+  SFX.pick(); render();
+}
+
 function drawReserve(f) {
   const res = $("reserve"); res.innerHTML = "";
-  const locked = f.boss === "carcelero";
+  const locked = bossIs(G, "carcelero");
   const loose = G.started ? [] : run.tiles.map((t, i) => ({t, i})).filter(o => o.t.x === null);
   const guard = !G.started && sel && sel.kind === "piece" && G.pieces.filter(p => p.side === "me").length > 1;
   const slots = Math.max(G.reserve.length, 3 - loose.length - (guard ? 1 : 0));
   for (let i = 0; i < slots; i++) {
     const type = G.reserve[i];
-    const b = slot(res, type ? pieceImg(type) : "", type ? NAMES[type] + " en reserva" : "Hueco de reserva", type ? () => {
+    const b = slot(res, type ? pieceImg(type) : "", type ? manName(type) + " en reserva" : "Hueco de reserva", type ? () => {
       if (busy) return;
       if (locked) { note = "El Carcelero tiene tu reserva encerrada."; return render(); }
-      sel = {kind: "reserve", index: i}; note = NAMES[type] + " en reserva. Toca una casilla para desplegarlo."; SFX.pick(); render();
+      sel = {kind: "reserve", index: i}; note = manName(type) + " en reserva. " + (ghostly(type) ? GHOST_TEXT + " " : "") + "Toca una casilla para desplegar."; SFX.pick(); render();
     } : null);
     if (type) b.classList.add("man");
     if (type && locked) b.classList.add("locked");
     if (type && sel && sel.kind === "reserve" && sel.index === i) b.classList.add("sel");
   }
-  if (guard) slot(res, "<small>Guardar</small>", "Mandar a la reserva",
-    () => { const p = myPiece(sel.id); G.pieces.splice(G.pieces.indexOf(p), 1); G.reserve.push(p.type); sel = null; SFX.move(); render(); });
+  if (guard) slot(res, "<small>Retirar</small>", "Mandar a la reserva",
+    () => { const p = myPiece(sel.id); G.pieces.splice(G.pieces.indexOf(p), 1); G.reserve.push(p.base || p.type); sel = null; SFX.move(); render(); save(); });
   for (const {t, i} of loose) {
     const b = slot(res, icon(t.type), TILES[t.type].n, () => { sel = {kind: "tile", index: i}; note = TILES[t.type].n + ": " + TILES[t.type].d + " Toca una casilla sin rayas."; SFX.pick(); render(); });
     b.classList.add("tileslot");
@@ -1410,9 +2046,10 @@ function effects(board) {
     if (was.armor && !p.armor) { floatText(cx, cy, "¡Clang!"); burst(board, cx, cy, ["#dfe6ff", "#9aa3bd"], 14, cell); SFX.hit(); shake(); }
     if (!was.armor && p.armor) { floatText(cx, cy, "¡Placa!", "cool"); burst(board, cx, cy, ["#9fd0ff", "#ffffff"], 12, cell); }
     if (was.type !== p.type) {
-      floatText(cx, cy, p.type === "Q" ? "¡Dama!" : "¡Maldito!", p.type === "Q" ? "coin" : "hit");
-      burst(board, cx, cy, p.type === "Q" ? ["#ffcb3d", "#fff2c4"] : ["#8dff5a", "#6a2390"], 20, cell * 1.4);
-      if (p.type === "Q") SFX.win();
+      const up = p.type !== "P";
+      floatText(cx, cy, up ? "¡" + NAMES[p.type] + "!" : "¡Maldito!", up ? "coin" : "hit");
+      burst(board, cx, cy, up ? ["#ffcb3d", "#fff2c4"] : ["#8dff5a", "#6a2390"], 20, cell * 1.4);
+      if (up) SFX.win();
     }
   }
   seen = new Map(G.pieces.map(p => [p.id, {x: p.x, y: p.y, side: p.side, type: p.type, armor: p.armor}]));
@@ -1466,7 +2103,7 @@ function drawArrows(board) {
 }
 
 /* ===================== input ===================== */
-const foeText = p => NAMES[p.type] + " rival. " + HOW[p.type] + (p.armor ? " Lleva armadura: golpéalo dos veces." : "") + (p.stuck ? " Está atrapado en el cepo." : "");
+const foeText = p => NAMES[p.type] + " rival. " + HOW[p.type] + (p.armor ? " Lleva armadura: golpéalo dos veces." : "") + (p.stuck ? " Está atrapado en el cepo." : "") + (p.stone ? " Es de piedra: este turno no se puede capturar." : "") + (p.gold ? " Es de oro: capturarla da +4." : "");
 
 function tap(x, y) {
   if (busy) return;
@@ -1480,10 +2117,10 @@ function tap(x, y) {
   }
   if (!G.started) return setupTap(x, y, p);
   const a = options().get(key(x, y));
-  if (a) return act(a);
+  if (a) return request(a);
   if (p) {
     sel = {kind: p.side === "me" ? "piece" : "foe", id: p.id};
-    note = p.side === "me" ? NAMES[p.type] + ": verde es seguro, rojo te lo capturan." : foeText(p);
+    note = p.side === "foe" ? foeText(p) : G.skip ? "" : NAMES[p.type] + (p.ghost ? " fantasma: desaparece al acabar el combate." : ": verde es seguro, rojo te lo capturan.");
     SFX.pick();
   } else { sel = null; note = G.tiles[key(x, y)] ? tileText(G.tiles[key(x, y)]) : ""; }
   render();
@@ -1494,41 +2131,57 @@ function setupTap(x, y, p) {
     const t = run.tiles[sel.index];
     if (!tileSquare(x, y)) return render();
     t.x = x; t.up = G.rows - 1 - y; G.tiles[key(x, y)] = t.type;
-    sel = null; note = ""; SFX.move(); return render();
+    sel = null; note = ""; SFX.move(); render(); return save();
   }
   if (p && p.side === "me") { sel = {kind: "piece", id: p.id}; note = NAMES[p.type] + ". " + HOW[p.type]; SFX.pick(); return render(); }
-  if (p) { note = foeText(p); return render(); }
+  if (p) { note = veiled(p) ? "El Telón no deja ver sus piezas todavía." : foeText(p); return render(); }
   if (G.tiles[key(x, y)] && !sel) { note = tileText(G.tiles[key(x, y)]); return render(); }
   if (!sel || !setupSquare(x, y)) return render();
   if (sel.kind === "piece") { const m = myPiece(sel.id); m.x = x; m.y = y; }
   else if (sel.kind === "reserve") {
-    if (G.pieces.filter(o => o.side === "me").length >= run.board) { note = "Caben " + run.board + " piezas al empezar. Guarda una primero."; return render(); }
-    G.pieces.push({id: G.nextId++, type: G.reserve.splice(sel.index, 1)[0], side: "me", x, y});
+    if (G.pieces.filter(o => o.side === "me").length >= run.board) { note = "Caben " + run.board + " piezas al empezar. Retira una primero."; return render(); }
+    const type = G.reserve.splice(sel.index, 1)[0];
+    G.pieces.push({id: G.nextId++, type, base: type, side: "me", x, y});
   }
-  sel = null; note = ""; SFX.move(); render();
+  sel = null; note = ""; SFX.move(); render(); save();
 }
 
-const wait = ms => new Promise(r => setTimeout(r, ms));
+const wait = ms => new Promise(r => setTimeout(r, fast ? ms * .4 : ms));
+
+/* The board as it will be once the enemy has answered. Closing the game mid-animation resumes from here. */
+function settle(from) {
+  const g = clone(from);
+  if (outcome(g)) return g;
+  for (const it of g.intents) { resolveIntent(g, it); if (outcome(g)) return g; }
+  g.intents = [];
+  endTurn(g);
+  if (!outcome(g)) planEnemy(g);
+  return g;
+}
+
+/* Makes the gambits that have just gone off jump on their rail. */
+function spark() {
+  firing = new Set(G.fired || []); G.fired = [];
+  if (firing.size) setTimeout(() => { firing = new Set(); }, 700);
+}
 
 async function act(action) {
   busy = true; sel = null; note = "";
-  const mover = action.kind === "move" ? myPiece(action.id) : null, prey = mover ? at(G, action.x, action.y) : null;
-  const pre = {type: mover && mover.type, earned: G.earned, debut: G.debut, border: !!prey && onBorder(G, prey.x, prey.y), hit: !!prey && !prey.armor};
+  const prey = action.kind === "move" ? at(G, action.x, action.y) : null, before = G.earned;
+  if (prey && !prey.armor) { profile.captures++; run.taken++; }
   const {extra} = playerAct(G, action);
   if (action.kind !== "pass") SFX.move();
-  const fired = [];
-  if (pre.hit) fired.push(pre.border && "botin", pre.type === "P" && "cazador", !pre.debut && "estreno", pre.type === "P" && "trueno", pre.type === "N" && extra && "carga", "quemada");
-  if (mover && pre.type === "P" && mover.type === "Q") fired.push("cantera");
-  firing = new Set(fired.filter(id => id && has(G, id)));
+  spark();
   render();
-  if (firing.size) setTimeout(() => { firing = new Set(); }, 700);
-  const gain = G.earned - pre.earned;
+  const gain = G.earned - before;
   if (gain > 0) {
     const bx = (action.x + .5) * cell, by = (action.y + .5) * cell, at0 = pos($("board"));
     setTimeout(() => floatText(bx, by + cell * .35, "+" + gain, "coin"), 120);
     flyCoins(at0.x + bx, at0.y + by, gain);
   }
   if (!outcome(G) && extra) { busy = false; note = "¡Turno extra!"; banner("¡Turno extra!", "", "cool"); SFX.buy(); render(); return save(); }
+  const next = settle(G);
+  save(next);
   if (!outcome(G)) {
     for (const it of [...G.intents]) {
       await wait(330);
@@ -1540,24 +2193,50 @@ async function act(action) {
   }
   await wait(280);
   const wet = G.water.length;
-  if (!outcome(G)) { endTurn(G); if (!outcome(G)) planEnemy(G); }
+  if (!outcome(G)) G = next;
   busy = false;
+  spark();
   const result = outcome(G);
   render();
   if (result) { busy = true; await wait(500); return conclude(result); }
   if (G.water.length > wet) banner("¡Sube la marea!", "", "cool");
-  else if (G.cracked.length) banner("¡Derrumbe!", "Una casilla se agrieta", "lose");
-  if (G.cracked.length) note = "¡La casilla agrietada caerá al acabar tu turno!";
+  else if (G.skip) banner("¡Tictac!", "Pierdes tu siguiente turno", "lose");
+  else if (G.cracked.length) banner("¡Derrumbe!", G.cracked.length > 1 ? "Se agrietan " + G.cracked.length + " casillas" : "Una casilla se agrieta", "lose");
+  if (G.stolen) { note = "La Urraca te ha robado de la reserva: " + NAMES[G.stolen].toLowerCase() + "."; G.stolen = null; }
+  else if (G.skip) note = "Te han capturado una pieza y pierdes este turno. Pulsa el botón.";
+  else if (G.cracked.length) note = G.cracked.length > 1 ? "¡Las casillas agrietadas caerán al acabar tu turno!" : "¡La casilla agrietada caerá al acabar tu turno!";
   else if (tideDue(G) >= 0) note = "¡La marea subirá al acabar tu turno!";
   render(); save();
 }
 
 $("go").onclick = () => {
   if (busy) return;
-  if (!G.started) { G.started = true; sel = null; note = ""; planEnemy(G); SFX.buy(); banner("¡Al ataque!"); render(); save(); }
-  else act({kind: "pass"});
+  if (!G.started) { sel = null; note = ""; beginFight(G); spark(); SFX.buy(); banner("¡Al ataque!", bossIs(G, "trilero") ? "El Trilero ha barajado tus piezas" : ""); render(); save(); }
+  else request({kind: "pass"});
 };
-$("mute").onclick = () => { muted = !muted; render(); save(); SFX.pick(); };
+$("mute").onclick = () => {
+  muted = !muted;
+  store(SOUND_KEY, muted ? "off" : "on");
+  if (!busy) { note = muted ? "Efectos de sonido apagados." : "Efectos de sonido encendidos."; render(); }
+  $("mute").innerHTML = icon(muted ? "silent" : "sound");
+  SFX.pick();
+};
+function toggleMusic() {
+  music = !music;
+  store(MUSIC_KEY, music ? "on" : "off");
+  unlock(); SFX.pick();
+}
+$("tune").onclick = () => {
+  toggleMusic();
+  if (!busy) { note = music ? "Música encendida." : "Música apagada."; render(); }
+  $("tune").innerHTML = icon(music ? "note" : "nonote");
+};
+/* The same switch for the screens that hide the header. */
+function tuneButton(parent) {
+  const b = add(parent, "button", "tune", "", () => { toggleMusic(); paint(); });
+  const paint = () => { b.innerHTML = icon(music ? "note" : "nonote"); b.setAttribute("aria-label", music ? "Quitar música" : "Poner música"); };
+  paint();
+}
 $("rotate").onclick = () => { if (busy) return; setView(wide ? "v" : "h"); if (G.done) showDone(); SFX.pick(); };
 
 /* ===================== screens ===================== */
@@ -1575,7 +2254,7 @@ function add(parent, tag, cls, html, fn) {
 function announce() {
   const f = fightInfo(run);
   if (f.boss) { banner("¡Jefe! " + f.n, f.rule, "boss"); SFX.lose(); }
-  else banner(f.n, "Combate " + (run.fight + 1) + " de " + FIGHTS.length, "cool");
+  else banner(f.n, "Combate " + (run.fight + 1) + " de " + runLength(run), "cool");
 }
 function enterBoard() {
   pieceEls.clear(); seen = new Map(); seenHoles = new Set(G.holes); $("board").innerHTML = "";
@@ -1588,12 +2267,16 @@ function nextFight() {
 }
 
 function conclude(result) {
-  const report = finishFight(run, G, result);
+  const report = finishFight(run, G, result), win = result === "win", cleared = win && !run.shop;
   G = {...G, done: report};
   save();
+  profile.fights++; profile.best = Math.max(profile.best, run.wins);
+  if (win && G.boss) profile.beaten[G.boss] = 1;
+  if (cleared) { profile.wins++; if (run.tier === profile.tier && profile.tier < TIERS.length) { profile.tier++; report.rank = profile.tier; } }
+  reward({win, cleared, G, r: report, boss: G.boss});
   if (result === "win") { banner("¡Victoria!", "+" + (report.captured + report.bonus + report.interest) + " monedas", "win"); confetti(); SFX.win(); }
-  else { banner("¡Has caído!", run.hearts > 0 ? "Pierdes un corazón" : "", "lose"); SFX.lose(); }
-  setTimeout(() => { busy = false; showDone(); }, 1300);
+  else { banner("¡Has caído!", report.spared ? "Segundo aliento te salva el corazón" : run.hearts > 0 ? "Pierdes un corazón" : "", "lose"); SFX.lose(); }
+  setTimeout(() => { busy = false; showDone(); }, fast ? 700 : 1300);
 }
 
 function showDone() {
@@ -1603,17 +2286,21 @@ function showDone() {
 }
 
 function showEnd(won) {
-  openScreen(`<div class="plate sign">${won ? "¡Victoria!" : "Se rompió"}</div>
-    <div class="panel"><p>${won ? "Has superado las tres fases." : "Has caído en " + fightInfo(run).n + "."}</p>
-    <p>Combates ganados: ${run.wins} · Gambitos: ${run.gambits.length}</p></div>`);
+  openScreen(`<div class="col"><div class="plate sign">${won ? "¡Victoria!" : "Se rompió"}</div>
+    <div class="panel"><p>${won ? "Has superado todas las fases en el rango " + TIERS[run.tier - 1].n + "." : "Has caído en " + fightInfo(run).n + "."}</p>
+    ${G.done.rank ? `<p class="warn">Rango nuevo: ${TIERS[G.done.rank - 1].n}</p>` : ""}
+    <p>Combates ganados: ${run.wins} · Tu récord: ${profile.best}</p><p>Capturas: ${run.taken} · Piezas perdidas: ${run.dead}</p></div></div><div class="col"></div>`);
   if (won) confetti(160);
-  add($("sheet"), "button", "green big", "Otra partida", () => { run = newRun(); nextFight(); });
+  const col = $("sheet").children[1];
+  add(col, "button", "green big", "Otra partida", () => play(() => showEnd(won)));
+  add(col, "button", "blue big", "Colección", () => showBook("gambitos", () => showEnd(won)));
+  add(col, "button", "big", "Al inicio", () => showTitle(false));
 }
 
 const price = n => `<span class="price">${icon("coin")}${n}</span>`;
 function shopItem(parent, ref, html, cost, label, extra = "") {
   const on = shopSel && shopSel.kind === ref.kind && shopSel.id === ref.id;
-  const rarity = ref.kind === "gambit" || ref.kind === "peek" ? " r-" + GAMBITS[ref.id].r : "";
+  const rarity = GAMBITS[ref.id] ? " r-" + GAMBITS[ref.id].r : "";
   const b = add(parent, "button", "item " + extra + rarity + (on ? " sel" : ""), html + (cost === null ? "" : price(cost)), () => { shopSel = ref; SFX.pick(); showShop(); });
   b.setAttribute("aria-label", label);
   return b;
@@ -1624,25 +2311,32 @@ function showShop() {
   openScreen(`<div class="col"><div class="plate sign">TIENDA</div></div><div class="col"></div>`);
   const [colA, colB] = $("sheet").children;
   const panel = add(colA, "div", "panel");
-  add(panel, "p", "", (r.result === "win" ? `¡Ganado! Capturas ${r.captured} · premio ${r.bonus} · interés ${r.interest}` : "Pierdes un corazón. Recibes 2 monedas y repites.") + ` <b class="purse">${icon("coin")}${run.coins}</b>`);
+  add(panel, "p", "", (r.result === "win" ? `¡Ganado! Combate ${r.captured} · premio ${r.bonus} · interés ${r.interest}` : (r.spared ? "Segundo aliento se rompe y salva tu corazón." : "Pierdes un corazón.") + " Recibes 2 monedas y repites con todo tu ejército.") + ` <b class="purse">${icon("coin")}${run.coins}</b>`);
+  const gone = (r.lost || []).map(t => NAMES[t].toLowerCase()).join(", ");
+  if (gone) add(panel, "p", "warn", "Has perdido: " + gone + "." + (r.recruits ? " Se alista algún peón para llegar a " + MIN_ARMY + "." : ""));
 
-  const shelf = add(panel, "div", "shelf");
-  const re = add(shelf, "button", "blue", `Cambiar<br>${icon("coin")} 2`, () => {
-    run.coins -= 2; const old = s; run.shop = {...makeShop(run), tiles: old.tiles, items: old.items, spin: old.spin, pack: old.pack};
+  const shelf = add(panel, "div", "shelf"), again = cost(run, 2);
+  const re = add(shelf, "button", "blue", `Cambiar<br>${icon("coin")} ${again}`, () => {
+    run.coins -= again; const fresh = makeShop(run); s.gambits = fresh.gambits; s.pieces = fresh.pieces;
     shopSel = null; SFX.buy(); save(); showShop();
   });
-  re.id = "reroll"; re.disabled = run.coins < 2;
-  for (const id of s.gambits) shopItem(shelf, {kind: "gambit", id}, icon(id), GAMBITS[id].p, GAMBITS[id].n);
+  re.id = "reroll"; re.disabled = run.coins < again;
+  for (const id of s.gambits) shopItem(shelf, {kind: "gambit", id}, icon(id), cost(run, GAMBITS[id].p), GAMBITS[id].n);
 
   const shelf2 = add(panel, "div", "shelf");
-  if (s.piece) shopItem(shelf2, {kind: "piece", id: s.piece}, pieceImg(s.piece), PIECE_PRICE[s.piece], NAMES[s.piece], "piecef");
-  for (const id of s.tiles) shopItem(shelf2, {kind: "tile", id}, icon(id), TILES[id].p, TILES[id].n, "tilef");
-  for (const id of s.items) shopItem(shelf2, {kind: "item", id}, icon(id), ITEMS[id].p, ITEMS[id].n, "trickf");
+  s.pieces.forEach((t, id) => shopItem(shelf2, {kind: "piece", id}, pieceImg(t), cost(run, PIECE_PRICE[t]), NAMES[t], "piecef"));
+  for (const id of s.tiles) shopItem(shelf2, {kind: "tile", id}, icon(id), cost(run, TILES[id].p), TILES[id].n, "tilef");
+  for (const id of s.items) shopItem(shelf2, {kind: "item", id}, icon(id), cost(run, ITEMS[id].p), ITEMS[id].n, "trickf");
 
   const shelf3 = add(panel, "div", "shelf");
-  if (s.pack !== "done") shopItem(shelf3, {kind: "pack", id: "pack"}, icon("pack"), s.pack ? null : PACK_COST, "Sobre misterioso", "packf");
-  if (BOARD_COST[run.board]) shopItem(shelf3, {kind: "squad", id: "squad"}, icon("squad"), BOARD_COST[run.board], "Ampliar escuadra");
+  if (s.pack !== "done") shopItem(shelf3, {kind: "pack", id: "pack"}, icon("pack"), s.pack ? null : cost(run, PACK_COST), PACKS[s.packKind].n, {gambit: "packf", piece: "piecef", tile: "tilef"}[s.packKind]);
+  if (BOARD_COST[run.board]) shopItem(shelf3, {kind: "squad", id: "squad"}, icon("squad"), cost(run, BOARD_COST[run.board]), "Ampliar escuadra");
   shopItem(shelf3, {kind: "slot", id: "slot"}, icon("slot"), s.spin ? null : SPIN_COST, "Tragaperras");
+  if (graveOpen(run)) {
+    add(panel, "p", "", "Cementerio");
+    const yard = add(panel, "div", "shelf yard");
+    run.grave.forEach((t, id) => shopItem(yard, {kind: "grave", id}, pieceImg(t, "ghost"), graveCost(run, t), "Recuperar " + NAMES[t].toLowerCase()));
+  }
 
   describe(add(colB, "div", "card detail"));
 
@@ -1654,10 +2348,22 @@ function showShop() {
     if (shopSel && shopSel.kind === "own" && shopSel.id === id) b.classList.add("sel");
   }
 
+  const troop = add(colB, "div", "own troop");
+  run.army.forEach((t, id) => {
+    const b = slot(troop, pieceImg(t), NAMES[t] + " de tu ejército", () => { shopSel = {kind: "mine", id}; SFX.pick(); showShop(); });
+    if (shopSel && shopSel.kind === "mine" && shopSel.id === id) b.classList.add("sel");
+  });
+
   const f = fightInfo(run);
-  add(colB, "div", "card preview" + (f.boss ? " danger" : ""), `<b>Siguiente: ${f.n}</b> (${run.fight + 1}/${FIGHTS.length})<br>${f.boss ? f.rule : "Rivales: " + f.army.map(t => NAMES[t].toLowerCase()).join(", ") + "."}`);
+  add(colB, "div", "card preview" + (f.boss ? " danger" : ""), `<b>Siguiente: ${f.n}</b> (${run.fight + 1}/${runLength(run)})<br>${f.boss ? f.rule : "Rivales: " + f.army.map(t => NAMES[t].toLowerCase()).join(", ") + (run.tier >= 5 ? " y uno más." : ".")}`);
   add(colB, "button", "green big next", "¡Siguiente!", nextFight);
+  const foot = add(colB, "div", "choices foot");
+  add(foot, "button", "blue big quit", "Guardar y salir", leave);
+  tuneButton(foot);
   $("screen").scrollTop = top;
+  /* On a tall screen the description may be below the fold: bring its button above "Siguiente". */
+  const card = colB.firstChild, need = card.offsetTop + card.offsetHeight + 74 - $("screen").clientHeight;
+  if (shopSel && !wide && top < need) $("screen").scrollTop = need;
 }
 
 function buyButton(box, cost, blocked, fn) {
@@ -1668,65 +2374,86 @@ function buyButton(box, cost, blocked, fn) {
 
 function describe(box) {
   const s = run.shop;
-  if (!shopSel) { add(box, "span", "", "Toca algo para ver qué hace. Cada 5 monedas guardadas dan +1 al ganar."); return; }
+  if (!shopSel) { add(box, "span", "", "Toca algo para ver qué hace. Cada " + (run.tier >= 4 ? 10 : 5) + " monedas guardadas dan +1 al ganar."); return; }
   const {kind, id} = shopSel;
-  if (kind === "gambit" || kind === "own" || kind === "peek") {
-    const g = GAMBITS[id];
+  if (kind === "gambit" || kind === "own" || (kind === "peek" && s.packKind === "gambit")) {
+    const g = GAMBITS[id], cash = cost(run, g.p);
     add(box, "b", "", g.n);
     add(box, "span", "chip r-" + g.r, RARITY[g.r]);
     add(box, "span", "", rich(g.d));
-    if (kind === "own") add(box, "button", "blue", "Vender +" + Math.floor(g.p / 2), () => {
-      run.coins += Math.floor(g.p / 2); run.gambits = run.gambits.filter(x => x !== id); shopSel = null; SFX.buy(); save(); showShop();
+    if (kind === "own") add(box, "button", "blue", "Vender +" + gambitResale(run, id), () => {
+      run.coins += gambitResale(run, id); if (id === "hucha") run.piggy = 0;
+      run.gambits = run.gambits.filter(x => x !== id); shopSel = null; SFX.buy(); save(); showShop();
     });
-    else if (kind === "peek") add(box, "button", "green", "Elegir", () => { takeFromPack(run, id); shopSel = null; confetti(40); SFX.win(); save(); showShop(); });
-    else buyButton(box, g.p, run.gambits.length >= MAX_GAMBITS && "No hay hueco", () => {
-      run.coins -= g.p; run.gambits.push(id); s.gambits = s.gambits.filter(x => x !== id); shopSel = null;
+    else if (kind === "gambit") buyButton(box, cash, run.gambits.length >= MAX_GAMBITS && "No hay hueco", () => {
+      run.coins -= cash; run.gambits.push(id); s.gambits = s.gambits.filter(x => x !== id); shopSel = null;
     });
-    if (kind !== "peek") return;
+  } else if (kind === "peek") {
+    add(box, "b", "", s.packKind === "piece" ? NAMES[id] : TILES[id].n);
+    add(box, "span", "", rich(s.packKind === "piece" ? HOW[id] : TILES[id].d));
   }
+  if (kind === "peek") add(box, "button", "green", "Elegir", () => { takeFromPack(run, id); shopSel = null; confetti(40); SFX.win(); save(); showShop(); });
+  const full = run.army.length >= MAX_ARMY && "Ejército lleno";
   if (kind === "piece") {
-    add(box, "b", "", NAMES[id]);
-    add(box, "span", "", rich(HOW[id]) + " Al empezar caben " + run.board + " piezas; las demás van a la reserva.");
-    buyButton(box, PIECE_PRICE[id], run.army.length >= MAX_ARMY && "Ejército lleno", () => { run.coins -= PIECE_PRICE[id]; run.army.push(id); s.piece = null; shopSel = null; });
+    const type = s.pieces[id], cash = cost(run, PIECE_PRICE[type]);
+    add(box, "b", "", NAMES[type]);
+    add(box, "span", "", rich(HOW[type]) + " Al empezar caben " + run.board + " piezas; las demás van a la reserva.");
+    buyButton(box, cash, full, () => { run.coins -= cash; if (enlist(run, type)) banner("¡Camada!", "Un peón de regalo", "cool"); s.pieces.splice(id, 1); shopSel = null; });
+  }
+  if (kind === "grave") {
+    const type = run.grave[id];
+    add(box, "b", "", "Recuperar " + NAMES[type].toLowerCase());
+    add(box, "span", "", "Vuelve a tu ejército. Cada pieza que recuperas encarece 1 moneda las siguientes.");
+    buyButton(box, graveCost(run, type), full, () => { revive(run, id); shopSel = null; });
+  }
+  if (kind === "mine") {
+    const type = run.army[id];
+    add(box, "b", "", NAMES[type] + " de tu ejército");
+    add(box, "span", "", rich(HOW[type]) + " Si te la capturan en un combate que ganas, la pierdes.");
+    const few = run.army.length <= MIN_ARMY;
+    add(box, "button", "blue", few ? "Mínimo " + MIN_ARMY + " piezas" : "Vender +" + resale(run, PIECE_PRICE[type]), () => { if (sellPiece(run, id)) { shopSel = null; SFX.buy(); save(); showShop(); } }).disabled = few;
   }
   if (kind === "tile") {
+    const cash = cost(run, TILES[id].p);
     add(box, "b", "", TILES[id].n);
     add(box, "span", "", rich(TILES[id].d) + " La colocas antes de cada combate.");
-    buyButton(box, TILES[id].p, run.tiles.length >= MAX_TILES && "Máximo " + MAX_TILES + " casillas", () => {
-      run.coins -= TILES[id].p; run.tiles.push({type: id, x: null, up: 0}); s.tiles = s.tiles.filter(x => x !== id); shopSel = null;
+    buyButton(box, cash, run.tiles.length >= MAX_TILES && "Máximo " + MAX_TILES + " casillas", () => {
+      run.coins -= cash; run.tiles.push({type: id, x: null, up: 0}); s.tiles = s.tiles.filter(x => x !== id); shopSel = null;
     });
   }
   if (kind === "item") {
+    const cash = cost(run, ITEMS[id].p);
     add(box, "b", "", "Truco: " + ITEMS[id].n);
     add(box, "span", "", rich(ITEMS[id].d) + " Un solo uso y no gasta turno.");
-    buyButton(box, ITEMS[id].p, run.items.length >= MAX_ITEMS && "Ya llevas " + MAX_ITEMS, () => {
-      run.coins -= ITEMS[id].p; run.items.push(id); s.items = s.items.filter(x => x !== id); shopSel = null;
+    buyButton(box, cash, run.items.length >= MAX_ITEMS && "Ya llevas " + MAX_ITEMS, () => {
+      run.coins -= cash; run.items.push(id); s.items = s.items.filter(x => x !== id); shopSel = null;
     });
   }
   if (kind === "squad") {
     add(box, "b", "", "Ampliar escuadra");
     add(box, "span", "", "Empiezas cada combate con " + (run.board + 1) + " piezas en el tablero en vez de " + run.board + ".");
-    buyButton(box, BOARD_COST[run.board], false, () => { upgradeBoard(run); shopSel = null; });
+    buyButton(box, cost(run, BOARD_COST[run.board]), false, () => { upgradeBoard(run); shopSel = null; });
   }
   if (kind === "pack" || kind === "peek") {
-    const picking = Array.isArray(s.pack);
+    const picking = Array.isArray(s.pack), sort = s.packKind;
     if (kind === "pack") {
-      add(box, "b", "", "Sobre misterioso");
-      add(box, "span", "", picking ? "Elige uno de los tres:" : "Tres gambitos a elegir uno, con más opciones de raros y legendarios.");
+      add(box, "b", "", PACKS[sort].n);
+      add(box, "span", "", picking ? "Elige uno de los tres:" : PACKS[sort].d);
     }
     if (picking) {
       const row = add(box, "div", "pick");
-      for (const gid of s.pack) shopItem(row, {kind: "peek", id: gid}, icon(gid), null, GAMBITS[gid].n, shopSel.id === gid ? "sel" : "");
+      for (const it of s.pack) shopItem(row, {kind: "peek", id: it}, sort === "piece" ? pieceImg(it) : icon(it), null, sort === "gambit" ? GAMBITS[it].n : sort === "piece" ? NAMES[it] : TILES[it].n,
+        (sort === "piece" ? "piecef " : sort === "tile" ? "tilef " : "") + (shopSel.id === it ? "sel" : ""));
     } else {
-      const full = run.gambits.length >= MAX_GAMBITS;
-      const b = add(box, "button", "green", full ? "No hay hueco" : "Abrir " + PACK_COST, () => {
+      const packed = packFull(run), cash = cost(run, PACK_COST);
+      const b = add(box, "button", "green", packed ? "No hay hueco" : "Abrir " + cash, () => {
         if (!openPack(run)) return;
-        const best = ["epic", "rare", "common"].find(r => run.shop.pack.some(g => GAMBITS[g].r === r));
-        banner("¡" + RARITY[best] + "!", "Elige un gambito", best === "epic" ? "" : best === "rare" ? "boss" : "cool");
-        if (best !== "common") confetti(best === "epic" ? 90 : 40);
+        const best = sort === "gambit" ? ["epic", "rare", "common"].find(r => s.pack.some(g => GAMBITS[g].r === r)) : "common";
+        banner(sort === "gambit" ? "¡" + RARITY[best] + "!" : "¡Sorpresa!", {gambit: "Elige un gambito", piece: "Elige una pieza", tile: "Elige una casilla"}[sort], best === "epic" ? "" : best === "rare" ? "boss" : "cool");
+        confetti(best === "epic" ? 90 : 40);
         SFX.win(); save(); showShop();
       });
-      b.disabled = full || run.coins < PACK_COST;
+      b.disabled = packed || run.coins < cash;
     }
   }
   if (kind === "slot") {
@@ -1740,7 +2467,7 @@ function describe(box) {
       const result = spin(run);
       if (!result) return;
       save(); SFX.reel(); b.disabled = true; reels.classList.add("spinning");
-      const next = $("sheet").querySelector(".next"); next.disabled = true;
+      $("sheet").querySelectorAll(".next,.quit").forEach(e => { e.disabled = true; });
       const names = ["coin", "pawn", "star", "heart"];
       let tick = 0;
       const timer = setInterval(() => {
@@ -1757,23 +2484,179 @@ function describe(box) {
   }
 }
 
-function showHelp(first) {
+function showHelp(label, back) {
   openScreen(`<div class="col"><div class="plate sign">Tablero Roto</div>
     <div class="panel"><p>Gana capturando <b>todas</b> las piezas rivales. No hay jaque: el rey es una pieza más. Las de acero necesitan dos golpes.</p>
     <p>Las <b>flechas rojas</b> son la próxima jugada del rival. Se hará después de la tuya: aparta tu pieza o captura al atacante. Si cruzas otra pieza en el camino de una torre, alfil o dama, se llevará esa.</p>
     <p>Al tocar una pieza, el punto verde es seguro y la cruz roja significa que te la capturan.</p>
-    <p>Los <b>trucos</b> están junto al mensaje: un solo uso y no gastan turno.</p>
-    <p>Son 3 fases, cada una con su jefe. Tras 4 turnos sin capturas, el tablero empieza a derrumbarse.</p></div></div><div class="col"></div>`);
-  const colB = $("sheet").children[1];
-  const card = add(colB, "div", "panel screenpick");
+    <p>Las piezas que te capturan <b>se pierden para toda la partida</b>. Puedes comprar otras o recuperarlas en el cementerio de la tienda. Los fantasmas no cuentan.</p>
+    <p>Son 5 fases, cada una con su jefe. Tras 4 turnos sin capturas, el tablero empieza a derrumbarse. Los <b>trucos</b> están junto al mensaje: un solo uso y no gastan turno.</p></div></div><div class="col"></div>`);
+  add($("sheet").children[1], "button", "green big", label, back);
+}
+
+/* ===================== menu and saved game ===================== */
+const progress = () => `Combate ${run.fight + 1}/${runLength(run)} · ${fightInfo(run).n}<br>Rango ${TIERS[run.tier - 1].n} · ${run.hearts} ${run.hearts === 1 ? "corazón" : "corazones"} · ${run.coins} monedas`;
+const saveNote = () => saveOk ? "Guardada en este navegador. Puedes cerrar cuando quieras."
+  : "Este navegador no deja guardar. Si cierras, perderás la partida.";
+
+function showMenu() {
+  save();
+  $("fx").innerHTML = "";
+  openScreen('<div class="col"><div class="plate sign">Menú</div></div><div class="col"></div>');
+  const [colA, colB] = $("sheet").children;
+  const info = add(colA, "div", "panel");
+  add(info, "p", "", progress());
+  add(info, "p", saveOk ? "" : "warn", saveNote());
+  const card = add(colA, "div", "panel screenpick");
   add(card, "p", "", "Pantalla");
   const row = add(card, "div", "choices");
   for (const [v, label] of [["auto", "Automática"], ["v", "Vertical"], ["h", "Horizontal"]])
-    add(row, "button", view === v ? "green" : "", label, () => { setView(v); SFX.pick(); showHelp(first); });
-  add(colB, "button", "green big", first ? "¡A jugar!" : "Seguir", () => { closeScreen(); render(); });
-  if (!first) add(colB, "button", "big", "Partida nueva", () => { run = newRun(); nextFight(); });
+    add(row, "button", view === v ? "green" : "", label, () => { setView(v); SFX.pick(); showMenu(); });
+  const extras = add(card, "div", "choices");
+  add(extras, "button", music ? "green" : "", "Música: " + (music ? "sí" : "no"), () => { toggleMusic(); showMenu(); });
+  add(extras, "button", fast ? "green" : "", "Ritmo: " + (fast ? "rápido" : "normal"), () => { fast = !fast; store(PACE_KEY, fast ? "fast" : "normal"); SFX.pick(); showMenu(); });
+  add(colB, "button", "green big", "Seguir jugando", () => { closeScreen(); render(); });
+  add(colB, "button", "blue big", "Guardar y salir", leave);
+  const pair = add(colB, "div", "choices pair");
+  add(pair, "button", "", "Colección", () => showBook("gambitos", showMenu));
+  add(pair, "button", "", "Cómo se juega", () => showHelp("Volver", showMenu));
+  add(colB, "button", "big", "Partida nueva", () => askNew(showMenu));
 }
-$("help").onclick = () => { if (!busy && !G.done) showHelp(false); };
+$("menu").onclick = () => { if (!busy && !G.done) { SFX.pick(); showMenu(); } };
+
+function leave() {
+  save(); SFX.pick(); sel = null; note = ""; shopSel = null;
+  showTitle(true);
+}
+
+/* Starting over erases the saved run, so it always asks. */
+function askNew(back) {
+  openScreen(`<div class="plate sign">¿Empezar otra?</div>
+    <div class="panel"><p>Se borrará la partida guardada:</p><p><b>${progress()}</b></p></div>`);
+  add($("sheet"), "button", "green big", "Conservarla", back);
+  add($("sheet"), "button", "big", "Borrar y empezar", () => play(() => askNew(back)));
+}
+
+/* A new run: first the rank, if there is more than one open, and then the wheel. */
+function play(back) {
+  unlock(); SFX.buy();
+  if (profile.tier < 2) return begin(1);
+  openScreen('<div class="col"><div class="plate sign">Elige rango</div></div><div class="col"></div>');
+  const cols = $("sheet").children;
+  TIERS.forEach((t, i) => {
+    const open = i < profile.tier;
+    add(cols[i < 3 ? 0 : 1], "button", "rank" + (open ? i === profile.tier - 1 ? " green" : "" : " shut"), `${open ? pieceImg(t.p) : icon("lock")}<span><b>${t.n}</b>${open ? t.d : "Completa una partida en el rango " + TIERS[i - 1].n + "."}</span>`,
+      () => { if (open) begin(i + 1); }).disabled = !open;
+  });
+  add(cols[0], "p", "tip", "Cada rango mantiene las reglas de los anteriores.");
+  add(cols[1], "button", "blue big", "Volver", back);
+}
+function begin(tier) {
+  run = newRun(Math.random, tier); run.wheel = true;
+  profile.runs++; saveProfile();
+  rollSquad(true);
+}
+function rollSquad(turning) {
+  G = newFight(run); sel = null; note = ""; shopSel = null; shownCoins = null;
+  pieceEls.clear(); seen = new Map(); seenHoles = new Set(); $("board").innerHTML = "";
+  save(); render(); showWheel(turning);
+}
+function showWheel(turning) {
+  openScreen(`<div class="col"><div class="plate sign">Tu escuadra</div><div class="panel"><p>Un peón y tres piezas al azar. Lo que te capturen, lo pierdes.</p><div class="reels wheel"></div></div></div><div class="col"></div>`);
+  const [colA, colB] = $("sheet").children, reels = colA.querySelector(".reels"), names = Object.keys(NAMES);
+  for (const t of run.army) add(reels, "span", "reel", pieceImg(t));
+  const go = add(colB, "button", "green big", "¡A luchar!", () => {
+    run.wheel = false; SFX.buy(); enterBoard(); save();
+    if (!profile.helped) { profile.helped = true; saveProfile(); showHelp("¡A jugar!", () => { closeScreen(); render(); }); }
+  });
+  const more = run.rolls > 0 && add(colB, "button", "blue big", "Girar otra vez (" + run.rolls + ")", () => { run.rolls--; run.army = spinWheel(Math.random); rollSquad(true); });
+  if (!turning || calm) return;
+  go.disabled = true; if (more) more.disabled = true;
+  SFX.reel(); reels.classList.add("spinning");
+  let tick = 0;
+  const timer = setInterval(() => {
+    tick++;
+    [...reels.children].forEach((el, i) => { if (i) el.innerHTML = pieceImg(tick > 3 + i * 4 ? run.army[i] : names[(tick + i) % 6]); });
+    if (tick < 17) return;
+    clearInterval(timer); reels.classList.remove("spinning"); SFX.win(); go.disabled = false; if (more) more.disabled = false;
+  }, fast ? 35 : 75);
+}
+
+/* The collection: everything there is to find, with what is still missing in the dark. */
+let bookSel = null;
+function showBook(tab, back) {
+  openScreen('<div class="col"><div class="plate sign">Colección</div></div><div class="col"></div>');
+  const [colA, colB] = $("sheet").children;
+  const tabs = {gambitos: "Gambitos", casillas: "Objetos", jefes: "Jefes", logros: "Logros", tableros: "Tableros"};
+  const panel = add(colA, "div", "panel book"), row = add(panel, "div", "choices tabs");
+  for (const id in tabs) add(row, "button", id === tab ? "green" : "", tabs[id], () => { bookSel = null; SFX.pick(); showBook(id, back); });
+  const grid = add(panel, "div", "grid" + (tab === "jefes" ? " lairs" : "")), tall = $("stage").clientHeight;
+  /* The list scrolls on its own, so the description below it is always in sight. */
+  grid.style.maxHeight = (wide ? tall - 205 : tall - 385) + "px";
+  const cell2 = (id, art, open, cls) => {
+    const b = add(grid, "button", "find " + (cls || "") + (open ? "" : " shut") + (bookSel === id ? " sel" : ""), art, () => { const y = grid.scrollTop; bookSel = id; SFX.pick(); showBook(tab, back); $("sheet").querySelector(".grid").scrollTop = y; });
+    return b;
+  };
+  let title = "", text = "Toca algo para ver qué es.", count = "";
+  const f = profile.found, tell = (n, d) => { title = n; text = d; };
+  if (tab === "gambitos") {
+    count = foundOf(GAMBITS) + " de " + Object.keys(GAMBITS).length;
+    for (const id of Object.keys(GAMBITS).sort((a, b) => GAMBITS[a].p - GAMBITS[b].p)) { cell2(id, icon(f[id] ? id : "lock"), f[id], f[id] ? "r-" + GAMBITS[id].r : "").setAttribute("aria-label", f[id] ? GAMBITS[id].n : "Sin descubrir"); }
+    if (bookSel) f[bookSel] ? tell(GAMBITS[bookSel].n, rich(GAMBITS[bookSel].d)) : tell("Sin descubrir", "Cómpralo en una partida para verlo aquí.");
+  }
+  if (tab === "casillas") {
+    const all = {...TILES, ...ITEMS};
+    count = foundOf(all) + " de " + Object.keys(all).length;
+    for (const id in all) cell2(id, icon(f[id] ? id : "lock"), f[id], TILES[id] ? "tilef" : "trickf").setAttribute("aria-label", f[id] ? all[id].n : "Sin descubrir");
+    if (bookSel) f[bookSel] ? tell(all[bookSel].n, rich(all[bookSel].d)) : tell("Sin descubrir", "Cómpralo en una partida para verlo aquí.");
+  }
+  if (tab === "jefes") {
+    const all = {...BOSSES, roto: {n: FINAL.n, d: "Junta las reglas de otros dos jefes. Solo aparece en el rango Rey."}};
+    count = Object.keys(all).filter(b => profile.beaten[b]).length + " de " + Object.keys(all).length + " vencidos";
+    for (const id in all) {
+      const b = cell2(id, f[id] ? "" : icon("lock"), f[id], "lair");
+      b.setAttribute("aria-label", f[id] ? all[id].n : "Sin descubrir");
+      if (!f[id]) continue;
+      const c = document.createElement("canvas"); c.width = 96; c.height = 52; b.appendChild(c);
+      BEASTS[id](brush(c.getContext("2d")), 48, 28, 15, 1.2);
+      if (profile.beaten[id]) b.insertAdjacentHTML("beforeend", icon("cup", "won"));
+    }
+    if (bookSel) f[bookSel] ? tell(all[bookSel].n, all[bookSel].d) : tell("Sin descubrir", "Todavía no te lo has encontrado.");
+  }
+  if (tab === "logros") {
+    count = Object.keys(DEEDS).filter(d => profile.done[d]).length + " de " + Object.keys(DEEDS).length;
+    for (const id in DEEDS) cell2(id, icon(profile.done[id] ? "cup" : "lock"), profile.done[id], profile.done[id] ? "r-epic" : "").setAttribute("aria-label", DEEDS[id].n);
+    if (bookSel) tell(DEEDS[bookSel].n + (profile.done[bookSel] ? " ✓" : ""), DEEDS[bookSel].d);
+    else text = `Partidas: ${profile.runs} · Completadas: ${profile.wins}<br>Combates: ${profile.fights} · Capturas: ${profile.captures}<br>Más combates ganados en una partida: ${profile.best}`;
+  }
+  if (tab === "tableros") {
+    count = Object.keys(BOARDS).filter(b => BOARDS[b].t()).length + " de " + Object.keys(BOARDS).length;
+    for (const id in BOARDS) {
+      const open = !!BOARDS[id].t(), [a, z] = BOARDS[id].c;
+      const b = cell2(id, open ? "" : icon("lock"), open, "tint"); b.setAttribute("aria-label", BOARDS[id].n);
+      b.style.background = `conic-gradient(${a} 25%,${z} 0 50%,${a} 0 75%,${z} 0) 0 0/50% 50%`;
+      if (profile.board === id) b.insertAdjacentHTML("beforeend", icon("star", "won"));
+    }
+    if (bookSel) {
+      tell(BOARDS[bookSel].n, BOARDS[bookSel].t() ? "" : "Para abrirlo: " + BOARDS[bookSel].d.toLowerCase());
+      if (BOARDS[bookSel].t() && profile.board !== bookSel) { profile.board = bookSel; saveProfile(); paintBoard(); return showBook(tab, back); }
+      if (profile.board === bookSel) text = "Es tu tablero ahora.";
+    } else text = "Toca un tablero para usarlo. Solo cambia el color.";
+  }
+  add(panel, "p", "", count);
+  add(colB, "div", "card detail", `${title ? `<b>${title}</b>` : ""}<span>${text}</span>`);
+  add(colB, "button", "green big next", "Volver", () => { bookSel = null; back(); });
+}
+
+/* Picks a saved run up where it was, even if it was closed on the last blow of a fight. */
+function resume() {
+  if (run.wheel) return showWheel(false);
+  closeScreen();
+  if (G.done) return showDone();
+  enterAt = performance.now(); saying = null; render();
+  const result = G.started && outcome(G);
+  if (result) { busy = true; conclude(result); }
+}
 
 function showTitle(resumed) {
   const word = (text, from) => `<span>${[...text].map((ch, i) => `<i style="--hue:${PARTY[(from + i) % 5]};animation-delay:-${(from + i) * .13}s">${ch}</i>`).join("")}</span>`;
@@ -1782,17 +2665,19 @@ function showTitle(resumed) {
   $("screen").classList.add("title"); $("stage").classList.add("titled");
   const col = $("sheet").children[1];
   add(col, "button", "green big", resumed ? "¡Continuar!" : "¡Jugar!", () => {
-    unlock(); SFX.buy();
-    if (G.done) { closeScreen(); return showDone(); }
-    if (resumed) { closeScreen(); enterAt = performance.now(); saying = null; return render(); }
-    enterBoard(); showHelp(true);
+    if (!resumed) return play(() => showTitle(false));
+    unlock(); SFX.buy(); resume();
   });
-  if (resumed) add(col, "button", "blue big", "Partida nueva", () => { unlock(); SFX.buy(); run = newRun(); nextFight(); });
-  add(col, "button", "big", "Cómo se juega", () => { closeScreen(); render(); showHelp(false); });
+  if (resumed) add(col, "div", "card saved", `<b>Partida guardada</b><br>${progress()}`);
+  if (resumed) add(col, "button", "blue big", "Partida nueva", () => askNew(() => showTitle(true)));
+  const pair = add(col, "div", "choices pair");
+  add(pair, "button", "", "Colección", () => showBook("gambitos", () => showTitle(resumed)));
+  add(pair, "button", "", "Cómo se juega", () => showHelp("Volver", () => showTitle(resumed)));
+  tuneButton(pair);
 }
 
 function start(data) {
-  layout();
+  layout(); paintBoard();
   const resumed = !!(load(data) && G);
   if (!resumed) { run = newRun(); G = newFight(run); }
   seenHoles = new Set(G.holes);
@@ -1802,9 +2687,8 @@ function start(data) {
   render();
   if (document.fonts) document.fonts.ready.then(() => { if (!busy) render(); });
   showTitle(resumed);
-  if (!resumed) save();
 }
-window.claude?.hot?.snapshot(() => ({run, G, muted}));
+window.claude?.hot?.snapshot(() => ({run, G}));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start);
 else start(window.claude?.hot?.data ?? {});
 </script>
