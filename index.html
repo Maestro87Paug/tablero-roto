@@ -134,6 +134,15 @@
   #items .slot{flex:0 0 42px;height:36px}
   .sq.gap{background:none;outline:2px dashed var(--cream);outline-offset:-5px}
   .sq.cepo{background:#59606f;box-shadow:inset 0 0 0 3px var(--ink)}
+  .sq.dorada{background:#8a6a1c;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px var(--cream)}
+  .find .medal{width:15px;right:2px;bottom:1px}
+  #gambits .shut img{width:20px;height:auto;opacity:.8}
+  .tip.intro{padding-top:20px}
+  .dare{position:relative;min-height:56px}
+  .dare .won{position:absolute;right:6px;top:6px;width:18px}
+  .mix{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .mix label{display:flex;align-items:center;gap:7px;font-size:13px}
+  .mix input{width:44px;height:36px;padding:0;border:3px solid var(--ink);background:none;cursor:pointer}
   .sq.bendita{background:#3f7d8f;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px var(--cream)}
   .sq.maldita{background:#2c1838;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px #9a3fb0}
 
@@ -480,6 +489,26 @@ const GAMBITS = {
   trofeo:     {n: "Trofeo",          r: "rare",   p: 8,  d: "La primera captura de tu dama en cada combate deja una copia fantasma de su presa en la reserva."},
   tregua:     {n: "Tregua",          r: "rare",   p: 6,  d: "El derrumbe tarda 2 turnos más en empezar."},
   jaque:      {n: "Jaque mate",      r: "rare",   p: 7,  d: "Al capturar un rey rival, vuelves a jugar."},
+  pincel:     {n: "Pincel mágico",   r: "common", p: 4,  d: "Al esperar, una casilla libre al azar se vuelve especial. Hasta 2 por combate."},
+  hacha:      {n: "Hacha de guerra", r: "common", p: 5,  d: "Con el tablero agrietado o derrumbado, cada captura da +2 monedas."},
+  pozo:       {n: "Criatura del pozo", r: "common", p: 4, d: "Si una pieza tuya cae con el derrumbe, +5 monedas."},
+  colmillo:   {n: "Colmillo",        r: "common", p: 5,  d: "Su precio de venta sube 6 monedas con cada jefe que venzas llevándolo."},
+  chalan:     {n: "Chalán",          r: "common", p: 5,  d: "Vender un caballo da 3 monedas más."},
+  escudero:   {n: "Escudero",        r: "common", p: 5,  d: "Una vez por combate, al mover una torre junto a tu rey los dos reciben armadura."},
+  recluta:    {n: "Gorro de recluta", r: "rare",  p: 6,  d: "Al esperar, 1 de cada 3 veces recibes una copia fantasma de una pieza de tu reserva. Hasta 2 por combate."},
+  huevo:      {n: "Huevo de dragón", r: "rare",   p: 6,  d: "Véndelo tras ganar 3 combates con él y recibirás dos gambitos al azar."},
+  filosofal:  {n: "Piedra filosofal", r: "rare",  p: 7,  d: "Una vez por tienda, al vender otro gambito recibes también una pieza al azar."},
+  fanfarria:  {n: "Fanfarria",       r: "rare",   p: 6,  d: "Cuando mueves un peón y corona, vuelves a jugar."},
+  trono:      {n: "Trono",           r: "rare",   p: 7,  d: "Cada peón que corona trae un rey fantasma a la reserva."},
+  capa:       {n: "Capa de héroe",   r: "rare",   p: 6,  d: "La primera vez que te capturan un peón en cada combate, otro peón tuyo corona."},
+  espectro:   {n: "Paso espectral",  r: "rare",   p: 7,  d: "Tus torres, alfiles y damas atraviesan tus propias piezas."},
+  zen:        {n: "Calma total",     r: "rare",   p: 6,  d: "Al esperar con una casilla agrietada, recibes una pieza fantasma al azar. Hasta 2 por combate."},
+  mirada:     {n: "Mirada de piedra", r: "rare",  p: 6,  d: "Al capturar, 1 de cada 4 veces un rival al azar queda atrapado y no se mueve en el turno siguiente."},
+  abrojos:    {n: "Abrojos",         r: "rare",   p: 6,  d: "La primera captura de tu caballo en cada combate atrapa a los rivales de alrededor."},
+  lavanda:    {n: "Lavanda",         r: "epic",   p: 9,  d: "Al ganar, los fantasmas que te queden pasan al combate siguiente. Hasta 3."},
+  crisalida:  {n: "Crisálida",       r: "epic",   p: 9,  d: "Al esperar, 1 de cada 3 veces una torre tuya se convierte en dama hasta el final del combate."},
+  enroque:    {n: "Enroque",         r: "epic",   p: 9,  d: "Con rey y torre en la mesa, al mover uno de los dos vuelves a jugar 1 de cada 4 veces."},
+  espada:     {n: "Espada en la piedra", r: "epic", p: 9, d: "Una vez por combate, un peón que se mueve junto a tu rey corona."},
   papal:      {n: "Sumo alfil",      r: "epic",   p: 11, d: "Tu alfil se mueve también como una torre."},
   goliat:     {n: "Matagigantes",    r: "epic",   p: 9,  d: "La primera vez que capturas una pieza más valiosa que la tuya en cada combate, vuelves a jugar."},
   jinetes:    {n: "Cabalgata final", r: "epic",   p: 10, d: "Al perder una pieza, recibes un caballo fantasma. Hasta 2 por combate."},
@@ -493,7 +522,8 @@ const TILES = {
   santuario: {n: "Santuario",      p: 5, d: "La pieza que llega aquí no puede ser capturada ese turno."},
   cepo:      {n: "Cepo",           p: 4, d: "El rival que caiga aquí no se mueve en el turno siguiente. Vale una vez por combate."},
   bendita:   {n: "Casilla bendita", p: 5, d: "Si capturan tu pieza aquí, vuelve a la reserva."},
-  espejo:    {n: "Espejo",        p: 6, d: "La primera pieza tuya que llega deja una copia fantasma en la reserva. Vale una vez por combate."}
+  espejo:    {n: "Espejo",        p: 6, d: "La primera pieza tuya que llega deja una copia fantasma en la reserva. Vale una vez por combate."},
+  dorada:    {n: "Baño de oro",   p: 4, d: "La primera pieza tuya que llega se baña en oro: +4 monedas si sigue en pie al ganar. Vale una vez por combate."}
 };
 const GHOST_TEXT = "Los fantasmas desaparecen al acabar el combate.";
 const CURSE_TEXT = "Casilla maldita: tu pieza que la pise se convierte en peón.";
@@ -525,6 +555,22 @@ const TIERS = [
   {n: "Dama",    p: "Q", d: "Cada combate trae un rival más."},
   {n: "Rey",     p: "K", d: "Empiezas con 2 corazones y al final te espera un sexto jefe."}
 ];
+/* Dares: optional rules, chosen before a run, that make it harder. */
+const DARES = {
+  listo:      {n: "Rival listo",         d: "El rival piensa en tu mejor respuesta antes de anunciar su jugada."},
+  cerrojos:   {n: "Tres cerrojos",       d: "Solo tienes 2 huecos de gambito. Cada ampliación de escuadra abre otro."},
+  caducos:    {n: "Gambitos caducos",    d: "Cada gambito desaparece tras 5 combates ganados."},
+  peaje:      {n: "Coronación de pago",  d: "Coronar un peón cuesta 3 monedas."},
+  azar:       {n: "Coronación al azar",  d: "Al coronar eliges entre dos piezas al azar y un rey."},
+  damas:      {n: "Ejército de damas",   d: "En cada combate el rival tiene una dama, con armadura desde la segunda fase."},
+  mutantes:   {n: "Mutantes",            d: "En cada combate, un rival más lleva armadura."},
+  cansancio:  {n: "Sin héroes",          d: "La pieza que hace 5 capturas en un combate se convierte en otra al azar."},
+  patoso:     {n: "Aterrizaje pesado",   d: "Al desplegar, 1 de cada 3 veces se agrieta una casilla del borde."},
+  novato:     {n: "Última fila",         d: "Solo puedes desplegar en tu última fila."},
+  gastadas:   {n: "Casillas gastadas",   d: "Tus casillas especiales funcionan una sola vez por combate."},
+  estrecho:   {n: "Barracón pequeño",    d: "Tu ejército es de 6 piezas como máximo, en vez de 8."},
+  escaso:     {n: "Escuadra corta",      d: "Empiezas con 3 piezas en vez de 4."}
+};
 /* Five stages: two fights and a boss. The last entry is only for the top rank. */
 const FIGHTS = [
   {n: "La avanzadilla", cols: 5, rows: 5, army: ["P", "P", "N"], actions: 1},
@@ -558,6 +604,11 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const inside = (G, x, y) => x >= 0 && y >= 0 && x < G.cols && y < G.rows && !G.holes.includes(key(x, y));
 const at = (G, x, y) => G.pieces.find(p => p.x === x && p.y === y);
 const has = (G, id) => G.gambits.includes(id);
+/* Works on a run and on a fight: both carry the list of dares. */
+const dares = (o, id) => !!o.trials && o.trials.includes(id);
+const armyRoom = run => dares(run, "estrecho") ? 6 : MAX_ARMY;
+const locks = run => dares(run, "cerrojos") ? Math.max(0, 7 - run.board) : 0;
+const gambitRoom = run => MAX_GAMBITS - locks(run);
 const forward = side => side === "me" ? -1 : 1;
 const onBorder = (G, x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !inside(G, x + a, y + b));
 /* The hidden last boss plays by the rules of two others at once. */
@@ -591,12 +642,13 @@ function moves(G, p) {
     return !q || (q.side !== p.side && !isProtected(G, q));
   };
   const step = dirs => { for (const [a, b] of dirs) if (canLand(p.x + a, p.y + b)) add(p.x + a, p.y + b); };
-  const vault = p.side === "me" && has(G, "pertiga");
+  const vault = p.side === "me" && has(G, "pertiga"), through = p.side === "me" && has(G, "espectro");
   const slide = dirs => {
     for (const [a, b] of dirs) for (let x = p.x + a, y = p.y + b; x >= 0 && y >= 0 && x < G.cols && y < G.rows; x += a, y += b) {
       if (!inside(G, x, y)) { if (vault) continue; break; }
       if (canLand(x, y)) add(x, y);
-      if (at(G, x, y)) break;
+      const q = at(G, x, y);
+      if (q && !(through && q.side === "me")) break;
     }
   };
   if (p.type === "P") {
@@ -623,7 +675,7 @@ function moves(G, p) {
 function deploySquares(G) {
   if (bossIs(G, "carcelero") || G.skip) return [];
   const para = has(G, "paracaidas") && !G.paraUsed;
-  const from = para ? Math.floor(G.rows / 2) : G.rows - 2;
+  const from = para ? Math.floor(G.rows / 2) : G.rows - (dares(G, "novato") ? 1 : 2);
   const out = [];
   for (let y = from; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && !at(G, x, y)) out.push([x, y]);
   /* After the tide there may be no home rows left: use the lowest dry row. */
@@ -633,6 +685,12 @@ function deploySquares(G) {
 
 /* One of your pieces is gone for good, unless it was a ghost. */
 function lost(G, p) { if (p.side === "me" && !p.ghost) (G.lost = G.lost || []).push(p.base || p.type); }
+
+/* A piece that goes down with its square. */
+function sink(G, p) {
+  G.pieces.splice(G.pieces.indexOf(p), 1); lost(G, p);
+  if (p.side === "me" && has(G, "pozo")) { G.earned += 5; fire(G, "pozo"); }
+}
 
 function capture(G, victim) {
   G.pieces.splice(G.pieces.indexOf(victim), 1);
@@ -648,30 +706,45 @@ function capture(G, victim) {
   if (victim.type === "N" && has(G, "herradura")) { G.earned += 4; fire(G, "herradura"); }
   if (victim.type === "Q" && has(G, "orgullo")) { G.reserve.push("P*", "P*"); fire(G, "orgullo"); }
   if (victim.ghost) return;
-  if (G.tiles[k] === "bendita") G.reserve.push(base);
+  if (G.tiles[k] === "bendita") { G.reserve.push(base); if (dares(G, "gastadas")) delete G.tiles[k]; }
   else if (has(G, "relevo") && !G.relayUsed) { G.reserve.push(base); G.relayUsed = true; fire(G, "relevo"); }
   else lost(G, victim);
   if (victim.type === "B" && has(G, "chivo")) { G.reserve.push("N*"); fire(G, "chivo"); }
   if (victim.type === "K" && has(G, "herencia")) { G.reserve.push("R*"); fire(G, "herencia"); }
   if (has(G, "jinetes") && (G.riders || 0) < 2) { G.reserve.push("N*"); G.riders = (G.riders || 0) + 1; fire(G, "jinetes"); }
+  if (victim.type === "P" && has(G, "capa") && !G.caped) {
+    const heir = mostAdvanced(G);
+    if (heir) { G.caped = true; crown(G, heir); fire(G, "capa"); }
+  }
   if (victim.type === "P" && has(G, "venganza")) { G.tiles[k] = "cepo"; fire(G, "venganza"); }
 }
 
 const CROWNS = ["Q", "R", "B", "N"];
-function crown(G, p, type = "Q") {
-  p.type = CROWNS.includes(type) ? type : "Q";
+/* What a pawn of yours may become now. With the random dare it depends on the turn, so calling it off does not reroll. */
+function crownChoices(G) {
+  if (!dares(G, "azar")) return CROWNS;
+  const h = (G.salt || 0) + G.turn * 5 + (G.crowned || 0) * 7, a = h % 4, b = (a + 1 + Math.floor(h / 4) % 3) % 4;
+  return [CROWNS[a], CROWNS[b], "K"];
+}
+function crown(G, p, type) {
+  const choices = p.side === "me" ? crownChoices(G) : CROWNS;
+  p.type = choices.includes(type) ? type : choices[0];
   if (p.side !== "me") return;
   G.crowned = (G.crowned || 0) + 1;
+  if (dares(G, "peaje")) G.earned -= Math.min(3, Math.max(0, G.purse + G.earned));
+  if (has(G, "trono")) { G.reserve.push("K*"); fire(G, "trono"); }
   if (has(G, "cantera")) { G.earned += 4; fire(G, "cantera"); }
 }
 
 /* The pawn of yours that this action would crown, if any. */
 const mostAdvanced = G => G.pieces.filter(p => p.side === "me" && p.type === "P").sort((a, b) => a.y - b.y)[0];
+const beside = (a, b) => a !== b && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
+const swordAt = (G, p, x, y) => p.type === "P" && y > 0 && has(G, "espada") && !G.sworded && G.pieces.some(k => k.side === "me" && k.type === "K" && beside(k, {x, y}));
 function crowns(G, action) {
   if (G.skip) return null;
   if (action.kind === "pass") return has(G, "paciencia") && !G.patient && mostAdvanced(G) || null;
   const p = action.kind === "move" && G.pieces.find(o => o.id === action.id), target = at(G, action.x, action.y);
-  return p && p.type === "P" && action.y === 0 && !(target && target.armor) ? p : null;
+  return p && p.type === "P" && (action.y === 0 || swordAt(G, p, action.x, action.y)) && !(target && target.armor) ? p : null;
 }
 
 function arrive(G, p, x, y, promote) {
@@ -679,7 +752,8 @@ function arrive(G, p, x, y, promote) {
   const k = key(x, y), tile = G.tiles[k];
   if (p.type === "P" && y === (p.side === "me" ? 0 : G.rows - 1)) crown(G, p, promote);
   if (p.side === "me") {
-    if (tile === "santuario") p.shield = 1;
+    if (tile === "santuario") { p.shield = 1; if (dares(G, "gastadas")) delete G.tiles[k]; }
+    if (tile === "dorada") { p.gild = 1; delete G.tiles[k]; }
     if (tile === "espejo") { G.reserve.push((p.base || p.type) + "*"); delete G.tiles[k]; }
     if (tile === "maldita" && p.type !== "P") { p.type = "P"; delete G.tiles[k]; }
   } else if (tile === "cepo") {
@@ -699,6 +773,7 @@ function playerAct(G, action, rnd = Math.random) {
     arrive(G, p, action.x, action.y);
     if (has(G, "mellizos") && !G.twinned) { G.reserve.push(entry[0] + "*"); G.twinned = true; fire(G, "mellizos"); }
     if (has(G, "refuerzos")) { G.earned += 2; fire(G, "refuerzos"); }
+    if (dares(G, "patoso") && rnd() < 1 / 3) { const [k] = shuffle(rim(G), rnd); if (k) (G.pending = G.pending || []).push(k); }
     let extra = has(G, "paracaidas") && !G.paraUsed;
     if (extra) fire(G, "paracaidas");
     G.paraUsed = true;
@@ -709,6 +784,19 @@ function playerAct(G, action, rnd = Math.random) {
     if (G.skip) { G.skip = false; return {extra: false}; }
     if (G.toll && G.purse + G.earned > 0) G.earned--;
     if (has(G, "siesta") && (G.naps || 0) < 3) { G.earned += 2; G.naps = (G.naps || 0) + 1; fire(G, "siesta"); }
+    if (has(G, "pincel") && (G.strokes || 0) < 2) {
+      const free = [];
+      for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && !at(G, x, y) && !G.tiles[key(x, y)] && !G.cracked.includes(key(x, y))) free.push(key(x, y));
+      if (free.length) { G.tiles[shuffle(free, rnd)[0]] = shuffle(Object.keys(TILES), rnd)[0]; G.strokes = (G.strokes || 0) + 1; fire(G, "pincel"); }
+    }
+    if (has(G, "recluta") && (G.drafts || 0) < 2 && G.reserve.length && lucky(G, 1 / 3, rnd)) {
+      G.reserve.push(G.reserve[Math.floor(rnd() * G.reserve.length)][0] + "*"); G.drafts = (G.drafts || 0) + 1; fire(G, "recluta");
+    }
+    if (has(G, "zen") && (G.calm || 0) < 2 && G.cracked.length) { G.reserve.push(["N", "B", "R"][Math.floor(rnd() * 3)] + "*"); G.calm = (G.calm || 0) + 1; fire(G, "zen"); }
+    if (has(G, "crisalida")) {
+      const rook = G.pieces.find(p => p.side === "me" && p.type === "R");
+      if (rook && lucky(G, 1 / 3, rnd)) { rook.type = "Q"; fire(G, "crisalida"); }
+    }
     if (has(G, "paciencia") && !G.patient) {
       const pawn = mostAdvanced(G);
       if (pawn) { G.patient = true; crown(G, pawn, action.promote); fire(G, "paciencia"); }
@@ -717,6 +805,7 @@ function playerAct(G, action, rnd = Math.random) {
   }
   const p = G.pieces.find(o => o.id === action.id), target = at(G, action.x, action.y);
   const ox = p.x, oy = p.y, was = p.type;
+  const crownedBefore = G.crowned || 0, sword = swordAt(G, p, action.x, action.y);
   let extra = false;
   const again = id => { extra = true; fire(G, id); };
   /* Armour takes the first hit: it breaks and the attacker stays put. */
@@ -732,6 +821,8 @@ function playerAct(G, action, rnd = Math.random) {
     if (has(G, "cazador") && was === "P") { gain += 2; fire(G, "cazador"); }
     if (has(G, "estreno") && !G.debut) { gain += 3; fire(G, "estreno"); }
     if (has(G, "sombras") && isDark(target.x, target.y)) { gain += 2; fire(G, "sombras"); }
+    if (has(G, "hacha") && (G.cracked.length || G.holes.length)) { gain += 2; fire(G, "hacha"); }
+    if (dares(G, "gastadas") && G.tiles[key(ox, oy)] === "oro") delete G.tiles[key(ox, oy)];
     G.debut = true;
     G.earned += gain;
     if (was === "N" && has(G, "relincho") && !G.neighed) { G.reserve.push("N*"); G.neighed = true; fire(G, "relincho"); }
@@ -743,10 +834,28 @@ function playerAct(G, action, rnd = Math.random) {
     if (was === "P" && has(G, "trueno")) again("trueno");
     if (was === "R" && has(G, "asedio") && !G.pieces.some(o => o !== target && o !== p && Math.max(Math.abs(o.x - target.x), Math.abs(o.y - target.y)) === 1)) again("asedio");
     capture(G, target);
-    p.vet = true;
+    p.vet = true; p.kills = (p.kills || 0) + 1;
+    if (was === "N" && has(G, "abrojos") && !G.spiked) {
+      G.spiked = true;
+      const near = G.pieces.filter(o => o.side === "foe" && beside(o, action));
+      near.forEach(o => { o.stuck = 2; });
+      if (near.length) fire(G, "abrojos");
+    }
+    if (has(G, "mirada") && lucky(G, 1 / 4, rnd)) {
+      const [foe] = shuffle(G.pieces.filter(o => o.side === "foe" && !o.stuck), rnd);
+      if (foe) { foe.stuck = 2; fire(G, "mirada"); }
+    }
     if (bossIs(G, "damero") && isDark(action.x, action.y)) (G.pending = G.pending || []).push(key(action.x, action.y));
   }
   arrive(G, p, action.x, action.y, action.promote);
+  if (sword && p.type === "P") { G.sworded = true; crown(G, p, action.promote); fire(G, "espada"); }
+  if ((G.crowned || 0) > crownedBefore && has(G, "fanfarria")) again("fanfarria");
+  if (was === "R" && has(G, "escudero") && !G.squired) {
+    const king = G.pieces.find(o => o.side === "me" && o.type === "K" && beside(o, p));
+    if (king) { G.squired = true; king.armor = p.armor = 1; fire(G, "escudero"); }
+  }
+  if ((was === "R" || was === "K") && has(G, "enroque") && ["R", "K"].every(t => G.pieces.some(o => o.side === "me" && o.type === t)) && lucky(G, 1 / 4, rnd)) again("enroque");
+  if (dares(G, "cansancio") && p.kills >= 5) { p.kills = 0; p.type = ["N", "B", "R", "Q", "K"].filter(t => t !== p.type)[Math.floor(rnd() * 4)]; }
   if (target && has(G, "quemada")) { G.holes.push(key(ox, oy)); delete G.tiles[key(ox, oy)]; fire(G, "quemada"); }
   if (was === "N" && has(G, "horquilla") && !G.forked &&
       JUMPS.filter(([a, b]) => { const q = at(G, p.x + a, p.y + b); return q && q.side === "foe" && !q.stone; }).length > 1) { again("horquilla"); G.forked = true; }
@@ -794,6 +903,33 @@ function attacks(G, p) {
   return p.side === "me" && (has(G, "jinete") || has(G, "anarquia")) ? [...out, ...moves(G, p).filter(([x, y]) => x !== p.x)] : out;
 }
 
+/* How good a set of announced moves is for the rival once the player has seen the arrows and given the best answer. */
+function foresee(G, plan) {
+  const price = p => VALUE[p.type] + (p.armor ? 3 : 0), sure = () => .99;
+  let worst = Infinity;
+  const judge = action => {
+    const c = clone(G);
+    c.skip = false;
+    const {extra} = playerAct(c, action, sure);
+    if (!extra) for (const it of plan) resolveIntent(c, it);
+    let v = 0, hanging = 0;
+    const aimed = [];
+    for (const p of c.pieces) v += p.side === "foe" ? price(p) : -price(p);
+    const hits = side => new Set(c.pieces.filter(p => p.side === side).flatMap(p => attacks(c, p).map(([x, y]) => key(x, y))));
+    const byMe = hits("me"), byFoe = hits("foe");
+    for (const p of c.pieces) {
+      if (p.side === "foe") { if (!p.armor && !p.stone && byMe.has(key(p.x, p.y))) hanging = Math.max(hanging, price(p)); }
+      else if (!isProtected(c, p) && byFoe.has(key(p.x, p.y))) aimed.push(price(p));
+    }
+    aimed.sort((a, b) => b - a);
+    v += (aimed[0] || 0) * .2 + (aimed[1] || 0) * .5 - hanging * .8;
+    worst = Math.min(worst, v);
+  };
+  for (const p of G.pieces.filter(o => o.side === "me")) for (const [x, y] of moves(G, p)) judge({kind: "move", id: p.id, x, y});
+  judge({kind: "pass"});
+  return worst;
+}
+
 function planEnemy(G, rnd = Math.random) {
   G.intents = [];
   if (bossIs(G, "medusa")) {
@@ -803,13 +939,14 @@ function planEnemy(G, rnd = Math.random) {
   }
   if (has(G, "arena") && G.turn % 5 === 4) { fire(G, "arena"); return; }
   if (has(G, "traspie") && lucky(G, 1 / 8, rnd)) { fire(G, "traspie"); return; }
-  const sim = clone(G), used = new Set();
+  const sim = clone(G), used = new Set(), sharp = dares(G, "listo");
   for (let n = 0; n < G.actions; n++) {
     let best = null;
+    const plans = [];
     for (const p of sim.pieces.filter(o => o.side === "foe" && !used.has(o.id) && !o.stuck)) {
       for (const [x, y] of moves(sim, p)) {
         const q = at(sim, x, y);
-        let score = rnd() * 6;
+        let score = rnd() * (sharp ? 2 : 6);
         if (q) score += 100 + VALUE[q.type] * 10;
         const after = clone(sim), me = after.pieces.find(o => o.id === p.id);
         resolveIntent(after, {id: p.id, tx: x, ty: y});
@@ -824,8 +961,15 @@ function planEnemy(G, rnd = Math.random) {
           score += (near(p.x, p.y) - near(x, y)) * 4;
         }
         if (p.type === "P") score += me.type === "Q" ? 60 : 5;
-        if (!best || score > best.score) best = {score, id: p.id, fx: p.x, fy: p.y, tx: x, ty: y};
+        const plan = {score, id: p.id, fx: p.x, fy: p.y, tx: x, ty: y};
+        if (sharp) plans.push(plan);
+        if (!best || score > best.score) best = plan;
       }
+    }
+    if (sharp && best) {
+      const short = plans.sort((a, b) => b.score - a.score).slice(0, 7);
+      for (const p of short) p.worth = foresee(G, [...G.intents, p]) + p.score * .03;
+      best = short.sort((a, b) => b.worth - a.worth)[0];
     }
     if (!best) break;
     used.add(best.id);
@@ -843,6 +987,12 @@ const tideDue = G => bossIs(G, "marea") && G.turn % 3 === 2 ? nextTideRow(G) : -
 
 const quietLimit = G => QUIET_LIMIT + (has(G, "tregua") ? 2 : 0);
 
+const rim = G => {
+  const edge = [];
+  for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && onBorder(G, x, y) && !G.cracked.includes(key(x, y))) edge.push(key(x, y));
+  return edge;
+};
+
 /* Everything that happens after the enemy has moved. */
 function endTurn(G, rnd = Math.random) {
   G.pieces.forEach(p => { if (p.shield) p.shield = 0; if (p.stuck) p.stuck--; });
@@ -851,7 +1001,7 @@ function endTurn(G, rnd = Math.random) {
     if (p && p.side === "me" && has(G, "cimientos")) continue;
     if (!G.holes.includes(k)) G.holes.push(k);
     delete G.tiles[k];
-    if (p) { G.pieces.splice(G.pieces.indexOf(p), 1); lost(G, p); }
+    if (p) sink(G, p);
   }
   G.cracked = (G.pending || []).filter(k => !G.holes.includes(k));
   G.pending = [];
@@ -861,12 +1011,11 @@ function endTurn(G, rnd = Math.random) {
     if (!G.holes.includes(k)) G.holes.push(k);
     G.water.push(k);
     delete G.tiles[k];
-    if (p) { G.pieces.splice(G.pieces.indexOf(p), 1); lost(G, p); }
+    if (p) sink(G, p);
   }
   G.turn++; G.quiet++;
   if (G.quiet >= quietLimit(G)) {
-    const edge = [];
-    for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && onBorder(G, x, y) && !G.cracked.includes(key(x, y))) edge.push(key(x, y));
+    const edge = rim(G);
     for (let n = 0; n < (G.quake || 1) && edge.length; n++) G.cracked.push(edge.splice(Math.floor(rnd() * edge.length), 1)[0]);
   }
 }
@@ -919,15 +1068,16 @@ function shuffle(list, rnd) {
 
 /* The starting squad: one pawn and three pieces from the wheel. */
 const WHEEL = ["P", "N", "N", "B", "B", "R", "R", "K"];
-const spinWheel = rnd => ["P", ...[0, 1, 2].map(() => WHEEL[Math.floor(rnd() * WHEEL.length)])];
+const spinWheel = (rnd, spins = 3) => ["P", ...Array.from({length: spins}, () => WHEEL[Math.floor(rnd() * WHEEL.length)])];
 
-function newRun(rnd = Math.random, tier = 1) {
-  return upgradeSave({v: 3, tier, fight: 0, hearts: tier >= 6 ? 2 : 3, coins: 3, army: spinWheel(rnd), rolls: 1, gambits: [], tiles: [], items: ["pausa"], board: 4,
+const wheelSpins = trials => trials.includes("escaso") ? 2 : 3;
+function newRun(rnd = Math.random, tier = 1, trials = []) {
+  return upgradeSave({v: 3, tier, trials: [...trials], fight: 0, hearts: tier >= 6 ? 2 : 3, coins: 3, army: spinWheel(rnd, wheelSpins(trials)), rolls: 1, gambits: [], tiles: [], items: ["pausa"], board: 4,
           bosses: shuffle(Object.keys(BOSSES), rnd), wins: 0, shop: null});
 }
 /* Fills in whatever a run saved by an earlier version does not have. */
 function upgradeSave(run) {
-  const base = {tier: 1, grave: [], buried: 0, piggy: 0, dead: 0, taken: 0, heartsLost: 0};
+  const base = {tier: 1, grave: [], buried: 0, piggy: 0, dead: 0, taken: 0, heartsLost: 0, trials: [], ghosts: [], age: {}, fangs: 0, egg: 0};
   for (const k in base) if (run[k] === undefined) run[k] = base[k];
   run.bosses = [...run.bosses, ...Object.keys(BOSSES).filter(b => !run.bosses.includes(b))];
   if (run.shop && !run.shop.pieces) { run.shop.pieces = run.shop.piece ? [run.shop.piece] : []; run.shop.packKind = "gambit"; }
@@ -937,7 +1087,28 @@ const runLength = run => run.tier >= 6 ? FIGHTS.length : FIGHTS.length - 1;
 /* What something costs or sells for in this run. */
 const cost = (run, n) => Math.max(1, Math.round(n * (run.tier >= 2 ? 1.2 : 1) * (run.gambits.includes("regateo") ? .8 : 1)));
 const resale = (run, n) => run.gambits.includes("tratante") ? n : Math.floor(n / 2);
-const gambitResale = (run, id) => resale(run, GAMBITS[id].p) + (id === "hucha" ? run.piggy : 0);
+const gambitResale = (run, id) => resale(run, GAMBITS[id].p) + (id === "hucha" ? run.piggy : id === "colmillo" ? run.fangs : 0);
+const pieceResale = (run, type) => resale(run, PIECE_PRICE[type]) + (type === "N" && run.gambits.includes("chalan") ? 3 : 0);
+/* Sells a gambit. Returns what else came out of it, if anything. */
+function sellGambit(run, id, rnd = Math.random) {
+  const i = run.gambits.indexOf(id), gifts = [];
+  if (i < 0) return gifts;
+  run.coins += gambitResale(run, id);
+  run.gambits.splice(i, 1); delete run.age[id];
+  if (id === "huevo" && run.egg >= 3) {
+    for (const g of drawGambits({gambits: [...run.gambits, "huevo"]}, {common: 2, rare: 3, epic: 1}, 2, rnd)) {
+      if (run.gambits.length < gambitRoom(run)) { run.gambits.push(g); gifts.push(GAMBITS[g].n); if (run.shop) run.shop.gambits = run.shop.gambits.filter(x => x !== g); }
+      else { run.coins += 4; gifts.push("4 monedas"); }
+    }
+  } else if (run.gambits.includes("filosofal") && run.shop && !run.shop.stoned && run.army.length < armyRoom(run)) {
+    const type = ["P", "N", "B", "R"][Math.floor(rnd() * 4)];
+    run.army.push(type); run.shop.stoned = true; gifts.push(NAMES[type]);
+  }
+  if (id === "hucha") run.piggy = 0;
+  if (id === "colmillo") run.fangs = 0;
+  if (id === "huevo") run.egg = 0;
+  return gifts;
+}
 
 /* The current fight, with its boss filled in. */
 function fightInfo(run) {
@@ -956,11 +1127,18 @@ function newFight(run, rnd = Math.random) {
   const f = fightInfo(run);
   const G = {cols: f.cols, rows: f.rows, actions: f.actions, boss: f.boss, pieces: [], reserve: [], holes: [], water: [], cracked: [],
              tiles: {}, gambits: [...run.gambits], intents: [], turn: 0, quiet: 0, earned: 0, nextId: 1, started: false,
-             twins: f.twins || null, lost: [], pending: [], purse: run.coins, toll: run.tier >= 2, quake: run.tier >= 4 ? 2 : 1, slow: run.tier >= 3};
-  const foes = run.tier >= 5 ? [...f.army, rnd() < .5 ? "N" : "B"] : f.army;
+             twins: f.twins || null, lost: [], pending: [], purse: run.coins, toll: run.tier >= 2, quake: run.tier >= 4 ? 2 : 1, slow: run.tier >= 3, trials: [...run.trials]};
+  const foes = run.tier >= 5 ? [...f.army, rnd() < .5 ? "N" : "B"] : [...f.army];
+  if (dares(run, "damas") && !foes.includes("Q")) foes[foes.findIndex(t => t !== "P" && !(f.armor || []).includes(t))] = "Q";
+  if (dares(run, "azar")) G.salt = Math.floor(rnd() * 60);
   for (const pawns of [false, true]) {
     const list = foes.filter(t => (t === "P") === pawns), cols = shuffle([...Array(f.cols).keys()], rnd);
     list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, side: "foe", x: cols[i], y: pawns ? 1 : 0, armor: (f.armor || []).includes(type) ? 1 : 0}));
+  }
+  if (dares(run, "damas") && run.fight >= 3) G.pieces.find(p => p.type === "Q").armor = 1;
+  if (dares(run, "mutantes")) {
+    const soft = G.pieces.filter(p => !p.armor), big = soft.filter(p => p.type !== "P"), list = big.length ? big : soft;
+    list[Math.floor(rnd() * list.length)].armor = 1;
   }
   /* Some fights hide a golden piece that pays extra. */
   if (rnd() < .35 || run.gambits.includes("minero")) {
@@ -969,7 +1147,7 @@ function newFight(run, rnd = Math.random) {
   }
   const placed = run.army.slice(0, run.board), big = placed.filter(t => t !== "P");
   const back = big.slice(0, f.cols), front = [...big.slice(f.cols), ...placed.filter(t => t === "P")];
-  G.reserve = [...front.slice(f.cols), ...run.army.slice(run.board)];
+  G.reserve = [...front.slice(f.cols), ...run.army.slice(run.board), ...run.ghosts];
   [back, front.slice(0, f.cols)].forEach((list, row) => {
     const start = Math.floor((f.cols - list.length) / 2);
     list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, base: type, side: "me", x: start + i, y: f.rows - 1 - row}));
@@ -1035,7 +1213,7 @@ const graveOpen = run => run.tier < 3 && run.grave.length > 0;
 const graveCost = (run, type) => cost(run, Math.ceil(PIECE_PRICE[type] * .6) + run.buried);
 function revive(run, i) {
   const type = run.grave[i];
-  if (!graveOpen(run) || !type || run.army.length >= MAX_ARMY || run.coins < graveCost(run, type)) return false;
+  if (!graveOpen(run) || !type || run.army.length >= armyRoom(run) || run.coins < graveCost(run, type)) return false;
   run.coins -= graveCost(run, type);
   run.grave.splice(i, 1); run.army.push(type); run.buried++;
   return true;
@@ -1043,12 +1221,12 @@ function revive(run, i) {
 /* A piece bought in the shop. It may bring a pawn along. */
 function enlist(run, type, rnd = Math.random) {
   run.army.push(type);
-  if (run.gambits.includes("camada") && run.army.length < MAX_ARMY && lucky(run, .5, rnd)) { run.army.push("P"); return true; }
+  if (run.gambits.includes("camada") && run.army.length < armyRoom(run) && lucky(run, .5, rnd)) { run.army.push("P"); return true; }
   return false;
 }
 function sellPiece(run, i) {
   if (run.army.length <= MIN_ARMY) return false;
-  run.coins += resale(run, PIECE_PRICE[run.army[i]]);
+  run.coins += pieceResale(run, run.army[i]);
   run.army.splice(i, 1);
   return true;
 }
@@ -1066,12 +1244,12 @@ function spin(run, rnd = Math.random) {
     if (a === "coin") text = "¡Premio! " + coins(12);
     if (a === "pawn") {
       const type = ["N", "B", "R", "Q"][Math.floor(rnd() * 4)];
-      if (run.army.length < MAX_ARMY) { run.army.push(type); text = "¡Pieza nueva: " + NAMES[type].toLowerCase() + "!"; }
+      if (run.army.length < armyRoom(run)) { run.army.push(type); text = "¡Pieza nueva: " + NAMES[type].toLowerCase() + "!"; }
       else text = "Ejército lleno: " + coins(8);
     }
     if (a === "star") {
       const [id] = drawGambits(run, {common: 2, rare: 3, epic: 2}, 1, rnd);
-      if (id && run.gambits.length < MAX_GAMBITS) { run.gambits.push(id); text = "¡Gambito gratis: " + GAMBITS[id].n + "!"; }
+      if (id && run.gambits.length < gambitRoom(run)) { run.gambits.push(id); text = "¡Gambito gratis: " + GAMBITS[id].n + "!"; }
       else text = "Sin hueco para gambitos: " + coins(8);
     }
     if (a === "heart") {
@@ -1084,7 +1262,7 @@ function spin(run, rnd = Math.random) {
 }
 
 /* Mystery envelope: pick one of three gambits, pieces or tiles, depending on the shop. */
-const packFull = run => ({gambit: run.gambits.length >= MAX_GAMBITS, piece: run.army.length >= MAX_ARMY, tile: run.tiles.length >= MAX_TILES})[run.shop.packKind];
+const packFull = run => ({gambit: run.gambits.length >= gambitRoom(run), piece: run.army.length >= armyRoom(run), tile: run.tiles.length >= MAX_TILES})[run.shop.packKind];
 function openPack(run, rnd = Math.random) {
   const s = run.shop, price = cost(run, PACK_COST);
   if (!s || s.pack || run.coins < price || packFull(run)) return false;
@@ -1136,13 +1314,23 @@ function finishFight(run, G, result, rnd = Math.random) {
     if (G.gambits.includes("cosecha")) report.bonus += 2 * mine.filter(p => p.type === "P").length;
     if (G.gambits.includes("familia") && king) report.bonus += 3 * mine.filter(p => p !== king && Math.max(Math.abs(p.x - king.x), Math.abs(p.y - king.y)) === 1).length;
     if (G.gambits.includes("alarde") && G.turn < 12) report.bonus += 5;
+    report.bonus += 4 * mine.filter(p => p.gild).length;
     if (G.gambits.includes("hucha")) run.piggy += 2;
+    if (G.gambits.includes("colmillo") && G.boss) run.fangs += 6;
+    if (G.gambits.includes("huevo")) run.egg++;
+    run.ghosts = G.gambits.includes("lavanda") ? [...mine.filter(p => p.ghost).map(p => (p.base || p.type) + "*"), ...G.reserve.filter(ghostly)].slice(0, 3) : [];
     report.lost = [...(G.lost || [])];
     report.recruits = buryLosses(run, G);
     run.coins += G.earned + report.bonus + report.interest;
     run.wins++;
     if (run.fight === runLength(run) - 1) return report;
     run.fight++;
+    if (dares(run, "caducos")) {
+      for (const id of run.gambits) run.age[id] = (run.age[id] || 0) + 1;
+      report.expired = run.gambits.filter(id => run.age[id] >= 5);
+      run.gambits = run.gambits.filter(id => run.age[id] < 5);
+      for (const id of report.expired) { delete run.age[id]; if (id === "hucha") run.piggy = 0; if (id === "colmillo") run.fangs = 0; if (id === "huevo") run.egg = 0; }
+    }
   } else {
     const spare = run.gambits.indexOf("aliento");
     if (spare >= 0) { run.gambits.splice(spare, 1); report.spared = true; }
@@ -1292,6 +1480,27 @@ Object.assign(ICON_ART, {
   arena: ["ddddddddddd", ".cccccccc", ".cyyyyyyc", "..cyyyyc", "...cyyc", "....yy", "...cy.c", "..c.y..c", ".c.yyy..c", ".cyyyyyyc", "ddddddddddd"],
   paciencia: ["....ggg", "...ggggg", "..gggwggg", "...ggggg", "....ggg", ".....d", "....dd", ".oooooooo", "..oooooo", "..oooooo", "...oooo"],
   trucados: [".wwwwwww", ".wkwwwkw", ".wwwwwww", ".wwwkwww", ".wwwwwww", ".wkwwwkw", ".wwwwwww.rr", ".....rrrrwrr", ".....rwrrrrr", ".....rrrrwrr", ".....rrrrrr"],
+  dorada: ["....yy", "...yyyy", "...yyyy", "....yy", "..yyyyyy", "...ywwy", "...ywyy", "...ywyy", "..yywyyy", ".yyyyyyyy", ".dddddddd"],
+  pincel: [".........dd", "........ddd", ".......ddd", "......ddd", ".....sdd", "....sss", "...vvs", "..vvvv", ".vvvv", "cvvv", "ccv..y..g"],
+  hacha: ["..sss..d", ".sssss.dd", "sssssssdd", "sssssssdd", ".sssss.dd", "..sss..dd", ".......dd", ".......dd", ".......dd", ".......dd", ".......dd"],
+  pozo: ["ssssssssss", "skkkkkkkks", "skkkkkkkks", "skgkkkkgks", "skggggggks", "sgwkggwkgs", "sgggggggks", "skgrrrrgks", "skkggggkks", "ssssssssss"],
+  colmillo: ["ddddddddd", ".wwwwwww", ".wwwwwww", ".wwwwwww", "..wwwww", "..wwwww", "...wwww", "...www", "....ww", "....rw", ".....r"],
+  chalan: ["....o.o", "...ooooo", "..ookooo", ".oooooooo", ".oooo.ooo", ".kk..oooo", "yy..ooooo", "yyyoooooo", ".yyyooooo", "..yy"],
+  escudero: ["sssssssss", "sbbbybbbs", "sbbbybbbs", "sbbyyybbs", "syyyyyyys", "sbbyyybbs", "sbbbybbbs", ".sbbybbs", "..sbybs", "...sss"],
+  recluta: ["...ggggg", "..ggggggg", ".ggggggggg", ".gggyyyggg", ".ggggyyggg", "ggggggggggg", ".kkkkkkkkk", "...wwwww", "..wkwwwkw", "..wwwwwww", "...wwwww"],
+  huevo: ["....vv", "...vvvv", "..vvvyvv", ".vyvvvvvv", ".vvvvvvyv", "vvvvyvvvvv", "vvyvvvvvvv", "vvvvvvyvvv", ".vvvyvvvv", "..vvvvvv", "...vvvv"],
+  filosofal: ["....r", "...rrr", "..rrwrr", ".rrwwrrr", "rrrwrrrrr", ".rrrrrrr", "..rrrrr", "...rrr", "....r", "..yyyyy", ".yyyyyyy"],
+  fanfarria: [".........y", ".......yyy", "yy...yyyyy", "yyyyyyyyyy", "yyyyyyyyyy", "yy...yyyyy", ".rrr...yyy", ".rrr.....y", ".rrr", ".r.r"],
+  trono: ["y..y..y", "yyyyyyy", "yrrrrry", "yrrrrry", "yrrrrry", "yrrrrryyy", "yyyyyyyyyy", "yrrrrrrrry", "yyyyyyyyyy", "yy......yy", "yy......yy"],
+  capa: ["...yyyy", "..rrrrrr", ".rrrrrrrr", ".rrrrrrrr", ".rrryyrrr", "rrryyyyrrr", "rrrryyrrrr", "rrrrrrrrrr", "rrrrrrrrrrr", "rr.rrr.rrrr", "r...r...rr"],
+  espectro: ["...cccc", "..cccccc", ".ckccckcc", ".ckccckcc", ".cccccccc", ".cccccccc", ".cccccccc", "cccccccccc", "cccccccccc", "cc.ccc.cc", "c...c...c"],
+  zen: ["....r", "..r.r.r", "..rrrrr", "r.rrrrr.r", "rrrrrrrrr", ".rrryrrr", "..ryyyr", "gggggggggg", ".gggggggg", "..bbbbbb"],
+  mirada: ["g.g.g.g.g", ".g.g.g.g", "..sssss", ".sssssss", "swwssswws", "swkssskws", "sssssssss", ".sssssss", ".sskkkss", "..sssss", "...sss"],
+  abrojos: ["....s", "....s", "...sss", "...sss", "...sss", "..sssss", ".ssssssss", "sss.s.sss", "s...s...s", "....s"],
+  lavanda: ["..v...v", ".vvv.vvv.v", "..v.v.vvvv", ".vvvvvv.v", "..v.vv.vvv", ".vvv.vv.v", "..g.g..g", "..g.g.g", "...ggg", "...yyy", "...ggg"],
+  crisalida: ["ddddddddd", "....g", "...ggg", "..ggwgg", "..gwggg", "..ggggg", "..gygyg", "..ggggg", "...ggg", "...ggg", "....g"],
+  enroque: ["y.y.y", "yyyyy", "wwwww.w.w.w", "wkwkw.wwwww", "wwwww..www", ".www...www", ".www...www", "wwwww.wwwww", "...rr.bb", "..rrr.bbb", "...rr.bb"],
+  espada: ["....y", "....y", "..yyyyy", "....s", "....s", "....s", "....s", "..ddsdd", ".dddsddd", "ddddddddd", "ddddddddd"],
   cosecha: [".....y..y", "..y.yy.yy", ".yy.yy.yy", ".yy.yy.y", "..yyyyy", "...ddd", "..rrrrr", "...ddd", "..ddddd", ".dd.d.dd", ".d..d..d"],
   familia: ["....y.y.y", "....yyyyy", "....wwwww", "y.y.wkwkw", "yyy.wwwww", "www..www", "wkw.rrrrr", "www.rrrrr", "bbb.rrrrr", "bbb.rrrrr", "bbb.rrrrr"],
   reservista: ["..dddddd", ".dooooood", ".dodooood", ".doddoood", ".dooooood", "ddddddddddd", "doooyyooood", "doooyyooood", "dooooooood", "ddddddddddd"],
@@ -1687,7 +1896,7 @@ let fast = false;
 function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
 /* What outlives a run: ranks, records, things found and achievements. */
-const profile = {runs: 0, wins: 0, fights: 0, captures: 0, tier: 1, best: 0, helped: false, board: "clasico", found: {}, beaten: {}, done: {}};
+const profile = {runs: 0, wins: 0, fights: 0, captures: 0, tier: 1, best: 0, helped: false, board: "clasico", found: {}, beaten: {}, done: {}, medals: {}, trials: {}, picked: [], colors: ["#ffe08a", "#3b7a9e"]};
 try {
   Object.assign(profile, JSON.parse(localStorage.getItem(PROFILE_KEY)) || {});
   music = localStorage.getItem(MUSIC_KEY) !== "off"; fast = localStorage.getItem(PACE_KEY) === "fast";
@@ -1713,6 +1922,9 @@ const DEEDS = {
   cien:      {n: "Cien capturas",     d: "Captura 100 piezas entre todas tus partidas.", t: () => profile.captures >= 100},
   bestiario: {n: "Bestiario",         d: "Vence a los diez jefes.", t: () => Object.keys(BOSSES).every(b => profile.beaten[b])},
   sabio:     {n: "Coleccionista",     d: "Consigue 25 gambitos distintos entre todas tus partidas.", t: () => foundOf(GAMBITS) >= 25},
+  temerario: {n: "Temerario",         d: "Completa una partida con un reto.", t: c => c.cleared && run.trials.length >= 1},
+  imposible: {n: "Más difícil todavía", d: "Completa una partida con tres retos a la vez.", t: c => c.cleared && run.trials.length >= 3},
+  medallas:  {n: "Medallero",         d: "Consigue medalla con 15 gambitos distintos.", t: () => Object.keys(profile.medals).length >= 15},
   torre:     {n: "Rango Torre",       d: "Completa una partida en el rango Torre.", t: c => c.cleared && run.tier >= 2},
   alfil:     {n: "Rango Alfil",       d: "Completa una partida en el rango Alfil.", t: c => c.cleared && run.tier >= 4},
   final:     {n: "El tablero entero", d: "Vence a El Gran Roto.", t: c => c.win && c.boss === "roto"}
@@ -1725,6 +1937,10 @@ const BOARDS = {
   lava:    {n: "Lava",    c: ["#ffb978", "#8a2433"], d: "Captura 100 piezas.", t: () => profile.done.cien},
   oro:     {n: "Oro",     c: ["#fff0b0", "#c98a1c"], d: "Consigue 25 gambitos distintos.", t: () => profile.done.sabio},
   rubi:    {n: "Rubí",    c: ["#ffd9d0", "#b32a48"], d: "Completa 3 partidas.", t: () => profile.wins >= 3},
+  menta:   {n: "Menta",   c: ["#eafff2", "#3f9c8c"], d: "Corona dos peones en el mismo combate.", t: () => profile.done.coronas},
+  chicle:  {n: "Chicle",  c: ["#ffe3f1", "#d1558f"], d: "Lleva cinco gambitos a la vez.", t: () => profile.done.lleno},
+  carbon:  {n: "Carbón",  c: ["#a9a9b5", "#33323f"], d: "Completa una partida con un reto.", t: () => profile.done.temerario},
+  propio:  {n: "A tu gusto", get c() { return profile.colors; }, d: "", t: () => true},
   vacio:   {n: "Vacío",   c: ["#cdb9ff", "#472480"], d: "Vence a El Gran Roto.", t: () => profile.done.final}
 };
 function paintBoard() {
@@ -1933,10 +2149,11 @@ function render() {
 
   const rail = $("gambits"); rail.innerHTML = "";
   for (let i = 0; i < MAX_GAMBITS; i++) {
-    const id = run.gambits[i], g = GAMBITS[id];
-    const card = slot(rail, g ? icon(id) : "", g ? g.n : "Hueco de gambito libre",
-      () => { note = g ? g.n + ": " + g.d : "Hueco libre. Los gambitos se compran en la tienda."; SFX.pick(); render(); });
+    const id = run.gambits[i], g = GAMBITS[id], shut = i >= gambitRoom(run);
+    const card = slot(rail, g ? icon(id) : shut ? icon("lock") : "", g ? g.n : shut ? "Hueco cerrado" : "Hueco de gambito libre",
+      () => { note = g ? g.n + ": " + g.d : shut ? "Hueco cerrado por un reto. Amplía la escuadra en la tienda para abrirlo." : "Hueco libre. Los gambitos se compran en la tienda."; SFX.pick(); render(); });
     if (g) card.classList.add("r-" + g.r);
+    else if (shut) card.classList.add("shut");
     if (firing.has(id)) card.classList.add("fire");
   }
 
@@ -1981,11 +2198,11 @@ function render() {
         setTimeout(() => el.classList.remove("arrive"), 1600);
       }
     }
-    const skin = skinOf(p), sig = p.type + skin + (p.armor ? "a" : "") + (p.stuck ? "s" : "");
+    const skin = skinOf(p), sig = p.type + skin + (p.armor ? "a" : "") + (p.stuck ? "s" : "") + (p.gild ? "g" : "");
     if (el.dataset.sig !== sig) {
       el.dataset.sig = sig;
       el.innerHTML = `<span class="shadow"></span><img style="animation-delay:var(--wait,-${(p.id % 7) * .21}s)" src="${pieceURL(p.type, skin)}" alt="${NAMES[p.type]} ${p.side === "me" ? "tuyo" : "rival"}">`
-        + (p.armor ? icon("santuario", "badge") : p.stuck ? icon("cepo", "badge") : "");
+        + (p.armor ? icon("santuario", "badge") : p.stuck ? icon("cepo", "badge") : p.gild ? icon("coin", "badge") : "");
     }
     const moved = !fresh && (el.dataset.at !== key(p.x, p.y));
     el.dataset.at = key(p.x, p.y);
@@ -2046,7 +2263,7 @@ function render() {
 function drawCrown(board) {
   const a = sel.action, p = crowns(G, a);
   if (!p) return;
-  const x = a.kind === "move" ? a.x : p.x, y = a.kind === "move" ? a.y : p.y, size = Math.max(cell, 44), width = size * 4 + 18;
+  const x = a.kind === "move" ? a.x : p.x, y = a.kind === "move" ? a.y : p.y, choices = crownChoices(G), size = Math.max(cell, 44), width = size * choices.length + 18;
   const spot = document.createElement("div");
   spot.className = "mark cursor"; place(spot, x, y); board.appendChild(spot);
   const box = document.createElement("div");
@@ -2054,7 +2271,7 @@ function drawCrown(board) {
   const middle = Math.max(width / 2 - 6, Math.min(G.cols * cell - width / 2 + 6, (x + .5) * cell));
   box.style.left = middle - width / 2 + "px"; box.style.width = width + "px";
   box.style.top = (y < G.rows - 2 ? (y + 1) * cell + 6 : y * cell - size - 18) + "px";
-  for (const type of CROWNS) {
+  for (const type of choices) {
     const b = slot(box, pieceImg(type), "Coronar como " + NAMES[type].toLowerCase(), () => { if (!busy) act({...a, promote: type}); });
     b.style.width = b.style.height = size + "px";
   }
@@ -2069,7 +2286,7 @@ function request(action) {
     lesson.slip = "";
   }
   if (!crowns(G, action)) return act(action);
-  sel = {kind: "crown", action}; note = "¡Tu peón corona! Elige su nueva pieza, o toca otra casilla para cancelar.";
+  sel = {kind: "crown", action}; note = "¡Tu peón corona! " + (dares(G, "peaje") ? "Cuesta 3 monedas. " : "") + "Elige su nueva pieza, o toca otra casilla para cancelar.";
   SFX.pick(); render();
 }
 
@@ -2384,6 +2601,10 @@ function conclude(result) {
   save();
   profile.fights++; profile.best = Math.max(profile.best, run.wins);
   if (win && G.boss) profile.beaten[G.boss] = 1;
+  if (cleared) {
+    for (const id of run.gambits) profile.medals[id] = Math.max(profile.medals[id] || 0, run.tier);
+    for (const id of run.trials) profile.trials[id] = Math.max(profile.trials[id] || 0, run.tier);
+  }
   if (cleared) { profile.wins++; if (run.tier === profile.tier && profile.tier < TIERS.length) { profile.tier++; report.rank = profile.tier; } }
   reward({win, cleared, G, r: report, boss: G.boss});
   if (result === "win") { banner("¡Victoria!", "+" + (report.captured + report.bonus + report.interest) + " monedas", "win"); confetti(); SFX.win(); }
@@ -2399,7 +2620,7 @@ function showDone() {
 
 function showEnd(won) {
   openScreen(`<div class="col"><div class="plate sign">${won ? "¡Victoria!" : "Se rompió"}</div>
-    <div class="panel"><p>${won ? "Has superado todas las fases en el rango " + TIERS[run.tier - 1].n + "." : "Has caído en " + fightInfo(run).n + "."}</p>
+    <div class="panel"><p>${won ? "Has superado todas las fases en el rango " + TIERS[run.tier - 1].n + (run.trials.length ? " con " + dareCount(run.trials.length) : "") + "." : "Has caído en " + fightInfo(run).n + "."}</p>
     ${G.done.rank ? `<p class="warn">Rango nuevo: ${TIERS[G.done.rank - 1].n}</p>` : ""}
     <p>Combates ganados: ${run.wins} · Tu récord: ${profile.best}</p><p>Capturas: ${run.taken} · Piezas perdidas: ${run.dead}</p></div></div><div class="col"></div>`);
   if (won) confetti(160);
@@ -2409,6 +2630,8 @@ function showEnd(won) {
   add(col, "button", "big", "Al inicio", () => showTitle(false));
 }
 
+/* The highest rank in which a run was completed carrying this gambit. */
+const medalText = id => profile.medals[id] ? ` <b>Medalla: rango ${TIERS[profile.medals[id] - 1].n}.</b>` : "";
 const price = n => `<span class="price">${icon("coin")}${n}</span>`;
 function shopItem(parent, ref, html, cost, label, extra = "") {
   const on = shopSel && shopSel.kind === ref.kind && shopSel.id === ref.id;
@@ -2427,6 +2650,7 @@ function showShop() {
   const gone = (r.lost || []).map(t => NAMES[t].toLowerCase()).join(", ");
   if (gone) add(panel, "p", "warn", "Has perdido: " + gone + "." + (r.recruits ? " Se alista algún peón para llegar a " + MIN_ARMY + "." : ""));
 
+  if (r.expired && r.expired.length) add(panel, "p", "warn", "Han caducado: " + r.expired.map(id => GAMBITS[id].n).join(", ") + ".");
   const shelf = add(panel, "div", "shelf"), again = cost(run, 2);
   const re = add(shelf, "button", "blue", `Cambiar<br>${icon("coin")} ${again}`, () => {
     run.coins -= again; const fresh = makeShop(run); s.gambits = fresh.gambits; s.pieces = fresh.pieces;
@@ -2492,12 +2716,14 @@ function describe(box) {
     const g = GAMBITS[id], cash = cost(run, g.p);
     add(box, "b", "", g.n);
     add(box, "span", "chip r-" + g.r, RARITY[g.r]);
-    add(box, "span", "", rich(g.d));
+    add(box, "span", "", rich(g.d) + (kind === "own" && dares(run, "caducos") ? ` Le quedan ${5 - (run.age[id] || 0)} combates.` : "")
+      + (kind === "own" && id === "huevo" ? ` Lleva ${Math.min(3, run.egg)} de 3.` : "") + medalText(id));
     if (kind === "own") add(box, "button", "blue", "Vender +" + gambitResale(run, id), () => {
-      run.coins += gambitResale(run, id); if (id === "hucha") run.piggy = 0;
-      run.gambits = run.gambits.filter(x => x !== id); shopSel = null; SFX.buy(); save(); showShop();
+      const gifts = sellGambit(run, id);
+      if (gifts.length) { banner("¡Regalo!", gifts.join(" y "), "win"); confetti(50); }
+      shopSel = null; SFX.buy(); save(); showShop();
     });
-    else if (kind === "gambit") buyButton(box, cash, run.gambits.length >= MAX_GAMBITS && "No hay hueco", () => {
+    else if (kind === "gambit") buyButton(box, cash, run.gambits.length >= gambitRoom(run) && "No hay hueco", () => {
       run.coins -= cash; run.gambits.push(id); s.gambits = s.gambits.filter(x => x !== id); shopSel = null;
     });
   } else if (kind === "peek") {
@@ -2505,7 +2731,7 @@ function describe(box) {
     add(box, "span", "", rich(s.packKind === "piece" ? HOW[id] : TILES[id].d));
   }
   if (kind === "peek") add(box, "button", "green", "Elegir", () => { takeFromPack(run, id); shopSel = null; confetti(40); SFX.win(); save(); showShop(); });
-  const full = run.army.length >= MAX_ARMY && "Ejército lleno";
+  const full = run.army.length >= armyRoom(run) && "Ejército lleno";
   if (kind === "piece") {
     const type = s.pieces[id], cash = cost(run, PIECE_PRICE[type]);
     add(box, "b", "", NAMES[type]);
@@ -2523,7 +2749,7 @@ function describe(box) {
     add(box, "b", "", NAMES[type] + " de tu ejército");
     add(box, "span", "", rich(HOW[type]) + " Si te la capturan en un combate que ganas, la pierdes.");
     const few = run.army.length <= MIN_ARMY;
-    add(box, "button", "blue", few ? "Mínimo " + MIN_ARMY + " piezas" : "Vender +" + resale(run, PIECE_PRICE[type]), () => { if (sellPiece(run, id)) { shopSel = null; SFX.buy(); save(); showShop(); } }).disabled = few;
+    add(box, "button", "blue", few ? "Mínimo " + MIN_ARMY + " piezas" : "Vender +" + pieceResale(run, type), () => { if (sellPiece(run, id)) { shopSel = null; SFX.buy(); save(); showShop(); } }).disabled = few;
   }
   if (kind === "tile") {
     const cash = cost(run, TILES[id].p);
@@ -2608,7 +2834,8 @@ function showHelp(label, back) {
 }
 
 /* ===================== menu and saved game ===================== */
-const progress = () => `Combate ${run.fight + 1}/${runLength(run)} · ${fightInfo(run).n}<br>Rango ${TIERS[run.tier - 1].n} · ${run.hearts} ${run.hearts === 1 ? "corazón" : "corazones"} · ${run.coins} monedas`;
+const dareCount = n => n + (n === 1 ? " reto" : " retos");
+const progress = () => `Combate ${run.fight + 1}/${runLength(run)} · ${fightInfo(run).n}<br>Rango ${TIERS[run.tier - 1].n} · ${run.hearts} ${run.hearts === 1 ? "corazón" : "corazones"} · ${run.coins} monedas${run.trials.length ? "<br>" + dareCount(run.trials.length) : ""}`;
 const saveNote = () => saveOk ? "Guardada en este navegador. Puedes cerrar cuando quieras."
   : "Este navegador no deja guardar. Si cierras, perderás la partida.";
 
@@ -2619,6 +2846,7 @@ function showMenu() {
   const [colA, colB] = $("sheet").children;
   const info = add(colA, "div", "panel");
   add(info, "p", "", progress());
+  if (run.trials.length) add(info, "p", "", "<b>Retos:</b> " + run.trials.map(id => DARES[id].n).join(", ") + ".");
   add(info, "p", saveOk ? "" : "warn", saveNote());
   const card = add(colA, "div", "panel screenpick");
   add(card, "p", "", "Pantalla");
@@ -2660,7 +2888,8 @@ function play(back) {
     add($("sheet"), "button", "big", "Ya sé jugar", go);
     return;
   }
-  if (profile.tier < 2) return begin(1);
+  /* The very first run goes straight in. From then on there is something to choose. */
+  if (!profile.runs) return begin(1);
   openScreen('<div class="col"><div class="plate sign">Elige rango</div></div><div class="col"></div>');
   const cols = $("sheet").children;
   TIERS.forEach((t, i) => {
@@ -2669,10 +2898,30 @@ function play(back) {
       () => { if (open) begin(i + 1); }).disabled = !open;
   });
   add(cols[0], "p", "tip", "Cada rango mantiene las reglas de los anteriores.");
+  add(cols[1], "button", "big", "Retos: " + (profile.picked.length || "ninguno"), () => showDares(() => play(back)));
   add(cols[1], "button", "blue big", "Volver", back);
 }
+/* Optional rules for the next run. The choice is remembered. */
+const DARE_ART = {listo: "K", cerrojos: "lock", caducos: "arena", peaje: "coin", azar: "trucados", damas: "Q", mutantes: "santuario", cansancio: "goliat",
+  patoso: "paracaidas", novato: "recluta", gastadas: "bendita", estrecho: "squad", escaso: "P"};
+function showDares(back) {
+  const top = $("screen").scrollTop;
+  openScreen('<div class="col"><div class="plate sign">Retos</div></div><div class="col"></div>');
+  const cols = $("sheet").children;
+  add(cols[0], "p", "tip intro", "Reglas opcionales para la próxima partida. Elige las que quieras.");
+  Object.keys(DARES).forEach((id, i) => {
+    const on = profile.picked.includes(id), art = DARE_ART[id], won = profile.trials[id];
+    add(cols[i < 6 ? 0 : 1], "button", "rank dare" + (on ? " green" : ""), `${art.length > 1 ? icon(art) : pieceImg(art, "foe")}<span><b>${DARES[id].n}</b>${DARES[id].d}</span>${won ? icon("cup", "won") : ""}`, () => {
+      profile.picked = on ? profile.picked.filter(x => x !== id) : [...profile.picked, id];
+      saveProfile(); SFX.pick(); showDares(back);
+    }).setAttribute("aria-pressed", on);
+  });
+  add(cols[1], "button", "green big next", profile.picked.length ? "Listo: " + dareCount(profile.picked.length) : "Sin retos", () => { SFX.pick(); back(); });
+  $("screen").scrollTop = top;
+}
 function begin(tier) {
-  run = newRun(Math.random, tier); run.wheel = true;
+  profile.picked = profile.picked.filter(id => DARES[id]);
+  run = newRun(Math.random, tier, profile.picked); run.wheel = true;
   profile.runs++; saveProfile();
   rollSquad(true);
 }
@@ -2682,13 +2931,13 @@ function rollSquad(turning) {
   save(); render(); showWheel(turning);
 }
 function showWheel(turning) {
-  openScreen(`<div class="col"><div class="plate sign">Tu escuadra</div><div class="panel"><p>Un peón y tres piezas al azar. Lo que te capturen, lo pierdes.</p><div class="reels wheel"></div></div></div><div class="col"></div>`);
+  openScreen(`<div class="col"><div class="plate sign">Tu escuadra</div><div class="panel"><p>Un peón y ${run.army.length === 3 ? "dos" : "tres"} piezas al azar. Lo que te capturen, lo pierdes.</p><div class="reels wheel"></div></div></div><div class="col"></div>`);
   const [colA, colB] = $("sheet").children, reels = colA.querySelector(".reels"), names = Object.keys(NAMES);
   for (const t of run.army) add(reels, "span", "reel", pieceImg(t));
   const go = add(colB, "button", "green big", "¡A luchar!", () => {
     run.wheel = false; SFX.buy(); enterBoard(); save();
   });
-  const more = run.rolls > 0 && add(colB, "button", "blue big", "Girar otra vez (" + run.rolls + ")", () => { run.rolls--; run.army = spinWheel(Math.random); rollSquad(true); });
+  const more = run.rolls > 0 && add(colB, "button", "blue big", "Girar otra vez (" + run.rolls + ")", () => { run.rolls--; run.army = spinWheel(Math.random, wheelSpins(run.trials)); rollSquad(true); });
   if (!turning || calm) return;
   go.disabled = true; if (more) more.disabled = true;
   SFX.reel(); reels.classList.add("spinning");
@@ -2720,8 +2969,12 @@ function showBook(tab, back) {
   const f = profile.found, tell = (n, d) => { title = n; text = d; };
   if (tab === "gambitos") {
     count = foundOf(GAMBITS) + " de " + Object.keys(GAMBITS).length;
-    for (const id of Object.keys(GAMBITS).sort((a, b) => GAMBITS[a].p - GAMBITS[b].p)) { cell2(id, icon(f[id] ? id : "lock"), f[id], f[id] ? "r-" + GAMBITS[id].r : "").setAttribute("aria-label", f[id] ? GAMBITS[id].n : "Sin descubrir"); }
-    if (bookSel) f[bookSel] ? tell(GAMBITS[bookSel].n, rich(GAMBITS[bookSel].d)) : tell("Sin descubrir", "Cómpralo en una partida para verlo aquí.");
+    for (const id of Object.keys(GAMBITS).sort((a, b) => GAMBITS[a].p - GAMBITS[b].p)) { cell2(id, icon(f[id] ? id : "lock"), f[id], f[id] ? "r-" + GAMBITS[id].r : "").setAttribute("aria-label", f[id] ? GAMBITS[id].n : "Sin descubrir");
+      if (f[id] && profile.medals[id]) grid.lastChild.insertAdjacentHTML("beforeend", `<img class="won medal" src="${pieceURL(TIERS[profile.medals[id] - 1].p, "gold")}" alt="">`);
+    }
+    const medals = Object.keys(profile.medals).length;
+    text = "Toca algo para ver qué es. Completa una partida con un gambito para ganar su medalla." + (medals ? " Medallas: " + medals + "." : "");
+    if (bookSel) f[bookSel] ? tell(GAMBITS[bookSel].n, rich(GAMBITS[bookSel].d) + medalText(bookSel)) : tell("Sin descubrir", "Cómpralo en una partida para verlo aquí.");
   }
   if (tab === "casillas") {
     const all = {...TILES, ...ITEMS};
@@ -2763,7 +3016,15 @@ function showBook(tab, back) {
     } else text = "Toca un tablero para usarlo. Solo cambia el color.";
   }
   add(panel, "p", "", count);
-  add(colB, "div", "card detail", `${title ? `<b>${title}</b>` : ""}<span>${text}</span>`);
+  const info = add(colB, "div", "card detail", `${title ? `<b>${title}</b>` : ""}<span>${text}</span>`);
+  if (tab === "tableros" && profile.board === "propio" && (!bookSel || bookSel === "propio")) {
+    const mix = add(info, "div", "mix");
+    ["Casillas claras", "Casillas oscuras"].forEach((label, i) => {
+      const field = add(mix, "label", "", `<input type="color" value="${profile.colors[i]}">${label}`).firstChild;
+      field.oninput = () => { profile.colors[i] = field.value; saveProfile(); paintBoard(); };
+      field.onchange = () => showBook(tab, back);
+    });
+  }
   add(colB, "button", "green big next", "Volver", () => { bookSel = null; back(); });
 }
 
