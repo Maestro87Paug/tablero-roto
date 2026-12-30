@@ -202,7 +202,7 @@
   #area.boss{align-items:flex-end;padding-bottom:5px}
   #beast{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
   #board{z-index:1}
-  #board::before{content:"";position:absolute;inset:-6px;border-radius:5px;background:var(--ray,#ff5d9e);box-shadow:0 0 0 3px var(--ink),0 0 26px 4px var(--ray,#ff5d9e);opacity:.9}
+  #board::before{content:"";position:absolute;inset:-6px;border-radius:5px;background:var(--ray,#ff5d9e);box-shadow:0 0 0 3px var(--ink),0 7px 0 3px var(--ink)}
 
   /* Squares fall into place and pieces drop on them at the start of a fight. */
   .sq.enter{animation:enter .42s cubic-bezier(.3,1.5,.5,1) both}
@@ -335,7 +335,7 @@
   <div id="gambits" class="rail" aria-label="Gambitos"></div>
   <div id="area"><canvas id="beast"></canvas><div id="board"></div></div>
   <div id="reserve" class="rail" aria-label="Reserva"></div>
-  <div id="msgrow"><div id="msg" class="card" role="status"><img id="frog" alt=""><span id="talk" aria-hidden="true"></span></div><div id="items" class="rail" aria-label="Trucos"></div></div>
+  <div id="msgrow"><div id="msg" class="card" role="status"><span id="talk" aria-hidden="true"></span></div><div id="items" class="rail" aria-label="Trucos"></div></div>
   <div class="tray">
     <div class="box" id="crumble"><span>Derrumbe</span><span class="dots" id="dots"></span></div>
     <button id="go"></button>
@@ -1796,7 +1796,7 @@ function start(data) {
   const resumed = !!(load(data) && G);
   if (!resumed) { run = newRun(); G = newFight(run); }
   seenHoles = new Set(G.holes);
-  $("frog").src = frogURL(false);
+  $("msg").insertAdjacentHTML("afterbegin", `<img id="frog" alt="" src="${frogURL(false)}">`);
   new ResizeObserver(() => { if (!busy) render(); }).observe($("area"));
   window.addEventListener("resize", () => { layout(); if (!busy) render(); });
   render();
