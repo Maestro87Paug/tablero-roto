@@ -64,11 +64,15 @@ Reglas opcionales que se eligen antes de cada partida, desde la pantalla de rang
 
 3 gambitos, 2 piezas, 1 casilla, 2 trucos, relanzar (2), sobre de gambitos, piezas o casillas (6, eliges 1 de 3), ampliar escuadra (7, 11 y 15), tragaperras (3, una tirada por tienda) y cementerio con las 5 últimas pérdidas: cada recuperación encarece las siguientes. Se pueden vender piezas y gambitos.
 
-## 5. Gambitos (86, máximo 5)
+## 5. Gambitos (204, máximo 5)
 
-- **Comunes:** Botín del borde, Peón veterano, Muro, Paracaidista, Cazador, Estreno, Cantera, Alarde, Refuerzos, Vigía, Diezmo, Orgullo herido, Herradura, Regateo, Tratante, Hucha, Traspié, Trampero, Cosecha, Familia real, Reservistas, Camada, Chatarra, Buscador de oro, Siesta, Banquero, Entre sombras, Pincel mágico, Hacha de guerra, Criatura del pozo, Colmillo, Chalán, Escudero.
-- **Raros:** Alfil torcido, Carga, Tierra quemada, Cimientos, Pértiga, Horquilla, Salto de rana, Guardia real, Emboscada, Asedio, Semillero, Médium, Venganza, Baluarte, Herrero, Campo de cepos, Capilla, Chivo expiatorio, Herencia, Relincho, Trofeo, Tregua, Jaque mate, Gorro de recluta, Huevo de dragón, Piedra filosofal, Fanfarria, Trono, Capa de héroe, Paso espectral, Calma total, Mirada de piedra, Abrojos.
-- **Legendarios:** Última en pie, Relevo, Trueno, Corcel real, Peón jinete, Anarquía, Corona eterna, Reloj de arena, Paciencia, Dados trucados, Sumo alfil, Matagigantes, Cabalgata final, Mellizos, Segundo aliento, Contactos, Lavanda, Crisálida, Enroque, Espada en la piedra.
+- **Comunes:** Botín del borde, Peón veterano, Muro, Paracaidista, Cazador, Estreno, Cantera, Alarde, Refuerzos, Vigía, Diezmo, Orgullo herido, Herradura, Regateo, Tratante, Hucha, Traspié, Trampero, Cosecha, Familia real, Reservistas, Camada, Chatarra, Buscador de oro, Siesta, Banquero, Entre sombras, Pincel mágico, Hacha de guerra, Criatura del pozo, Colmillo, Chalán, Escudero, Ardilla, Inversor, Sepulturero, Eclipse, Amanecer, Superviviente, Bala rápida, Farol de almas, Luna cazadora, Vela, Enigma, Templario, Caballo de guerra, Escudo familiar, Escudo viejo, Coraza de héroe, Caballero oscuro, Primer paso, Colgante, Sacerdote, Oruga, Cabriola, Cetro, Búnker, Gallina, Látigo, Fiebre del oro, Vicio, Liquidación, Semilla rara, Dilema, Copión, Efecto dominó, Máscara de mercader, Mazmorra, Bola de demolición, Tiovivo, Máscara de la peste, Empujón, Espartano, Carta de la abuela, Llave de la vida, Torbellino, Rey Midas, Rueda de la fortuna, Geoda, Batea, Trébol dorado, Caballo sabio.
+- **Raros:** Alfil torcido, Carga, Tierra quemada, Cimientos, Pértiga, Horquilla, Salto de rana, Guardia real, Emboscada, Asedio, Semillero, Médium, Venganza, Baluarte, Herrero, Campo de cepos, Capilla, Chivo expiatorio, Herencia, Relincho, Trofeo, Tregua, Jaque mate, Gorro de recluta, Huevo de dragón, Piedra filosofal, Fanfarria, Trono, Capa de héroe, Paso espectral, Calma total, Mirada de piedra, Abrojos, Paje, Banco de oro, Mimo, Potro azabache, Guardia de honor, Soborno, Dama oculta, Diosa, Pegaso, Bufón, Reina del invierno, Novia fantasma, Violeta, Exorcista, Narciso, Druida, Espía, Vaquero, Trampa doble, Cebo, Hada, Sol naciente, Brujo, Yin y yang, Alquimista, Estrella fugaz, Aterrizaje heroico, Estandarte, Halcón, Yelmo de invierno, Chambelán, Flor de lis, Dinastía, Trueque, Balanza, Ermitaño, Temple, Plegaria, Sacrificio, Salvavidas, Gula, Farero, Mosquetero, Caldero, Impuesto real, Bruja negra, Reliquia, Grito, Piedra del alma, Última palabra.
+- **Legendarios:** Última en pie, Relevo, Trueno, Corcel real, Peón jinete, Anarquía, Corona eterna, Reloj de arena, Paciencia, Dados trucados, Sumo alfil, Matagigantes, Cabalgata final, Mellizos, Segundo aliento, Contactos, Lavanda, Crisálida, Enroque, Espada en la piedra, Princesa, Demonio, Peón torreón, Liche, Salón de los caídos, Nigromante, Se busca, Serafín, Condecoración, Evolución, Valquiria, Moneda de la suerte, Inventor, Regalo de la abuela, Rey Once, Emperador, Corona blanca, Trofeo de caza, Fuego fatuo.
+
+El efecto exacto de cada uno está en `GAMBITS` y en la colección del juego. Los que reaccionan a algo (capturar, desplegar, coronar, esperar, atrapar, bendecir, bañar en oro, derrumbe...) están en `POWERS`: una función por suceso. Su azar sale de una semilla guardada en el combate, así que cerrar y volver a abrir no cambia la suerte.
+
+En mitad del combate se puede vender un gambito: se toca para leerlo y sale el botón de venta. No gasta turno.
 
 ## 6. Casillas y trucos
 
@@ -90,19 +94,19 @@ Reglas opcionales que se eligen antes de cada partida, desde la pantalla de rang
 
 ## 8. Fuera de la partida
 
-Colección (gambitos, objetos y jefes), 22 logros y 12 tableros de colores, uno de ellos con los colores que elija el jugador. Completar una partida con un gambito le da una medalla del rango jugado. Música por escena, con su propio botón aparte del de efectos, y ritmo rápido en el menú.
+Colección (gambitos, objetos y jefes), 23 logros y 21 tableros de colores, uno de ellos con los colores que elija el jugador. Completar una partida con un gambito le da una medalla del rango jugado. Música por escena, con su propio botón aparte del de efectos, y ritmo rápido en el menú.
 
 **Tutorial.** Seis lecciones sobre el tablero real: capturar, flechas, acero, reserva, derrumbe y coronar. Se ofrece antes de la primera partida y se repite desde la portada o la ayuda. Usa una partida aparte que nunca se guarda.
 
 ## 9. Lo que el original tiene y aquí no
 
-Unos 115 gambitos más, vender gambitos en mitad del combate, varios modificadores (reserva limitada, menos interés aparte de los rangos) y unos 9 tableros de colores.
+Varios modificadores (reserva limitada, menos interés aparte de los rangos).
 
 **Lo que es nuestro y no del original:** la rana que lee los mensajes, sus avisos cuando te equivocas en el tutorial y las flechas con la jugada del rival. Ninguna fuente consultada menciona un personaje que hable ni avisos por errores; del tutorial original solo consta que existe, que enseña combinaciones de gambitos y que se puede saltar.
 
 ## 10. Equilibrio
 
-Un bot que mira una jugada por delante, sin usar trucos, casillas, sobres ni tragaperras, completa cerca de la mitad de las partidas en el rango Peón (16 de 30 en la última tanda) y cerca de una de cada diez en el rango Rey (18 simuladas, antes de los últimos 20 gambitos). Sin probar con personas.
+Un bot que mira una jugada por delante, sin usar trucos, casillas, sobres ni tragaperras, completa cerca de la mitad de las partidas en el rango Peón (34 de 72 con los 204 gambitos; 37 de 72 con los 86 anteriores) y cerca de una de cada diez en el rango Rey (18 simuladas, con 66 gambitos, sin repetir desde entonces). Sin probar con personas.
 
 Con retos, el mismo bot en rango Peón pierde estos combates, frente al 12% sin ninguno: Rival listo 17%, Ejército de damas 19%, Mutantes 17%, Gambitos caducos 17%, Barracón pequeño 15%. Los demás quedan entre el 9% y el 14%, dentro del margen de error (unos 180 combates cada uno). Tres cerrojos, Mutantes y Escuadra corta juntos: 20%.
 

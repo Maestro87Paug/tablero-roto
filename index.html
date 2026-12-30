@@ -179,6 +179,13 @@
   .wide #gambits,.wide #reserve{flex-direction:column;height:auto;min-height:0;margin:0 0 5px}
   .wide #gambits .slot,.wide #reserve .slot{flex:0 1 44px;min-height:26px;width:42px}
   .wide #area{grid-area:area;min-width:0}
+  #msg.sale{flex-wrap:wrap;row-gap:4px;align-content:center}
+  #msg.sale #talk{flex:1 1 65%;min-width:0}
+  #sell{flex:none;margin:0 auto 3px;padding:3px 14px;font-size:13px;white-space:nowrap}
+  .wide #msg.sale{flex-wrap:nowrap}
+  .wide #msg.sale #talk{flex:none}
+  .wide #msg.sale #frog{display:none}
+  .wide #sell{position:sticky;bottom:3px}
   .wide #msgrow{grid-area:msg;flex-direction:column;min-height:0;margin:0 0 5px}
   .wide #msgrow #msg{flex:1;min-height:0;overflow-y:auto;font-size:12px;padding:4px 6px;align-items:safe center}
   .wide #items{width:auto;height:46px;flex:none}
@@ -471,6 +478,124 @@ const GAMBITS = {
   corona:     {n: "Corona eterna",   r: "epic",   p: 10, d: "Un peón que corona y sobrevive al combate conserva su nueva pieza para siempre."},
   arena:      {n: "Reloj de arena",  r: "epic",   p: 9,  d: "Cada 5 turnos, el rival no juega."},
   paciencia:  {n: "Paciencia",       r: "epic",   p: 9,  d: "La primera vez que esperas en cada combate, corona tu peón más avanzado."},
+  ardilla: {n: "Ardilla", r: "common", p: 5, d: "Cada peón que llega a tu reserva durante el combate da +2 monedas."},
+  inversor: {n: "Inversor", r: "common", p: 5, d: "Al empezar, +3 monedas. 1 de cada 10 veces se rompe y pierdes 5."},
+  sepulturero: {n: "Sepulturero", r: "common", p: 5, d: "Cada pieza que te capturan da +2 monedas."},
+  eclipse: {n: "Eclipse", r: "common", p: 5, d: "Al ganar con todas tus piezas en casillas oscuras, +8 monedas."},
+  amanecer: {n: "Amanecer", r: "common", p: 5, d: "Al empezar con todas tus piezas en casillas claras, +5 monedas."},
+  superviviente: {n: "Superviviente", r: "common", p: 6, d: "Al ganar con una sola pieza en pie y la reserva vacía, +10 monedas."},
+  bala: {n: "Bala rápida", r: "common", p: 5, d: "Cada turno extra da +2 monedas."},
+  farol: {n: "Farol de almas", r: "common", p: 5, d: "Al ganar, +2 monedas por cada fantasma que te quede."},
+  cazadora: {n: "Luna cazadora", r: "common", p: 5, d: "Los rivales atrapados pierden un turno más."},
+  vela: {n: "Vela", r: "common", p: 4, d: "Al vender un alfil, el próximo combate tiene dos casillas benditas."},
+  enigma: {n: "Enigma", r: "common", p: 4, d: "Para tus gambitos, las casillas claras cuentan como oscuras y las oscuras como claras."},
+  templario: {n: "Templario", r: "common", p: 5, d: "Cuando una torre llega a tu reserva en combate, aparece un santuario al azar."},
+  caballero: {n: "Caballo de guerra", r: "common", p: 5, d: "Un peón que corona como caballo recibe armadura."},
+  escudo: {n: "Escudo familiar", r: "common", p: 5, d: "Al proteger una pieza, 1 de cada 2 veces protege también a otra ese turno."},
+  viejo: {n: "Escudo viejo", r: "common", p: 5, d: "Cada pieza tuya apuntada por una flecha queda protegida 1 de cada 6 veces."},
+  heroica: {n: "Coraza de héroe", r: "common", p: 5, d: "Tus protecciones de santuario y gambito duran un turno más."},
+  oscuro: {n: "Caballero oscuro", r: "common", p: 5, d: "Si te capturan una torre, su casilla se vuelve santuario."},
+  primero: {n: "Primer paso", r: "common", p: 5, d: "La primera pieza que mueves en cada combate queda bendita ese turno: si la capturan, vuelve a la reserva."},
+  colgante: {n: "Colgante", r: "common", p: 5, d: "Al bendecir una pieza, 1 de cada 3 veces bendice también a otra."},
+  sacerdote: {n: "Sacerdote", r: "common", p: 5, d: "Tus piezas benditas lo son un turno más."},
+  oruga: {n: "Oruga", r: "common", p: 5, d: "Al coronar, 1 de cada 3 veces recibes un peón fantasma."},
+  cabriola: {n: "Cabriola", r: "common", p: 5, d: "Al coronar, +2 monedas por cada caballo tuyo en la mesa."},
+  cetro: {n: "Cetro", r: "common", p: 5, d: "Al empezar el derrumbe, recibes un alfil fantasma."},
+  bunker: {n: "Búnker", r: "common", p: 5, d: "Con el tablero agrietado o derrumbado, cada pieza que proteges da +3 monedas."},
+  gallina: {n: "Gallina", r: "common", p: 4, d: "La primera vez por combate que una flecha apunta a tu dama, recibes un peón fantasma."},
+  latigo: {n: "Látigo", r: "common", p: 5, d: "Al capturar con un caballo, 1 de cada 2 veces un peón de tu reserva se cambia por un caballo fantasma."},
+  fiebre: {n: "Fiebre del oro", r: "common", p: 6, d: "Al bañar en oro una pieza, 1 de cada 3 veces baña también a otra."},
+  adiccion: {n: "Vicio", r: "common", p: 4, d: "La tienda ofrece un truco más."},
+  liquidacion: {n: "Liquidación", r: "common", p: 4, d: "La tienda ofrece una pieza más."},
+  clonador: {n: "Semilla rara", r: "common", p: 6, d: "Al venderla, recibes un gambito al azar."},
+  dilema: {n: "Dilema", r: "common", p: 5, d: "Esperar con una flecha apuntando a una pieza tuya da +2 monedas. Hasta 3 veces por combate."},
+  copion: {n: "Copión", r: "common", p: 4, d: "Al venderlo, los alfiles de tu ejército se convierten en otras piezas al azar."},
+  cadena: {n: "Efecto dominó", r: "common", p: 5, d: "Si tu primera jugada del combate es con un peón, recibes otro peón fantasma."},
+  mascara: {n: "Máscara de mercader", r: "common", p: 5, d: "Tus piezas se venden por 1 moneda más."},
+  mazmorra: {n: "Mazmorra", r: "common", p: 6, d: "La primera torre que despliegas en cada combate trae otra torre fantasma."},
+  demolicion: {n: "Bola de demolición", r: "common", p: 5, d: "Si te capturan una torre, recibes un rey fantasma."},
+  tiovivo: {n: "Tiovivo", r: "common", p: 6, d: "Al comprar una casilla o un truco, 1 de cada 3 veces te regalan un caballo."},
+  peste: {n: "Máscara de la peste", r: "common", p: 5, d: "Al empezar con dos alfiles o más en la mesa, aparece una casilla bendita."},
+  empujon: {n: "Empujón", r: "common", p: 7, d: "Cabe una pieza más en tu escuadra."},
+  espartano: {n: "Espartano", r: "common", p: 5, d: "Si no recolocas ninguna pieza antes de empezar, +4 monedas."},
+  carta: {n: "Carta de la abuela", r: "common", p: 4, d: "Al empezar, 1 de cada 2 veces +4 monedas."},
+  llave: {n: "Llave de la vida", r: "common", p: 7, d: "Una vez por combate, al capturar, 1 de cada 4 veces recibes una pieza fantasma al azar."},
+  torbellino: {n: "Torbellino", r: "common", p: 5, d: "Cada casilla especial que pisas da +2 monedas."},
+  midas: {n: "Rey Midas", r: "common", p: 6, d: "Al ganar, tus piezas bañadas en oro siguen doradas en el combate siguiente."},
+  rueda: {n: "Rueda de la fortuna", r: "common", p: 7, d: "Al empezar, 1 de cada 7 veces todas tus piezas se bañan en oro."},
+  geoda: {n: "Geoda", r: "common", p: 5, d: "Si te capturan una pieza bañada en oro, +6 monedas."},
+  buscador: {n: "Batea", r: "common", p: 5, d: "Capturar con una pieza bañada en oro da +2 monedas."},
+  trebol: {n: "Trébol dorado", r: "common", p: 6, d: "Cada vez que un gambito de suerte acierta en combate, +1 moneda."},
+  sabio: {n: "Caballo sabio", r: "common", p: 5, d: "Al mover un caballo, 1 de cada 4 veces +2 monedas."},
+  paje: {n: "Paje", r: "rare", p: 6, d: "Al mover un caballo junto a un peón tuyo, 1 de cada 3 veces vuelves a jugar."},
+  banca: {n: "Banco de oro", r: "rare", p: 6, d: "Cada turno, 1 de cada 4 veces tus piezas de oro te pagan 3 monedas cada una y pierden el baño."},
+  mimo: {n: "Mimo", r: "rare", p: 7, d: "Al capturar con un alfil en casilla clara, 1 de cada 2 veces vuelves a jugar."},
+  azabache: {n: "Potro azabache", r: "rare", p: 7, d: "Al capturar con un caballo en casilla oscura, 1 de cada 2 veces vuelves a jugar."},
+  centinela: {n: "Guardia de honor", r: "rare", p: 6, d: "Al capturar una pieza que amenazaba a tu rey, vuelves a jugar."},
+  soborno: {n: "Soborno", r: "rare", p: 6, d: "Al vender un gambito en mitad del combate, el rival no hace su jugada anunciada."},
+  danzarin: {n: "Dama oculta", r: "rare", p: 7, d: "Tu primera jugada del combate: un peón puede moverse como una dama."},
+  diosa: {n: "Diosa", r: "rare", p: 6, d: "Con una dama en la reserva, tus peones se mueven también como un rey."},
+  pegaso: {n: "Pegaso", r: "rare", p: 7, d: "Tus piezas coronadas se mueven también como un caballo."},
+  comodin: {n: "Bufón", r: "rare", p: 6, d: "Al mover un alfil, 1 de cada 3 veces la casilla que pisa se vuelve especial."},
+  invierno: {n: "Reina del invierno", r: "rare", p: 6, d: "Cuando captura un fantasma, 1 de cada 2 veces recibes una copia suya."},
+  novia: {n: "Novia fantasma", r: "rare", p: 7, d: "Una vez por combate, al esperar, 1 de cada 3 veces recibes una dama fantasma."},
+  violeta: {n: "Violeta", r: "rare", p: 6, d: "Al esperar, recibes una copia fantasma de la última pieza que te han capturado."},
+  exorcista: {n: "Exorcista", r: "rare", p: 7, d: "Al capturar con un alfil en casilla oscura, recibes una copia fantasma de la presa. Hasta 2 por combate."},
+  reflejo: {n: "Narciso", r: "rare", p: 6, d: "Al capturar una pieza igual a la que mueves, 1 de cada 2 veces recibes una copia fantasma."},
+  druida: {n: "Druida", r: "rare", p: 6, d: "1 de cada 3 piezas que despliegas se baña en oro."},
+  espia: {n: "Espía", r: "rare", p: 6, d: "Al desplegar una pieza, aparece un cepo en su columna."},
+  vaquero: {n: "Vaquero", r: "rare", p: 6, d: "Al capturar con un caballo, 1 de cada 3 veces deja un cepo en la casilla de la que sale."},
+  osera: {n: "Trampa doble", r: "rare", p: 6, d: "Al atrapar a un rival, atrapas también a otro al azar."},
+  cebo: {n: "Cebo", r: "rare", p: 6, d: "Si un rival amenaza a dos piezas tuyas a la vez, 1 de cada 3 veces queda atrapado."},
+  hada: {n: "Hada", r: "rare", p: 6, d: "Al coronar, la casilla del peón se vuelve bendita."},
+  sol: {n: "Sol naciente", r: "rare", p: 6, d: "Cuando un rey llega a tu reserva en combate, aparece una casilla de baño de oro."},
+  brujo: {n: "Brujo", r: "rare", p: 6, d: "Al desplegar en casilla oscura, aparece una casilla bendita. Hasta 2 por combate."},
+  equilibrio: {n: "Yin y yang", r: "rare", p: 6, d: "1 de cada 3 veces, tus gambitos de color aceptan el color contrario."},
+  alquimista: {n: "Alquimista", r: "rare", p: 6, d: "La primera casilla especial que pisas en cada combate aparece también en otro sitio."},
+  estrella: {n: "Estrella fugaz", r: "rare", p: 6, d: "La primera pieza que despliegas en cada combate se baña en oro."},
+  aterrizaje: {n: "Aterrizaje heroico", r: "rare", p: 7, d: "Al desplegar una pieza, las tuyas de alrededor quedan protegidas ese turno."},
+  estandarte: {n: "Estandarte", r: "rare", p: 6, d: "La primera captura en línea con una torre tuya en cada combate da armadura a quien captura."},
+  halcon: {n: "Halcón", r: "rare", p: 7, d: "El primer peón que despliegas en cada combate corona al llegar."},
+  casco: {n: "Yelmo de invierno", r: "rare", p: 7, d: "Una vez por combate, al coronar, un fantasma tuyo de la mesa se queda en tu ejército si ganas."},
+  chambelan: {n: "Chambelán", r: "rare", p: 6, d: "Al empezar el derrumbe, cada alfil tuyo se baña en oro 1 de cada 2 veces."},
+  lis: {n: "Flor de lis", r: "rare", p: 7, d: "Al empezar, las piezas que están junto a tu rey se bañan en oro."},
+  dinastia: {n: "Dinastía", r: "rare", p: 6, d: "Cuando te capturan una pieza, otra tuya se baña en oro."},
+  trueque: {n: "Trueque", r: "rare", p: 6, d: "Cada tres piezas que vendes, recibes un gambito al azar."},
+  balanza: {n: "Balanza", r: "rare", p: 6, d: "Al vender una dama o una torre, recibes un rey."},
+  ermitano: {n: "Ermitaño", r: "rare", p: 6, d: "Si sales de tres tiendas seguidas sin comprar nada, se rompe y te da 25 monedas."},
+  temple: {n: "Temple", r: "rare", p: 6, d: "Tras esperar, tus gambitos de suerte tienen el doble de probabilidad hasta el final del turno siguiente."},
+  plegaria: {n: "Plegaria", r: "rare", p: 6, d: "Al esperar, 1 de cada 3 veces recibes un fantasma de tu pieza más repetida. Hasta 2 por combate."},
+  sacrificio: {n: "Sacrificio", r: "rare", p: 6, d: "Si te capturan tres piezas en un combate y lo ganas, recibes un gambito al azar."},
+  salvavidas: {n: "Salvavidas", r: "rare", p: 7, d: "Si te queda una sola pieza y la reserva vacía, se rompe y te da tres fantasmas al azar."},
+  gula: {n: "Gula", r: "rare", p: 6, d: "Cada captura con un alfil cuesta 1 moneda, pero tus alfiles se venden por 1 más. Hasta 10."},
+  farero: {n: "Farero", r: "rare", p: 6, d: "Al empezar, +3 monedas por cada torre tuya sin ninguna pieza al lado."},
+  mosquetero: {n: "Mosquetero", r: "rare", p: 7, d: "Al capturar con un alfil, 1 de cada 3 veces recibes un rey fantasma."},
+  caldero: {n: "Caldero", r: "rare", p: 7, d: "Cada dos capturas de un mismo alfil, recibes una de las dos presas como fantasma."},
+  impuesto: {n: "Impuesto real", r: "rare", p: 5, d: "Esperar da +1 moneda por cada rey tuyo en la mesa. Hasta 4 veces por combate."},
+  bruja: {n: "Bruja negra", r: "rare", p: 7, d: "Al capturar con una dama en casilla oscura, un peón tuyo se convierte en otra pieza hasta el final del combate."},
+  reliquia: {n: "Reliquia", r: "rare", p: 6, d: "Si te capturan un alfil, su casilla se vuelve espejo."},
+  grito: {n: "Grito", r: "rare", p: 6, d: "Los espejos dan 1 de cada 2 veces dos fantasmas en vez de uno."},
+  resurreccion: {n: "Piedra del alma", r: "rare", p: 7, d: "Los espejos añaden 1 de cada 4 veces la pieza copiada a tu ejército, si ganas y cabe."},
+  ultimapalabra: {n: "Última palabra", r: "rare", p: 5, d: "Capturar la última pieza rival con una dama da +5 monedas."},
+  princesa: {n: "Princesa", r: "epic", p: 9, d: "Al desplegar una dama o un rey, tus piezas de alrededor quedan benditas."},
+  demonio: {n: "Demonio", r: "epic", p: 9, d: "La primera vez por combate que te capturan en casilla oscura, el rival no prepara jugada para el turno siguiente."},
+  torrecilla: {n: "Peón torreón", r: "epic", p: 11, d: "Tus peones se mueven también como torres."},
+  liche: {n: "Liche", r: "epic", p: 10, d: "Al desplegar una pieza, aparece a su lado una copia fantasma. Hasta 2 por combate."},
+  valhalla: {n: "Salón de los caídos", r: "epic", p: 10, d: "Las dos primeras piezas que te capturan en cada combate vuelven como fantasmas."},
+  nigromante: {n: "Nigromante", r: "epic", p: 9, d: "El primer fantasma que captura en cada combate se queda en tu ejército si ganas."},
+  recompensa: {n: "Se busca", r: "epic", p: 8, d: "Una vez por combate, al atrapar a un rival, 1 de cada 3 veces ganarás un gambito al vencer."},
+  serafin: {n: "Serafín", r: "epic", p: 9, d: "Una vez por combate, al proteger una pieza, 1 de cada 2 veces recibes una copia fantasma."},
+  condecoracion: {n: "Condecoración", r: "epic", p: 10, d: "El primer peón coronado que captura en cada combate conserva su nueva pieza para siempre."},
+  evolucion: {n: "Evolución", r: "epic", p: 9, d: "Al venderla, un peón de tu ejército se convierte en dama."},
+  valquiria: {n: "Valquiria", r: "epic", p: 9, d: "Al desplegar una dama, un peón tuyo de la mesa se convierte en otra pieza hasta el final del combate."},
+  moneda: {n: "Moneda de la suerte", r: "epic", p: 8, d: "Los sobres de gambitos solo traen legendarios."},
+  inventor: {n: "Inventor", r: "epic", p: 8, d: "Una vez por combate, al esperar, 1 de cada 3 veces ganarás un gambito al vencer."},
+  abuela: {n: "Regalo de la abuela", r: "epic", p: 9, d: "Al vencer a un jefe, recibes un gambito al azar."},
+  undecimo: {n: "Rey Once", r: "epic", p: 8, d: "Al mover un rey a una casilla clara, 1 de cada 3 veces aparece un baño de oro."},
+  emperador: {n: "Emperador", r: "epic", p: 7, d: "Al mover un rey, 1 de cada 2 veces +2 monedas."},
+  coronablanca: {n: "Corona blanca", r: "epic", p: 9, d: "Al capturar con una dama en casilla clara, recibes una copia fantasma de una pieza de tu reserva. Hasta 2 por combate."},
+  caza: {n: "Trofeo de caza", r: "epic", p: 9, d: "Al atrapar a un rival, recibes una copia fantasma de esa pieza. Hasta 2 por combate."},
+  fatuo: {n: "Fuego fatuo", r: "epic", p: 8, d: "Al capturar en casilla clara, 1 de cada 3 veces aparece un espejo."},
   cosecha:    {n: "Cosecha",         r: "common", p: 5,  d: "Al ganar, +2 monedas por cada peón tuyo que siga en la mesa."},
   familia:    {n: "Familia real",    r: "common", p: 5,  d: "Al ganar, +3 monedas por cada pieza tuya que esté junto a tu rey."},
   reservista: {n: "Reservistas",     r: "common", p: 5,  d: "Al empezar el combate, +2 monedas por cada pieza en la reserva."},
@@ -609,6 +734,7 @@ const dares = (o, id) => !!o.trials && o.trials.includes(id);
 const armyRoom = run => dares(run, "estrecho") ? 6 : MAX_ARMY;
 const locks = run => dares(run, "cerrojos") ? Math.max(0, 7 - run.board) : 0;
 const gambitRoom = run => MAX_GAMBITS - locks(run);
+const boardRoom = run => run.board + (run.gambits.includes("empujon") ? 1 : 0);
 const forward = side => side === "me" ? -1 : 1;
 const onBorder = (G, x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !inside(G, x + a, y + b));
 /* The hidden last boss plays by the rules of two others at once. */
@@ -617,7 +743,11 @@ const fogged = G => bossIs(G, "niebla") && G.turn % 2 === 1;
 const isDark = (x, y) => (x + y) % 2 === 1;
 /* Remembers which gambits went off, so the screen can make them jump. */
 const fire = (G, id) => { (G.fired = G.fired || []).push(id); };
-const lucky = (G, chance, rnd) => rnd() < (has(G, "trucados") ? Math.min(1, chance * 2) : chance);
+const lucky = (G, odds, rnd) => {
+  const hit = rnd() < Math.min(1, odds * (has(G, "trucados") ? 2 : 1) * (G.charm ? 2 : 1));
+  if (hit && G.pieces && has(G, "trebol")) { G.earned++; fire(G, "trebol"); }
+  return hit;
+};
 /* A reserve entry is a piece letter, with a star if it is a ghost. */
 const ghostly = r => r.length > 1;
 
@@ -667,10 +797,183 @@ function moves(G, p) {
     if (p.type === "B" && has(G, "torcido")) step(ORTHO);
     if (p.type === "R" && has(G, "baluarte")) step(DIAG);
     if (has(G, "anarquia")) step([...DIAG, ...ORTHO]);
+    if (p.type === "P") {
+      if (has(G, "danzarin") && G.started && !G.opened) slide([...DIAG, ...ORTHO]);
+      if (has(G, "torrecilla")) slide(ORTHO);
+      if (has(G, "diosa") && G.reserve.some(r => r[0] === "Q")) step([...DIAG, ...ORTHO]);
+    }
+    if (p.base === "P" && p.type !== "P" && has(G, "pegaso")) step(JUMPS);
   }
   if (lastStanding(G, p)) slide([...DIAG, ...ORTHO]);
   return out;
 }
+
+/* ===== gambits that answer to events ===== */
+/* Luck is rolled from the fight itself, so an animation, a saved game and a reload all see the same result.
+   G.sure marks a what-if copy: there, nothing left to luck happens. */
+const roll = G => (G.seed = ((G.seed || 7) * 16807) % 2147483647) / 2147483647;
+const chance = (G, p) => !G.sure && lucky(G, p, () => roll(G));
+const pick = (G, list) => list[Math.floor(roll(G) * list.length)];
+const pay = (G, n) => { G.earned += n; return true; };
+const charge = (G, n) => { const fee = Math.min(n, Math.max(0, (G.purse || 0) + G.earned)); G.earned -= fee; return fee; };
+const ours = (G, type) => G.pieces.filter(p => p.side === "me" && (!type || p.type === type));
+const theirs = G => G.pieces.filter(p => p.side === "foe");
+const beside = (a, b) => a !== b && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
+const broken = G => G.cracked.length > 0 || G.holes.length > 0;
+/* Colours as gambits see them. */
+const dark = (G, x, y) => isDark(x, y) !== has(G, "enigma");
+const shade = (G, x, y, wantDark) => dark(G, x, y) === wantDark || (has(G, "equilibrio") && chance(G, 1 / 3));
+/* True the first few times in a fight. */
+function once(G, id, times = 1) {
+  const used = G.used = G.used || {};
+  if ((used[id] || 0) >= times) return false;
+  used[id] = (used[id] || 0) + 1;
+  return true;
+}
+function emit(G, event, d = {}) {
+  if ((G.depth || 0) > 3) return;
+  G.depth = (G.depth || 0) + 1;
+  for (const id of [...G.gambits]) if (POWERS[id] && POWERS[id][event] && has(G, id) && POWERS[id][event](G, d)) fire(G, id);
+  if (--G.depth === 0) delete G.depth;
+}
+function muster(G, entry) {
+  if (G.reserve.length >= 10) return false;
+  G.reserve.push(entry); emit(G, "gain", {type: entry[0]});
+  return true;
+}
+function guard(G, p) { if (!p) return false; p.shield = has(G, "heroica") ? 2 : 1; emit(G, "guard", {p}); return true; }
+function bless(G, p) { if (!p) return false; p.bless = has(G, "sacerdote") ? 2 : 1; emit(G, "bless", {p}); return true; }
+function gild(G, p) { if (!p || p.gild) return false; p.gild = 1; emit(G, "gild", {p}); return true; }
+function trap(G, foe, turns = 2, chained = false) { if (!foe) return false; foe.stuck = turns + (has(G, "cazadora") ? 1 : 0); emit(G, "trap", {foe, chained}); return true; }
+function lay(G, type, test = () => true) {
+  const free = [];
+  for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++)
+    if (inside(G, x, y) && !at(G, x, y) && !G.tiles[key(x, y)] && !G.cracked.includes(key(x, y)) && test(x, y)) free.push(key(x, y));
+  if (!free.length) return false;
+  G.tiles[pick(G, free)] = type;
+  return true;
+}
+/* Gambits won during a fight arrive with the victory. */
+const prize = G => { G.prize = Math.min(2, (G.prize || 0) + 1); return true; };
+function shatter(G, id) { G.gambits = G.gambits.filter(g => g !== id); (G.broken = G.broken || []).push(id); fire(G, id); }
+/* A ghost that becomes one of yours. It joins the army if the fight is won. */
+const adopt = p => { delete p.ghost; p.recruit = 1; return true; };
+const another = (G, p, test = () => true) => pick(G, ours(G).filter(o => o !== p && test(o)));
+const ghostOf = p => (p.base || p.type) + "*";
+const LOOT = ["P", "N", "B", "R"];
+
+const POWERS = {
+  ardilla: {gain: (G, d) => d.type === "P" && pay(G, 2)},
+  inversor: {start: G => { if (roll(G) < .1) { charge(G, 5); shatter(G, "inversor"); return false; } return pay(G, 3); }},
+  sepulturero: {down: G => pay(G, 2)},
+  eclipse: {won: (G, d) => d.left.length && d.left.every(p => dark(G, p.x, p.y)) && d.pay(8)},
+  amanecer: {start: G => ours(G).length > 0 && ours(G).every(p => !dark(G, p.x, p.y)) && pay(G, 5)},
+  superviviente: {won: (G, d) => d.left.length === 1 && !G.reserve.length && d.pay(10)},
+  bala: {skip: G => pay(G, 2)},
+  farol: {won: (G, d) => { const n = d.left.filter(p => p.ghost).length + G.reserve.filter(ghostly).length; return n && d.pay(2 * n); }},
+  templario: {gain: (G, d) => d.type === "R" && lay(G, "santuario")},
+  caballero: {crown: (G, d) => d.p.type === "N" && !d.p.armor && !!(d.p.armor = 1)},
+  escudo: {guard: (G, d) => chance(G, .5) && guard(G, another(G, d.p, o => !o.shield))},
+  viejo: {aim: (G, d) => d.aimed.filter(p => !p.shield && chance(G, 1 / 6) && guard(G, p)).length},
+  oscuro: {down: (G, d) => d.victim.type === "R" && !!(G.tiles[d.k] = "santuario")},
+  primero: {move: (G, d) => d.first && G.pieces.includes(d.p) && bless(G, d.p)},
+  colgante: {bless: (G, d) => chance(G, 1 / 3) && bless(G, another(G, d.p, o => !o.bless))},
+  oruga: {crown: G => chance(G, 1 / 3) && muster(G, "P*")},
+  cabriola: {crown: G => ours(G, "N").length > 0 && pay(G, 2 * ours(G, "N").length)},
+  cetro: {crumble: G => muster(G, "B*")},
+  bunker: {guard: G => broken(G) && pay(G, 3)},
+  gallina: {aim: (G, d) => d.aimed.some(p => p.type === "Q") && once(G, "gallina") && muster(G, "P*")},
+  latigo: {take: (G, d) => { const i = G.reserve.findIndex(r => r[0] === "P"); return d.was === "N" && i >= 0 && chance(G, .5) && !!(G.reserve[i] = "N*"); }},
+  fiebre: {gild: (G, d) => chance(G, 1 / 3) && gild(G, another(G, d.p, o => !o.gild))},
+  dilema: {wait: (G, d) => d.aimed.length > 0 && once(G, "dilema", 3) && pay(G, 2)},
+  cadena: {move: (G, d) => d.first && d.was === "P" && muster(G, "P*")},
+  mazmorra: {land: (G, d) => d.p.type === "R" && once(G, "mazmorra") && muster(G, "R*")},
+  demolicion: {down: (G, d) => d.victim.type === "R" && muster(G, "K*")},
+  peste: {start: G => ours(G, "B").length > 1 && lay(G, "bendita")},
+  espartano: {start: G => !G.touched && pay(G, 4)},
+  carta: {start: G => chance(G, .5) && pay(G, 4)},
+  llave: {take: G => !(G.used && G.used.llave) && chance(G, 1 / 4) && once(G, "llave") && muster(G, pick(G, LOOT) + "*")},
+  torbellino: {tile: G => pay(G, 2)},
+  rueda: {start: G => chance(G, 1 / 7) && ours(G).filter(p => gild(G, p)).length},
+  geoda: {down: (G, d) => d.victim.gild && pay(G, 6)},
+  buscador: {take: (G, d) => d.p.gild && pay(G, 2)},
+  sabio: {move: (G, d) => d.was === "N" && chance(G, 1 / 4) && pay(G, 2)},
+  paje: {move: (G, d) => d.was === "N" && ours(G, "P").some(p => beside(p, d.p)) && chance(G, 1 / 3) && (G.again = true)},
+  banca: {turn: G => { const rich = ours(G).filter(p => p.gild); if (!rich.length || !chance(G, 1 / 4)) return false; rich.forEach(p => { p.gild = 0; }); return pay(G, 3 * rich.length); }},
+  mimo: {take: (G, d) => d.was === "B" && shade(G, d.x, d.y, false) && chance(G, .5) && (G.again = true)},
+  azabache: {take: (G, d) => d.was === "N" && shade(G, d.x, d.y, true) && chance(G, .5) && (G.again = true)},
+  centinela: {take: (G, d) => d.menace && (G.again = true)},
+  soborno: {sell: G => { const had = G.intents.length; G.intents = []; return had > 0; }},
+  comodin: {move: (G, d) => d.was === "B" && !G.tiles[key(d.x, d.y)] && chance(G, 1 / 3) && !!(G.tiles[key(d.x, d.y)] = pick(G, Object.keys(TILES)))},
+  invierno: {take: (G, d) => d.p.ghost && chance(G, .5) && muster(G, d.was + "*")},
+  novia: {wait: G => !(G.used && G.used.novia) && chance(G, 1 / 3) && once(G, "novia") && muster(G, "Q*")},
+  violeta: {down: (G, d) => { G.last = d.victim.base || d.victim.type; return false; }, wait: G => { const t = G.last; if (!t) return false; delete G.last; return muster(G, t + "*"); }},
+  exorcista: {take: (G, d) => d.was === "B" && shade(G, d.x, d.y, true) && once(G, "exorcista", 2) && muster(G, d.target.type + "*")},
+  reflejo: {take: (G, d) => d.was === d.target.type && chance(G, .5) && muster(G, d.was + "*")},
+  druida: {land: (G, d) => chance(G, 1 / 3) && gild(G, d.p)},
+  espia: {land: (G, d) => lay(G, "cepo", x => x === d.p.x)},
+  vaquero: {take: (G, d) => d.was === "N" && inside(G, d.ox, d.oy) && !G.tiles[key(d.ox, d.oy)] && chance(G, 1 / 3) && !!(G.tiles[key(d.ox, d.oy)] = "cepo")},
+  osera: {trap: (G, d) => !d.chained && trap(G, pick(G, theirs(G).filter(o => o !== d.foe && !o.stuck)), 2, true)},
+  cebo: {turn: G => theirs(G).filter(f => !f.stuck && attacks(G, f).filter(([x, y]) => { const q = at(G, x, y); return q && q.side === "me"; }).length > 1 && chance(G, 1 / 3) && trap(G, f, 1)).length},
+  hada: {crown: (G, d) => !G.tiles[key(d.p.x, d.p.y)] && !!(G.tiles[key(d.p.x, d.p.y)] = "bendita")},
+  sol: {gain: (G, d) => d.type === "K" && lay(G, "dorada")},
+  brujo: {land: (G, d) => shade(G, d.p.x, d.p.y, true) && once(G, "brujo", 2) && lay(G, "bendita", (x, y) => dark(G, x, y))},
+  alquimista: {tile: (G, d) => TILES[d.tile] && once(G, "alquimista") && lay(G, d.tile)},
+  estrella: {land: (G, d) => once(G, "estrella") && gild(G, d.p)},
+  aterrizaje: {land: (G, d) => ours(G).filter(p => beside(p, d.p) && guard(G, p)).length},
+  estandarte: {take: (G, d) => !d.p.armor && ours(G, "R").some(r => r !== d.p && (r.x === d.x || r.y === d.y)) && once(G, "estandarte") && !!(d.p.armor = 1)},
+  halcon: {land: (G, d) => { if (d.p.type !== "P" || !once(G, "halcon")) return false; crown(G, d.p); return true; }},
+  casco: {crown: (G, d) => { const soul = ours(G).find(p => p.ghost && p !== d.p); return soul && once(G, "casco") && adopt(soul); }},
+  chambelan: {crumble: G => ours(G, "B").filter(p => chance(G, .5) && gild(G, p)).length},
+  lis: {start: G => { const king = ours(G, "K")[0]; return king && ours(G).filter(p => beside(p, king) && gild(G, p)).length; }},
+  dinastia: {down: G => gild(G, another(G, null, o => !o.gild))},
+  temple: {wait: G => { G.charm = 2; return true; }},
+  plegaria: {wait: G => {
+    const all = [...ours(G).map(p => p.type), ...G.reserve.map(r => r[0])], n = t => all.filter(o => o === t).length;
+    return all.length > 0 && ((G.used || {}).plegaria || 0) < 2 && chance(G, 1 / 3) && once(G, "plegaria", 2) && muster(G, all.sort((a, b) => n(b) - n(a))[0] + "*");
+  }},
+  sacrificio: {down: G => (G.lost || []).length >= 3 && once(G, "sacrificio") && prize(G)},
+  salvavidas: {turn: G => {
+    if (G.reserve.length || ours(G).length !== 1) return false;
+    shatter(G, "salvavidas");
+    for (let i = 0; i < 3; i++) muster(G, pick(G, LOOT) + "*");
+    return false;
+  }},
+  gula: {take: (G, d) => d.was === "B" && charge(G, 1) > 0 && !!(G.glut = (G.glut || 0) + 1)},
+  farero: {start: G => { const n = ours(G, "R").filter(r => !G.pieces.some(p => beside(p, r))).length; return n > 0 && pay(G, 3 * n); }},
+  mosquetero: {take: (G, d) => d.was === "B" && chance(G, 1 / 3) && muster(G, "K*")},
+  caldero: {take: (G, d) => {
+    if (d.was !== "B") return false;
+    const stew = d.p.stew = [...(d.p.stew || []), d.target.type];
+    if (stew.length < 2) return false;
+    d.p.stew = []; return muster(G, pick(G, stew) + "*");
+  }},
+  impuesto: {wait: G => ours(G, "K").length > 0 && once(G, "impuesto", 4) && pay(G, ours(G, "K").length)},
+  bruja: {take: (G, d) => { const pawn = ours(G, "P")[0]; return d.was === "Q" && pawn && shade(G, d.x, d.y, true) && !!(pawn.type = pick(G, ["N", "B", "R"])); }},
+  reliquia: {down: (G, d) => d.victim.type === "B" && !!(G.tiles[d.k] = "espejo")},
+  ultimapalabra: {take: (G, d) => d.was === "Q" && !theirs(G).length && pay(G, 5)},
+  princesa: {land: (G, d) => "QK".includes(d.p.type) && ours(G).filter(p => beside(p, d.p) && bless(G, p)).length},
+  demonio: {down: (G, d) => shade(G, d.victim.x, d.victim.y, true) && once(G, "demonio") && (G.daze = true)},
+  liche: {land: (G, d) => {
+    const spot = [...ORTHO, ...DIAG].map(([a, b]) => [d.p.x + a, d.p.y + b]).find(([x, y]) => inside(G, x, y) && !at(G, x, y) && !G.cracked.includes(key(x, y)));
+    if (d.p.ghost || !spot || !once(G, "liche", 2)) return false;
+    G.pieces.push({id: G.nextId++, type: d.p.type, base: d.p.base, side: "me", x: spot[0], y: spot[1], ghost: 1});
+    return true;
+  }},
+  valhalla: {down: (G, d) => once(G, "valhalla", 2) && muster(G, ghostOf(d.victim))},
+  nigromante: {take: (G, d) => d.p.ghost && once(G, "nigromante") && adopt(d.p)},
+  recompensa: {trap: G => !(G.used && G.used.recompensa) && chance(G, 1 / 3) && once(G, "recompensa") && prize(G)},
+  serafin: {guard: (G, d) => !(G.used && G.used.serafin) && chance(G, .5) && once(G, "serafin") && muster(G, ghostOf(d.p))},
+  condecoracion: {take: (G, d) => d.was !== "P" && d.p.base === "P" && !d.p.ghost && !d.p.recruit && once(G, "condecoracion") && !!(d.p.keep = 1)},
+  valquiria: {land: (G, d) => { const pawn = ours(G, "P")[0]; return d.p.type === "Q" && pawn && !!(pawn.type = pick(G, ["N", "B", "R"])); }},
+  inventor: {wait: G => !(G.used && G.used.inventor) && chance(G, 1 / 3) && once(G, "inventor") && prize(G)},
+  abuela: {won: G => !!G.boss && prize(G)},
+  undecimo: {move: (G, d) => d.was === "K" && shade(G, d.x, d.y, false) && chance(G, 1 / 3) && lay(G, "dorada")},
+  emperador: {move: (G, d) => d.was === "K" && chance(G, .5) && pay(G, 2)},
+  coronablanca: {take: (G, d) => d.was === "Q" && G.reserve.length > 0 && shade(G, d.x, d.y, false) && once(G, "coronablanca", 2) && muster(G, pick(G, G.reserve)[0] + "*")},
+  caza: {trap: (G, d) => once(G, "caza", 2) && muster(G, d.foe.type + "*")},
+  fatuo: {take: (G, d) => shade(G, d.x, d.y, false) && chance(G, 1 / 3) && lay(G, "espejo")}
+};
 
 function deploySquares(G) {
   if (bossIs(G, "carcelero") || G.skip) return [];
@@ -684,7 +987,7 @@ function deploySquares(G) {
 }
 
 /* One of your pieces is gone for good, unless it was a ghost. */
-function lost(G, p) { if (p.side === "me" && !p.ghost) (G.lost = G.lost || []).push(p.base || p.type); }
+function lost(G, p) { if (p.side === "me" && !p.ghost && !p.recruit) (G.lost = G.lost || []).push(p.base || p.type); }
 
 /* A piece that goes down with its square. */
 function sink(G, p) {
@@ -704,19 +1007,22 @@ function capture(G, victim) {
     G.stolen = stolen[0];
   }
   if (victim.type === "N" && has(G, "herradura")) { G.earned += 4; fire(G, "herradura"); }
-  if (victim.type === "Q" && has(G, "orgullo")) { G.reserve.push("P*", "P*"); fire(G, "orgullo"); }
+  if (victim.type === "Q" && has(G, "orgullo")) { muster(G, "P*"); muster(G, "P*"); fire(G, "orgullo"); }
   if (victim.ghost) return;
-  if (G.tiles[k] === "bendita") { G.reserve.push(base); if (dares(G, "gastadas")) delete G.tiles[k]; }
-  else if (has(G, "relevo") && !G.relayUsed) { G.reserve.push(base); G.relayUsed = true; fire(G, "relevo"); }
+  const home = base + (victim.recruit ? "*" : "");
+  if (victim.bless) muster(G, home);
+  else if (G.tiles[k] === "bendita") { muster(G, home); if (dares(G, "gastadas")) delete G.tiles[k]; }
+  else if (has(G, "relevo") && !G.relayUsed) { muster(G, home); G.relayUsed = true; fire(G, "relevo"); }
   else lost(G, victim);
-  if (victim.type === "B" && has(G, "chivo")) { G.reserve.push("N*"); fire(G, "chivo"); }
-  if (victim.type === "K" && has(G, "herencia")) { G.reserve.push("R*"); fire(G, "herencia"); }
-  if (has(G, "jinetes") && (G.riders || 0) < 2) { G.reserve.push("N*"); G.riders = (G.riders || 0) + 1; fire(G, "jinetes"); }
+  if (victim.type === "B" && has(G, "chivo")) { muster(G, "N*"); fire(G, "chivo"); }
+  if (victim.type === "K" && has(G, "herencia")) { muster(G, "R*"); fire(G, "herencia"); }
+  if (has(G, "jinetes") && (G.riders || 0) < 2) { muster(G, "N*"); G.riders = (G.riders || 0) + 1; fire(G, "jinetes"); }
   if (victim.type === "P" && has(G, "capa") && !G.caped) {
     const heir = mostAdvanced(G);
     if (heir) { G.caped = true; crown(G, heir); fire(G, "capa"); }
   }
   if (victim.type === "P" && has(G, "venganza")) { G.tiles[k] = "cepo"; fire(G, "venganza"); }
+  emit(G, "down", {victim, k});
 }
 
 const CROWNS = ["Q", "R", "B", "N"];
@@ -732,13 +1038,13 @@ function crown(G, p, type) {
   if (p.side !== "me") return;
   G.crowned = (G.crowned || 0) + 1;
   if (dares(G, "peaje")) G.earned -= Math.min(3, Math.max(0, G.purse + G.earned));
-  if (has(G, "trono")) { G.reserve.push("K*"); fire(G, "trono"); }
+  if (has(G, "trono")) { muster(G, "K*"); fire(G, "trono"); }
   if (has(G, "cantera")) { G.earned += 4; fire(G, "cantera"); }
+  emit(G, "crown", {p});
 }
 
 /* The pawn of yours that this action would crown, if any. */
 const mostAdvanced = G => G.pieces.filter(p => p.side === "me" && p.type === "P").sort((a, b) => a.y - b.y)[0];
-const beside = (a, b) => a !== b && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
 const swordAt = (G, p, x, y) => p.type === "P" && y > 0 && has(G, "espada") && !G.sworded && G.pieces.some(k => k.side === "me" && k.type === "K" && beside(k, {x, y}));
 function crowns(G, action) {
   if (G.skip) return null;
@@ -752,18 +1058,35 @@ function arrive(G, p, x, y, promote) {
   const k = key(x, y), tile = G.tiles[k];
   if (p.type === "P" && y === (p.side === "me" ? 0 : G.rows - 1)) crown(G, p, promote);
   if (p.side === "me") {
-    if (tile === "santuario") { p.shield = 1; if (dares(G, "gastadas")) delete G.tiles[k]; }
-    if (tile === "dorada") { p.gild = 1; delete G.tiles[k]; }
-    if (tile === "espejo") { G.reserve.push((p.base || p.type) + "*"); delete G.tiles[k]; }
+    if (tile === "santuario") { guard(G, p); if (dares(G, "gastadas")) delete G.tiles[k]; }
+    if (tile === "dorada") { delete G.tiles[k]; gild(G, p); }
+    if (tile === "espejo") {
+      delete G.tiles[k]; muster(G, ghostOf(p));
+      if (has(G, "grito") && chance(G, .5)) { muster(G, ghostOf(p)); fire(G, "grito"); }
+      if (has(G, "resurreccion") && chance(G, 1 / 4)) { (G.souls = G.souls || []).push(p.base || p.type); fire(G, "resurreccion"); }
+    }
     if (tile === "maldita" && p.type !== "P") { p.type = "P"; delete G.tiles[k]; }
+    if (tile) emit(G, "tile", {p, k, tile});
   } else if (tile === "cepo") {
-    p.stuck = 2; delete G.tiles[k];
+    delete G.tiles[k]; trap(G, p);
     if (has(G, "trampero")) { G.earned += 4; fire(G, "trampero"); }
   }
 }
 
 /* The player's action. Returns {extra} when it does not end the turn. */
 function playerAct(G, action, rnd = Math.random) {
+  const waited = action.kind === "pass" && !G.skip;
+  G.again = false;
+  let {extra} = perform(G, action, rnd);
+  if (action.kind !== "pass") G.opened = true;
+  if (waited) emit(G, "wait", {aimed: aimedAt(G)});
+  extra = extra || G.again; delete G.again;
+  if (extra) emit(G, "skip");
+  return {extra};
+}
+/* Your pieces that an announced arrow points at. */
+const aimedAt = G => (G.intents || []).map(it => at(G, it.tx, it.ty)).filter((p, i, all) => p && p.side === "me" && all.indexOf(p) === i);
+function perform(G, action, rnd) {
   G.skipped = !!G.skip;
   if (action.kind === "deploy") {
     const entry = G.reserve.splice(action.index, 1)[0];
@@ -771,7 +1094,8 @@ function playerAct(G, action, rnd = Math.random) {
     if (ghostly(entry)) p.ghost = 1;
     G.pieces.push(p);
     arrive(G, p, action.x, action.y);
-    if (has(G, "mellizos") && !G.twinned) { G.reserve.push(entry[0] + "*"); G.twinned = true; fire(G, "mellizos"); }
+    emit(G, "land", {p});
+    if (has(G, "mellizos") && !G.twinned) { muster(G, entry[0] + "*"); G.twinned = true; fire(G, "mellizos"); }
     if (has(G, "refuerzos")) { G.earned += 2; fire(G, "refuerzos"); }
     if (dares(G, "patoso") && rnd() < 1 / 3) { const [k] = shuffle(rim(G), rnd); if (k) (G.pending = G.pending || []).push(k); }
     let extra = has(G, "paracaidas") && !G.paraUsed;
@@ -790,9 +1114,9 @@ function playerAct(G, action, rnd = Math.random) {
       if (free.length) { G.tiles[shuffle(free, rnd)[0]] = shuffle(Object.keys(TILES), rnd)[0]; G.strokes = (G.strokes || 0) + 1; fire(G, "pincel"); }
     }
     if (has(G, "recluta") && (G.drafts || 0) < 2 && G.reserve.length && lucky(G, 1 / 3, rnd)) {
-      G.reserve.push(G.reserve[Math.floor(rnd() * G.reserve.length)][0] + "*"); G.drafts = (G.drafts || 0) + 1; fire(G, "recluta");
+      muster(G, G.reserve[Math.floor(rnd() * G.reserve.length)][0] + "*"); G.drafts = (G.drafts || 0) + 1; fire(G, "recluta");
     }
-    if (has(G, "zen") && (G.calm || 0) < 2 && G.cracked.length) { G.reserve.push(["N", "B", "R"][Math.floor(rnd() * 3)] + "*"); G.calm = (G.calm || 0) + 1; fire(G, "zen"); }
+    if (has(G, "zen") && (G.calm || 0) < 2 && G.cracked.length) { muster(G, ["N", "B", "R"][Math.floor(rnd() * 3)] + "*"); G.calm = (G.calm || 0) + 1; fire(G, "zen"); }
     if (has(G, "crisalida")) {
       const rook = G.pieces.find(p => p.side === "me" && p.type === "R");
       if (rook && lucky(G, 1 / 3, rnd)) { rook.type = "Q"; fire(G, "crisalida"); }
@@ -805,6 +1129,7 @@ function playerAct(G, action, rnd = Math.random) {
   }
   const p = G.pieces.find(o => o.id === action.id), target = at(G, action.x, action.y);
   const ox = p.x, oy = p.y, was = p.type;
+  const menace = !!target && has(G, "centinela") && attacks(G, target).some(([x, y]) => { const q = at(G, x, y); return q && q.side === "me" && q.type === "K"; });
   const crownedBefore = G.crowned || 0, sword = swordAt(G, p, action.x, action.y);
   let extra = false;
   const again = id => { extra = true; fire(G, id); };
@@ -820,13 +1145,13 @@ function playerAct(G, action, rnd = Math.random) {
     if (has(G, "botin") && onBorder(G, target.x, target.y)) { gain += 2; fire(G, "botin"); }
     if (has(G, "cazador") && was === "P") { gain += 2; fire(G, "cazador"); }
     if (has(G, "estreno") && !G.debut) { gain += 3; fire(G, "estreno"); }
-    if (has(G, "sombras") && isDark(target.x, target.y)) { gain += 2; fire(G, "sombras"); }
+    if (has(G, "sombras") && shade(G, target.x, target.y, true)) { gain += 2; fire(G, "sombras"); }
     if (has(G, "hacha") && (G.cracked.length || G.holes.length)) { gain += 2; fire(G, "hacha"); }
     if (dares(G, "gastadas") && G.tiles[key(ox, oy)] === "oro") delete G.tiles[key(ox, oy)];
     G.debut = true;
     G.earned += gain;
-    if (was === "N" && has(G, "relincho") && !G.neighed) { G.reserve.push("N*"); G.neighed = true; fire(G, "relincho"); }
-    if (was === "Q" && has(G, "trofeo") && !G.trophy) { G.reserve.push(target.type + "*"); G.trophy = true; fire(G, "trofeo"); }
+    if (was === "N" && has(G, "relincho") && !G.neighed) { muster(G, "N*"); G.neighed = true; fire(G, "relincho"); }
+    if (was === "Q" && has(G, "trofeo") && !G.trophy) { muster(G, target.type + "*"); G.trophy = true; fire(G, "trofeo"); }
     if (target.type === "K" && has(G, "jaque")) again("jaque");
     if (VALUE[target.type] > VALUE[was] && has(G, "goliat") && !G.slain) { again("goliat"); G.slain = true; }
     if (was === "N" && has(G, "carga") && !G.charged) { again("carga"); G.charged = true; }
@@ -838,12 +1163,12 @@ function playerAct(G, action, rnd = Math.random) {
     if (was === "N" && has(G, "abrojos") && !G.spiked) {
       G.spiked = true;
       const near = G.pieces.filter(o => o.side === "foe" && beside(o, action));
-      near.forEach(o => { o.stuck = 2; });
+      near.forEach(o => trap(G, o));
       if (near.length) fire(G, "abrojos");
     }
     if (has(G, "mirada") && lucky(G, 1 / 4, rnd)) {
       const [foe] = shuffle(G.pieces.filter(o => o.side === "foe" && !o.stuck), rnd);
-      if (foe) { foe.stuck = 2; fire(G, "mirada"); }
+      if (foe) { trap(G, foe); fire(G, "mirada"); }
     }
     if (bossIs(G, "damero") && isDark(action.x, action.y)) (G.pending = G.pending || []).push(key(action.x, action.y));
   }
@@ -855,6 +1180,9 @@ function playerAct(G, action, rnd = Math.random) {
     if (king) { G.squired = true; king.armor = p.armor = 1; fire(G, "escudero"); }
   }
   if ((was === "R" || was === "K") && has(G, "enroque") && ["R", "K"].every(t => G.pieces.some(o => o.side === "me" && o.type === t)) && lucky(G, 1 / 4, rnd)) again("enroque");
+  const told = {p, was, target, menace, ox, oy, x: action.x, y: action.y, first: !G.opened};
+  emit(G, "move", told);
+  if (target) emit(G, "take", told);
   if (dares(G, "cansancio") && p.kills >= 5) { p.kills = 0; p.type = ["N", "B", "R", "Q", "K"].filter(t => t !== p.type)[Math.floor(rnd() * 4)]; }
   if (target && has(G, "quemada")) { G.holes.push(key(ox, oy)); delete G.tiles[key(ox, oy)]; fire(G, "quemada"); }
   if (was === "N" && has(G, "horquilla") && !G.forked &&
@@ -900,6 +1228,7 @@ function resolveIntent(G, it) {
 function attacks(G, p) {
   if (p.type !== "P") return moves(G, p);
   const f = forward(p.side), out = [[p.x - 1, p.y + f], [p.x + 1, p.y + f]].filter(([x, y]) => inside(G, x, y));
+  if (p.side === "me" && ["torrecilla", "diosa", "danzarin"].some(id => has(G, id))) return [...out, ...moves(G, p)];
   return p.side === "me" && (has(G, "jinete") || has(G, "anarquia")) ? [...out, ...moves(G, p).filter(([x, y]) => x !== p.x)] : out;
 }
 
@@ -909,7 +1238,7 @@ function foresee(G, plan) {
   let worst = Infinity;
   const judge = action => {
     const c = clone(G);
-    c.skip = false;
+    c.skip = false; c.sure = true;
     const {extra} = playerAct(c, action, sure);
     if (!extra) for (const it of plan) resolveIntent(c, it);
     let v = 0, hanging = 0;
@@ -931,15 +1260,23 @@ function foresee(G, plan) {
 }
 
 function planEnemy(G, rnd = Math.random) {
+  plotEnemy(G, rnd);
+  const aimed = aimedAt(G);
+  if (aimed.length) emit(G, "aim", {aimed});
+}
+function plotEnemy(G, rnd) {
   G.intents = [];
   if (bossIs(G, "medusa")) {
     const foes = G.pieces.filter(o => o.side === "foe");
     foes.forEach(p => { delete p.stone; });
     shuffle([...foes], rnd).slice(0, Math.min(2, foes.length - 1)).forEach(p => { p.stone = 1; });
   }
+  if (G.daze) { delete G.daze; return; }
   if (has(G, "arena") && G.turn % 5 === 4) { fire(G, "arena"); return; }
   if (has(G, "traspie") && lucky(G, 1 / 8, rnd)) { fire(G, "traspie"); return; }
-  const sim = clone(G), used = new Set(), sharp = dares(G, "listo");
+  const sim = clone(G), used = new Set();
+  sim.sure = true;
+  const sharp = dares(G, "listo");
   for (let n = 0; n < G.actions; n++) {
     let best = null;
     const plans = [];
@@ -995,7 +1332,8 @@ const rim = G => {
 
 /* Everything that happens after the enemy has moved. */
 function endTurn(G, rnd = Math.random) {
-  G.pieces.forEach(p => { if (p.shield) p.shield = 0; if (p.stuck) p.stuck--; });
+  G.pieces.forEach(p => { if (p.shield) p.shield--; if (p.bless) p.bless--; if (p.stuck) p.stuck--; });
+  if (G.charm) G.charm--;
   for (const k of G.cracked) {
     const [x, y] = k.split(",").map(Number), p = at(G, x, y);
     if (p && p.side === "me" && has(G, "cimientos")) continue;
@@ -1015,9 +1353,11 @@ function endTurn(G, rnd = Math.random) {
   }
   G.turn++; G.quiet++;
   if (G.quiet >= quietLimit(G)) {
+    if (!G.fallen) { G.fallen = true; emit(G, "crumble"); }
     const edge = rim(G);
     for (let n = 0; n < (G.quake || 1) && edge.length; n++) G.cracked.push(edge.splice(Math.floor(rnd() * edge.length), 1)[0]);
   }
+  emit(G, "turn");
 }
 
 function outcome(G) {
@@ -1029,6 +1369,7 @@ function outcome(G) {
 /* What the player's piece would suffer if this action were taken. */
 function danger(G, action) {
   const c = clone(G);
+  c.sure = true;
   const id = action.kind === "deploy" ? c.nextId : action.id;
   const {extra} = playerAct(c, action, () => .99);
   if (outcome(c) === "win" || extra) return false;
@@ -1077,7 +1418,7 @@ function newRun(rnd = Math.random, tier = 1, trials = []) {
 }
 /* Fills in whatever a run saved by an earlier version does not have. */
 function upgradeSave(run) {
-  const base = {tier: 1, grave: [], buried: 0, piggy: 0, dead: 0, taken: 0, heartsLost: 0, trials: [], ghosts: [], age: {}, fangs: 0, egg: 0};
+  const base = {tier: 1, grave: [], buried: 0, piggy: 0, dead: 0, taken: 0, heartsLost: 0, trials: [], ghosts: [], age: {}, fangs: 0, egg: 0, glut: 0, sold: 0, fasts: 0, golden: [], next: []};
   for (const k in base) if (run[k] === undefined) run[k] = base[k];
   run.bosses = [...run.bosses, ...Object.keys(BOSSES).filter(b => !run.bosses.includes(b))];
   if (run.shop && !run.shop.pieces) { run.shop.pieces = run.shop.piece ? [run.shop.piece] : []; run.shop.packKind = "gambit"; }
@@ -1088,26 +1429,67 @@ const runLength = run => run.tier >= 6 ? FIGHTS.length : FIGHTS.length - 1;
 const cost = (run, n) => Math.max(1, Math.round(n * (run.tier >= 2 ? 1.2 : 1) * (run.gambits.includes("regateo") ? .8 : 1)));
 const resale = (run, n) => run.gambits.includes("tratante") ? n : Math.floor(n / 2);
 const gambitResale = (run, id) => resale(run, GAMBITS[id].p) + (id === "hucha" ? run.piggy : id === "colmillo" ? run.fangs : 0);
-const pieceResale = (run, type) => resale(run, PIECE_PRICE[type]) + (type === "N" && run.gambits.includes("chalan") ? 3 : 0);
+const pieceResale = (run, type) => resale(run, PIECE_PRICE[type]) + (type === "N" && run.gambits.includes("chalan") ? 3 : 0)
+  + (run.gambits.includes("mascara") ? 1 : 0) + (type === "B" && run.gambits.includes("gula") ? run.glut : 0);
+/* Puts a random gambit in the hand, or pays for it if there is no room. Returns what to tell the player. */
+function grantGambit(run, rnd = Math.random, not = []) {
+  const [g] = drawGambits({gambits: [...run.gambits, ...not]}, {common: 2, rare: 3, epic: 1}, 1, rnd);
+  if (!g || run.gambits.length >= gambitRoom(run)) { run.coins += 4; return "4 monedas"; }
+  run.gambits.push(g);
+  if (run.shop) run.shop.gambits = run.shop.gambits.filter(x => x !== g);
+  return GAMBITS[g].n;
+}
+const reroll = (rnd, not) => { const list = ["N", "B", "R", "K", "Q"].filter(t => t !== not); return list[Math.floor(rnd() * list.length)]; };
 /* Sells a gambit. Returns what else came out of it, if anything. */
-function sellGambit(run, id, rnd = Math.random) {
+function sellGambit(run, id, rnd = Math.random, G = null) {
   const i = run.gambits.indexOf(id), gifts = [];
   if (i < 0) return gifts;
   run.coins += gambitResale(run, id);
   run.gambits.splice(i, 1); delete run.age[id];
   if (id === "huevo" && run.egg >= 3) {
-    for (const g of drawGambits({gambits: [...run.gambits, "huevo"]}, {common: 2, rare: 3, epic: 1}, 2, rnd)) {
-      if (run.gambits.length < gambitRoom(run)) { run.gambits.push(g); gifts.push(GAMBITS[g].n); if (run.shop) run.shop.gambits = run.shop.gambits.filter(x => x !== g); }
-      else { run.coins += 4; gifts.push("4 monedas"); }
-    }
-  } else if (run.gambits.includes("filosofal") && run.shop && !run.shop.stoned && run.army.length < armyRoom(run)) {
-    const type = ["P", "N", "B", "R"][Math.floor(rnd() * 4)];
-    run.army.push(type); run.shop.stoned = true; gifts.push(NAMES[type]);
+    for (let i = 0; i < 2; i++) gifts.push(grantGambit(run, rnd, ["huevo"]));
+  } else if (id === "clonador") gifts.push(grantGambit(run, rnd, ["clonador"]));
+  else if (id === "evolucion" && run.army.includes("P")) { run.army[run.army.indexOf("P")] = "Q"; gifts.push("Dama"); }
+  else if (id === "copion" && run.army.includes("B")) run.army = run.army.map(t => { if (t !== "B") return t; const n = reroll(rnd, "B"); gifts.push(NAMES[n]); return n; });
+  /* The stone works once per shop, or once per fight. */
+  const place = G || run.shop;
+  if (run.gambits.includes("filosofal") && place && !place.stoned && run.army.length < armyRoom(run)) {
+    const type = LOOT[Math.floor(rnd() * 4)];
+    run.army.push(type); place.stoned = true; gifts.push(NAMES[type]);
+    if (G) G.reserve.push(type);
   }
   if (id === "hucha") run.piggy = 0;
   if (id === "colmillo") run.fangs = 0;
   if (id === "huevo") run.egg = 0;
+  if (id === "gula") run.glut = 0;
   return gifts;
+}
+/* Selling in the middle of a fight. It does not spend the turn. */
+function sellInFight(run, G, id, rnd = Math.random) {
+  const gifts = sellGambit(run, id, rnd, G);
+  G.gambits = run.gambits.filter(g => !(G.broken || []).includes(g));
+  G.purse = run.coins;
+  emit(G, "sell", {id});
+  return gifts;
+}
+/* Gambits that broke during the fight leave the hand too. */
+function sweep(run, G) {
+  const gone = G.broken || [];
+  run.gambits = run.gambits.filter(g => !gone.includes(g));
+  delete G.broken;
+  return gone;
+}
+/* What a purchase may bring along, and what leaving without buying does. */
+function bought(run, kind, rnd = Math.random) {
+  if (run.shop) run.shop.bought = true;
+  if ((kind === "tile" || kind === "item") && run.gambits.includes("tiovivo") && run.army.length < armyRoom(run) && lucky(run, 1 / 3, rnd)) { run.army.push("N"); return true; }
+  return false;
+}
+function leaveShop(run) {
+  if (!run.gambits.includes("ermitano") || !run.shop || run.shop.bought) { run.fasts = 0; return false; }
+  if (++run.fasts < 3) return false;
+  run.fasts = 0; run.coins += 25; run.gambits = run.gambits.filter(g => g !== "ermitano");
+  return true;
 }
 
 /* The current fight, with its boss filled in. */
@@ -1127,7 +1509,7 @@ function newFight(run, rnd = Math.random) {
   const f = fightInfo(run);
   const G = {cols: f.cols, rows: f.rows, actions: f.actions, boss: f.boss, pieces: [], reserve: [], holes: [], water: [], cracked: [],
              tiles: {}, gambits: [...run.gambits], intents: [], turn: 0, quiet: 0, earned: 0, nextId: 1, started: false,
-             twins: f.twins || null, lost: [], pending: [], purse: run.coins, toll: run.tier >= 2, quake: run.tier >= 4 ? 2 : 1, slow: run.tier >= 3, trials: [...run.trials]};
+             twins: f.twins || null, lost: [], pending: [], purse: run.coins, toll: run.tier >= 2, quake: run.tier >= 4 ? 2 : 1, slow: run.tier >= 3, trials: [...run.trials], seed: 1 + Math.floor(rnd() * 2147483645), purse: run.coins};
   const foes = run.tier >= 5 ? [...f.army, rnd() < .5 ? "N" : "B"] : [...f.army];
   if (dares(run, "damas") && !foes.includes("Q")) foes[foes.findIndex(t => t !== "P" && !(f.armor || []).includes(t))] = "Q";
   if (dares(run, "azar")) G.salt = Math.floor(rnd() * 60);
@@ -1145,19 +1527,21 @@ function newFight(run, rnd = Math.random) {
     const plain = G.pieces.filter(p => !p.armor);
     plain[Math.floor(rnd() * plain.length)].gold = 1;
   }
-  const placed = run.army.slice(0, run.board), big = placed.filter(t => t !== "P");
+  const crew = boardRoom(run), placed = run.army.slice(0, crew), big = placed.filter(t => t !== "P");
   const back = big.slice(0, f.cols), front = [...big.slice(f.cols), ...placed.filter(t => t === "P")];
-  G.reserve = [...front.slice(f.cols), ...run.army.slice(run.board), ...run.ghosts];
+  G.reserve = [...front.slice(f.cols), ...run.army.slice(crew), ...run.ghosts];
   [back, front.slice(0, f.cols)].forEach((list, row) => {
     const start = Math.floor((f.cols - list.length) / 2);
     list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, base: type, side: "me", x: start + i, y: f.rows - 1 - row}));
   });
+  for (const type of run.golden) { const p = G.pieces.find(o => o.side === "me" && o.type === type && !o.gild); if (p) p.gild = 1; }
   for (const t of run.tiles) if (t.x !== null && t.x < f.cols && t.up < f.rows - 2) G.tiles[key(t.x, f.rows - 1 - t.up)] = t.type;
   if (bossIs(G, "maldito")) {
     const spots = [];
     for (let y = 2; y < f.rows - 2; y++) for (let x = 0; x < f.cols; x++) if (!at(G, x, y) && !G.tiles[key(x, y)]) spots.push(key(x, y));
     for (const k of shuffle(spots, rnd).slice(0, 3)) G.tiles[k] = "maldita";
   }
+  for (const type of run.next) lay(G, type, (x, y) => y > 1);
   return G;
 }
 
@@ -1184,8 +1568,9 @@ function beginFight(G, rnd = Math.random) {
   }
   const king = mine.find(p => p.type === "K");
   if (king && has(G, "guardia")) for (const p of mine) if (p !== king && Math.max(Math.abs(p.x - king.x), Math.abs(p.y - king.y)) === 1) { p.armor = 1; fire(G, "guardia"); }
-  if (has(G, "semillero")) { G.reserve.push("P*"); fire(G, "semillero"); }
-  if (has(G, "medium") && mine.length) { G.reserve.push(mine[Math.floor(rnd() * mine.length)].type + "*"); fire(G, "medium"); }
+  emit(G, "start");
+  if (has(G, "semillero")) { muster(G, "P*"); fire(G, "semillero"); }
+  if (has(G, "medium") && mine.length) { muster(G, mine[Math.floor(rnd() * mine.length)].type + "*"); fire(G, "medium"); }
   if (G.slow) G.skip = true;
   planEnemy(G, rnd);
 }
@@ -1202,8 +1587,8 @@ function drawGambits(run, weight, count, rnd) {
 
 function makeShop(run, rnd = Math.random) {
   const pool = shopPool(run), any = list => list[Math.floor(rnd() * list.length)];
-  return {gambits: drawGambits(run, run.gambits.includes("contactos") ? {common: 0, rare: 3, epic: 1} : {common: 6, rare: 3, epic: 1}, 3, rnd), pieces: [any(pool), any(pool)],
-          tiles: shuffle(Object.keys(TILES), rnd).slice(0, 1), items: shuffle(Object.keys(ITEMS), rnd).slice(0, 2), spin: null,
+  return {gambits: drawGambits(run, run.gambits.includes("contactos") ? {common: 0, rare: 3, epic: 1} : {common: 6, rare: 3, epic: 1}, 3, rnd), pieces: Array.from({length: run.gambits.includes("liquidacion") ? 3 : 2}, () => any(pool)),
+          tiles: shuffle(Object.keys(TILES), rnd).slice(0, 1), items: shuffle(Object.keys(ITEMS), rnd).slice(0, run.gambits.includes("adiccion") ? 3 : 2), spin: null,
           pack: null, packKind: any(["gambit", "gambit", "piece", "tile"])};
 }
 const shopPool = run => ["P", "P", "N", "N", "B", "B", "R", "K", "Q"].filter(t => t !== "Q" || run.tier < 3);
@@ -1224,11 +1609,16 @@ function enlist(run, type, rnd = Math.random) {
   if (run.gambits.includes("camada") && run.army.length < armyRoom(run) && lucky(run, .5, rnd)) { run.army.push("P"); return true; }
   return false;
 }
-function sellPiece(run, i) {
+/* Returns false if it cannot be sold, or the list of what came in exchange. */
+function sellPiece(run, i, rnd = Math.random) {
   if (run.army.length <= MIN_ARMY) return false;
-  run.coins += pieceResale(run, run.army[i]);
-  run.army.splice(i, 1);
-  return true;
+  const type = run.army[i], gifts = [];
+  run.coins += pieceResale(run, type);
+  run.army.splice(i, 1); run.sold++;
+  if (type === "B" && run.gambits.includes("vela") && run.next.length < 4) { run.next.push("bendita", "bendita"); gifts.push("dos casillas benditas"); }
+  if ((type === "Q" || type === "R") && run.gambits.includes("balanza")) { run.army.push("K"); gifts.push("Rey"); }
+  if (run.sold % 3 === 0 && run.gambits.includes("trueque")) gifts.push(grantGambit(run, rnd));
+  return gifts;
 }
 
 /* Slot machine: one pull per shop. Three alike wins a prize, a pair returns the price. */
@@ -1267,7 +1657,7 @@ function openPack(run, rnd = Math.random) {
   const s = run.shop, price = cost(run, PACK_COST);
   if (!s || s.pack || run.coins < price || packFull(run)) return false;
   run.coins -= price;
-  s.pack = s.packKind === "gambit" ? drawGambits(run, {common: 2, rare: 4, epic: 3}, 3, rnd)
+  s.pack = s.packKind === "gambit" ? drawGambits(run, run.gambits.includes("moneda") ? {common: 0, rare: 0, epic: 1} : {common: 2, rare: 4, epic: 3}, 3, rnd)
     : s.packKind === "tile" ? shuffle(Object.keys(TILES), rnd).slice(0, 3)
     : shuffle([...new Set([...shopPool(run), "R"])].filter(t => t !== "P"), rnd).slice(0, 3);
   return true;
@@ -1292,7 +1682,7 @@ const interest = (coins, tier = 1, most = 5) => Math.min(most, Math.floor(coins 
 
 /* Pieces lost in a won fight leave the army. If too few are left, pawns volunteer. */
 function buryLosses(run, G) {
-  const crowned = G.gambits.includes("corona") ? G.pieces.filter(p => p.side === "me" && p.type !== "P" && p.base === "P" && !p.ghost).map(p => p.type) : [];
+  const crowned = G.pieces.filter(p => p.side === "me" && p.type !== "P" && p.base === "P" && !p.ghost && !p.recruit && (p.keep || G.gambits.includes("corona"))).map(p => p.type);
   for (const type of G.lost || []) {
     const i = run.army.indexOf(type);
     if (i < 0) continue;
@@ -1307,6 +1697,7 @@ function buryLosses(run, G) {
 
 /* Applies the result of a fight to the run. */
 function finishFight(run, G, result, rnd = Math.random) {
+  sweep(run, G);
   const report = {result, captured: G.earned, bonus: 0, interest: 0};
   if (result === "win") {
     report.bonus = FIGHTS[run.fight].stageBoss === undefined ? 4 : 7; report.interest = interest(run.coins, run.tier, G.gambits.includes("banquero") ? 10 : 5);
@@ -1319,9 +1710,16 @@ function finishFight(run, G, result, rnd = Math.random) {
     if (G.gambits.includes("colmillo") && G.boss) run.fangs += 6;
     if (G.gambits.includes("huevo")) run.egg++;
     run.ghosts = G.gambits.includes("lavanda") ? [...mine.filter(p => p.ghost).map(p => (p.base || p.type) + "*"), ...G.reserve.filter(ghostly)].slice(0, 3) : [];
+    emit(G, "won", {left: mine, pay: n => { report.bonus += n; return true; }});
+    if (G.gambits.includes("gula")) run.glut = Math.min(10, run.glut + (G.glut || 0));
+    run.golden = G.gambits.includes("midas") ? mine.filter(p => p.gild && !p.ghost && !p.recruit).map(p => p.base || p.type) : [];
+    run.next = [];
     report.lost = [...(G.lost || [])];
     report.recruits = buryLosses(run, G);
+    report.gifts = [];
+    for (const type of [...mine.filter(p => p.recruit).map(p => p.base || p.type), ...(G.souls || [])]) if (run.army.length < armyRoom(run)) { run.army.push(type); report.gifts.push(NAMES[type]); }
     run.coins += G.earned + report.bonus + report.interest;
+    for (let i = 0; i < (G.prize || 0); i++) report.gifts.push(grantGambit(run, rnd));
     run.wins++;
     if (run.fight === runLength(run) - 1) return report;
     run.fight++;
@@ -1366,6 +1764,124 @@ const INK = {k: "#160c18", w: "#fff4d6", y: "#f7bd3a", d: "#b9741f", o: "#ee7f32
 const ICON_ART = {
   botin: [".....dd",  "....dyyd", ".....oo", "....yyyy", "..yyyyyyyy", ".yyywwyyyyd", ".yywyyyyyyd", ".yyywwyyyyd", ".yyyyyywyyd", ".yyywwwyydd", "..yyyyyydd", "...dddddd"],
   veterano: [".rr....bb", ".rrr..bbb", "..rrrbbb", "...rrbb", "....yy", "..yyyyyy", ".yywyyyyd", ".ywyyyyyd", ".yyyyyyyd", ".yyyyyydd", "..yyyydd", "....dd"],
+  ardilla: [".ddd", "dooodd..dd", "dooood.doo", ".doood.dwko", "..dood.dooo", "..doodoooo", ".dooddooow", ".dooooooow", "..doooooow", "...dooooo", "....dd.dd"],
+  inversor: ["s", "s.......gg", "s......gg", "s..g..gg", "s.ggggg", "s.gg.gg", "sgg", "sg......yy", "s......yyyy", "s.......yy", "ssssssssss"],
+  sepulturero: ["...ddddd", ".....d", ".....d", ".....d", ".....d", "..sssssss", "..swsssws", "..swsssws", "..sssssss", "...sssss", "....sss"],
+  eclipse: ["...yyyyy", ".yykkkkkyy", ".ykkkkkkky", "yykkkkkkkyy", "ykkkkkkkkky", "yykkkkkkkyy", ".ykkkkkkky", ".yykkkkkyy", "...yyyyy"],
+  amanecer: [".....y", ".y...y...y", "..y.....y", "....ooo", "y..ooyoo..y", "..ooyyyoo", "..oyyyyyo", "bbbbbbbbbbb", ".bcccbcccb", "..bbbbbbb"],
+  superviviente: ["....www", "...wwwww", "...wwwww", "....www", "...wwwww", "..wwwwwww", "..sssssss", "yyyyyyyyyyy", ".ddddddddd", "..ddddddd"],
+  bala: ["o..yyyyss", "...yyyysss", "oo.ywwyssss", "...yyyyssss", "oo.yyyyssss", "...ddddsss", "o..ddddss"],
+  farol: ["....sss", "...s...s", "..sssssss", "..scccccs", ".scccwcccs", ".sccwwwccs", ".sccwwwccs", ".scccwcccs", "..scccccs", "..sssssss", ".sssssssss"],
+  cazadora: ["..yyyy...ww", ".yyy.....ww", "yyy.....s", "yyy....s", "yyy...s", "yyy..s", "yyyyo..yy", ".yyyyyyyy", "..yyyyyy"],
+  vela: [".....o", "....oyo", "....oyo", ".....k", "...wwwww", "...wwwww", "..wwwwwww", "...wwwww", "...wwwww", ".ddddddddd", "..ddddddd"],
+  enigma: ["..vvvvv", ".vvwwwvv", ".vvv.vvv", ".....vvv", "....vvv", "...vvv", "...vvv", "", "...vvv", "...www"],
+  templario: ["wwwwrrrwwww", "wwwwrrrwwww", "wwwwrrrwwww", "wwrrrrrrrww", "wwrrrrrrrww", "wwwwrrrwwww", ".wwwrrrwww", ".wwwrrrwww", "..wwrrrww", "....rrr"],
+  caballero: ["....s.s", "...sssss", "..sswsssss", ".sssssskss", ".ssssrrssss", "sssss..ssss", "ssss...ss", "rrrrr", ".sssss", "sssssss"],
+  escudo: ["bbbbb", "bwbbb", "bwbbbyyyyyy", "bbbbbywyyyy", ".bbbbywyyyy", "..bb.yyyyyy", ".....yyyyyy", "......yyyy", ".......yy"],
+  viejo: [".ddddddddd", "dooookooood", "doookoooood", "dooookooood", "dooskkkoood", ".doookoood", ".doookoood", "..dookood", "...dokod", "....ddd"],
+  heroica: ["sss..s..sss", "ssss.s.ssss", "sssssssssss", "swsssssssws", ".sssyyysss", ".ssssyssss", ".sssssssss", ".sssssssss", "..sssssss", ".s.s.s.s.s"],
+  oscuro: ["v.vv.v.vv.v", "vvvvvvvvvvv", ".vvvvvvvvv", "..vvvvvvv", "..vkvvvkv", "..vvvvvvv", "..vvvvvvv", ".vvvvvvvvv", "vvvvvvvvvvv", ".yyyyyyyyy"],
+  primero: ["..ddddd...w", "..ddddd", "..dddddd.w", "..ddddd", "..ddddd", "..dddddddd", "..ddddddddd", "..ddddddddd", "..ooooooooo"],
+  colgante: ["y.........y", "y.........y", ".y.......y", "..y.....y", "...y...y", "....yyy", "...ybbby", "...bcbcb", "...bbbbb", "....bbb", ".....b"],
+  sacerdote: ["....yyy", "....yyy", "..yyyyyyy", "..yyyyyyy", "....yyy", "....yyy", "...wwwww", "..wwwwwww", ".wwwwwwwww", ".sssssssss"],
+  oruga: [".......g.g", "......ggggg", "......gkgkg", ".gg.gggggg", "gyggggggyg", "ggggyggggg", ".gg.gg.gg", ".d..d..d"],
+  cabriola: [".......dd", "......dddd", ".....ddkddd", "....ddddd.d", "...dddd", "..ddddddd", ".ddddd..d", ".ddd", "dd.dd", "d...dd....y"],
+  cetro: ["....yyy", "...yyyyy", "...yrrry", "...yyyyy", "....yyy", ".....d", ".....d", ".....d", ".....d", "....yyy"],
+  bunker: ["....sss", "..sssssss", ".sssssssss", "sssssssssss", "skkkkkkkkks", "sssssssssss", "sssssssssss", "ggggggggggg", ".ggggggggg"],
+  gallina: ["...rr", "..wwww", "..wkww", ".oowww...w", "...wwww.www", "...wwwwwwww", "...wwwwwww", "....wwwww", ".....o.o", "....oo.oo"],
+  latigo: ["..dddddd", ".dd....dd", ".d......dd", ".d..dd...d", ".dd..d..dd", "..dddd.dd", "......dd", ".....rr", "....rr", "...rr", "..rr"],
+  fiebre: ["....www", "....wow", "....wow", "....wyw", "....wyw", "....wyw", "...wyyyw", "..wyyyyyw", "..wyyyyyw", "...wwwww"],
+  adiccion: ["..sssssss", "..ccccccc", ".crccyccrc", ".cyccrccyc", ".ccgcccgcc", ".cvccoccvc", ".cocrcrcoc", ".ccccccccc", "..ccccccc"],
+  liquidacion: ["rrrrrrr", "rwwrrrrr", "rwwrrrrrr", "rrrwrrwrrr", "rrrrrwrrrrr", ".rrrwrrwrr", "..rrrrrrr", "...rrrrr", "....rrr"],
+  clonador: [".ggg...gg", "ggggg.gggg", ".gggggggg", "...ggg", "....g", "....g", "..ddddd", ".ddddddd", ".ddwdddd", "..ddddd"],
+  dilema: ["bbb.....rrr", "bb.......rr", "b.b.....r.r", "...b...r", "....b.r", ".....y", ".....y", ".....y", ".....y"],
+  copion: ["wwwwww", "wssssw", "wwwwwcccccc", "wsssscbbbbc", "wwwwwcccccc", "wsssscbbbbc", "wwwwwcccccc", ".....cbbbbc", ".....cccccc"],
+  cadena: ["..wwwwwww", "..wkwwwkw", "..wwwwwww", "..wwwkwww", "..sssssss", "..wwwwwww", "..wkwwwkw", "..wwwkwww", "..wkwwwkw", "..wwwwwww"],
+  mascara: ["vvv.....vvv", "vvvvvvvvvvv", "vvvvvvvvvvv", "vwwvvvvvwwv", "vwkwvvvwkwv", ".vvvvvvvvv", ".vvvvvvvvv", "..vyyyyyv", "...vvvvv"],
+  mazmorra: ["..sssssss", ".sssssssss", "sskskskskss", "sskskskskss", "sssssssssss", "sskskskskss", "sskskskskss", "sskskskskss", "sskskskskss", "sssssssssss"],
+  demolicion: ["yyyyyyy", "y.....o", "......o", "......o", "....sssss", "...sswssss", "...swsssss", "...sssssss", "...sssssss", "....sssss"],
+  tiovivo: [".....y", "...rrrrr", "..rrwwwrr", ".rrwwrwwrr", "rrwwrrrwwrr", "yyyyyyyyyyy", ".y.d.y.d.y", ".y.ddydd.y", ".y.d.y.d.y", "yyyyyyyyyyy", ".ooooooooo"],
+  peste: ["..ddddd", ".ddddddd", ".dwwdddd", ".dwcwddddd", ".ddwddddddd", ".dddddd.ddd", "..dddd....d", "...sss", "..sssss"],
+  empujon: ["......w", "......ww", ".....www", "r..wwwww", "rrwwwwwwww", "rrwwwwwwwww", "rrwwwwwwww", "r..wwwww", ".....www", "......ww", "......w"],
+  espartano: ["..rrrrrrr", ".rryyyyyrr", ".yyyyyyyyy", "yyyyyyyyyyy", "ykkkyyykkky", "yykkkykkkyy", "yyyk.y.kyyy", ".yyk...kyy", ".yyk...kyy", "..yy...yy"],
+  carta: ["wwwwwwwwwww", "wswwwwwwwsw", "wwswwwwwsww", "wwwswwwswww", "wwwwsrswwww", "wwwwrrrwwww", "wwwwwrwwwww", "wwwwwwwwwww"],
+  llave: ["...yyyyy", "..yy...yy", "..yy...yy", "...yyyyy", ".yyyyyyyyy", ".yyyyyyyyy", "....yyy", "....yyy", "....yyy", "....ddd"],
+  torbellino: ["sssssssssss", ".swssssssw", "..sssssss", "...swssss", "....sssss", "...sssw", "....sss", ".....ss", ".....s"],
+  midas: ["...y.y", "..yy.yy.y", "..yy.yy.yy", "..yy.yy.yy", "y.yyyyyyyy", "yy.yyyyyyy", ".yyywyyyyy", "..yyyyyyy", "...yyyyy", "...ddddd"],
+  rueda: ["...rryrr", ".oorryrroo", "ooorryrrooo", "ooooyyyoooo", "yyyyykyyyyy", "bbbbyyybbbb", "bbbvvyvvbbb", ".bbvvyvvbb", "...vvyvv"],
+  geoda: ["...sssss", "..svvvvvs", ".svvwvwvvs", "ssvwvvvwvss", "svvvcvcvvvs", "ssvvvvvvvss", ".ssvvwvvss", "..ssvvvss", "...sssss"],
+  buscador: [".sssssssss", "sddddddddds", "sdydddydyds", "sddydyddyds", ".sdyyydyds", "..sdyyyds", "...sssss"],
+  trebol: ["..yy...yy", ".yyyy.yyyy", ".ywyyyyywy", ".yyyyyyyyy", "..yyyyyyy", ".yyydydyyy", ".yyyydyyyy", "..yy.d.yy", ".....d", ".....d"],
+  sabio: ["....dd.dd", "...dddddd", "..dwwdwwdd", "..dwkdwkddd", ".ddwwdwwdoo", ".dddddddddd", ".ddd..ddd", ".dddd", "dddddd", "ddddddd"],
+  paje: ["..ddd", ".ddkdd", "ddddddd", "dd.ddd...ww", "...ddd..www", "..dddd...ww", "..ddd...www", ".ddddd..www", "ddddddd.sss"],
+  banca: [".....y", "...yyyyy", ".yyydydyyy", "yyyyyyyyyyy", ".w.w.w.w.w", ".w.w.w.w.w", ".w.w.w.w.w", ".w.w.w.w.w", "yyyyyyyyyyy", "ddddddddddd"],
+  mimo: ["..wwwwwww", ".wwwwwwwww", "wwkkwwwkkww", "wwwwwwwwwww", "wwbwwwwwbww", "wwbwwwwwbww", "wwwwwwwwwww", ".wwrrrrrww", "..wwwwwww"],
+  azabache: ["....b.b", "...bbbbb", "..bbwbbbbb", ".bbbbbbkbbb", ".bbbbbbbbbb", "bbbbb..bb", "bbbb", ".bbbbb", "..bbbbb", "bbbbbbbb"],
+  centinela: ["...sssss", "..sssssss", "..sssssss", "..sssssss", "...wwwww", "..rrrrrrr", ".rrrryrrrr", ".rrrryrrrr", ".rrwwwwwrr", "...sssss"],
+  soborno: [".ggggggggg", ".gwwwwwwwg", ".gwwgggwwg", ".gwwgwgwwg", ".gwwgggwwg", ".gwwwwwwwg", ".ggggggggg", "..yyy.yyy", ".yywyyywyy", "..yyy.yyy"],
+  danzarin: [".y.y.y.y.y", ".yyyyyyyyy", "..yyyyyyy", "...wwwww", "..wwwwwww", "...wwwww", "...wwwww", "..wwwwwww", ".wwwwwwwww", ".sssssssss"],
+  diosa: ["...yyyyy", "..y.....y", "...yyyyy", "....www", "...wwwww", "...wwwww", "....www", ".wwwwwwwww", "wwwwwwwwwww", "wsssssssssw"],
+  pegaso: ["......w.w", ".www.wwwww", "wwwwwwwkwww", "wwwwwwwwwww", ".wwwwww.ww", "..wwwwww", "..cwwwwww", "...ccwww", "....wwwww", "...wwwwwww"],
+  comodin: ["..rr.g.rr", ".rrrgggrrr", "rr.rgggr.rr", "y..rgggr..y", "...rgggr", "..yyyyyyy", "..wwwwwww", "..wkwwwkw", "..wwwwwww", "...wrrrw"],
+  invierno: [".....c", "..c.ccc.c", "...c.c.c", ".c.ccccc.c", "..cc.c.cc", "cccccwccccc", "..cc.c.cc", ".c.ccccc.c", "...c.c.c", "..c.ccc.c", ".....c"],
+  novia: ["...wwwww", "..wwwwwww", ".wwcccccww", ".wcckckccw", ".wcccccccw", "wwcccccccww", "wwwcrrrcwww", "wwwwwwwwwww", "wwwwwwwwwww", "w.ww.w.ww.w"],
+  violeta: ["..vv.v.vv", ".vvvvvvvvv", ".vvvyyyvvv", "..vvyyyvv", ".vvvvyvvvv", ".vvvvvvvvv", "..vv.g.vv", ".....g", "..gg.g.gg", "...ggggg", ".....g"],
+  exorcista: ["vvvvvvvvvvv", "vvvvyyyvvvv", "vvvvyyyvvvv", "vvyyyyyyyvv", "vvyyyyyyyvv", "vvvvyyyvvvv", "vvvvyyyvvvv", "vvvvyyyvvvv", "vvvvvvvvvvv", "wwwwwwwwwww"],
+  reflejo: ["...sssss", "..scccccs", ".sccwwwccs", ".scwcccwcs", ".scccccccs", "..scccccs", "...sssss", ".....s", ".....s", "....sss"],
+  druida: ["....ggg", "..ggggggg", ".ggggggggg", ".gggygyggg", "ggggggggggg", "ggygggggygg", ".ggggggggg", "....ddd", "....ddd", "...ddddd"],
+  espia: ["...sssss", "..sssssss", "..rrrrrrr", "sssssssssss", "..wwwwwww", "..bbbwbbb", "..wwwwwww", "..sssssss", ".sssssssss", "sssssssssss"],
+  vaquero: ["..dd.d.dd", "..ddddddd", "..ddddddd", "..ddddddd", "d.rrrrrrr.d", "ddddddddddd", ".ddddddddd", "...ddddd"],
+  osera: ["s.s.s.s.s.s", "sssssssssss", "ss.s.s.s.ss", "ss.......ss", "ssssrrrssss", "ss.......ss", "ss.s.s.s.ss", "sssssssssss", "s.s.s.s.s.s"],
+  cebo: [".......yy", ".....yyyyy", "...yyyyyyy", ".yyyyyyyyyy", "yyyyyyyyyyy", "yydyyyyydyy", "yyyyydyyyyy", "ydyyyyyyydy", "ddddddddddd"],
+  hada: ["cc.......cc", "cccc.o.cccc", "cwccoooccwc", "cccc.o.cccc", ".ccccvcccc", "..ccvvvcc", ".ccc.v.ccc", ".cw..v..wc", ".cc..v..cc", ".....v"],
+  sol: [".....o", ".o...o...o", "..o.....o", "...yyyyy", "..yyyyyyy", "o.yywwwyy.o", "..yyyyyyy", "...yyyyy", "..o.....o", ".o...o...o", ".....o"],
+  brujo: [".....vv", "....vvvv", "....vvv", "...vvvvv", "...vvvvvv", "..yyyyyyy", "..vvvvvvvv", "vvvvvvvvvvv", ".vvvvvvvvv"],
+  equilibrio: ["...wwwwb", ".wwwwwwbbb", ".wwwbwwwbbb", "wwwwwwwbbbb", "wwwwwwbbbbb", "wwwwbbbbbbb", "wwwbbbbwbb", ".wwbbbbbbb", "...wbbbb"],
+  alquimista: ["...sssss", "....www", "....www", "....www", "...wwwww", "..wgggggw", ".wgggggggw", ".wggygyggw", "wgggggggggw", "wwwwwwwwwww"],
+  estrella: ["......y", "......yy", "...yyyyyyyy", ".oo.yyyyyy", "oo..yyyyy", ".oo.yyyyyy", "oo..yy..yy", ".oo", "oo"],
+  aterrizaje: ["....rrr", "....rrr", "....rrr", "..rrrrrrr", "...rrrrr", "....rrr", ".y...r...y", "y..y...y..y", "..yyyyyyy", ".yyyyyyyyy", "sssssssssss"],
+  estandarte: ["dd", "ddrrrrrrrrr", "ddrrrrrrrr", "ddrrryrrr", "ddrryyyrr", "ddrrryrrrr", "ddrrrrrrrrr", "dd", "dd", "dd"],
+  halcon: ["d.........d", "dd...d...dd", "ddd.www.ddd", "ddddwywdddd", ".ddddddddd", "..ddddddd", "...ddddd", "....ddd", "...d.d.d", "....ddd"],
+  casco: [".....c", "...ccccc", "..ccccccc", ".ccccccccc", ".cwcccccwc", ".wwwwwwwww", "wwwwwwwwwww", ".cc..c..cc", ".cc..c..cc", "..c..c..c"],
+  chambelan: [".....y", "....yyy", "...yyyyy", "..yyydyyy", "..yydydyy", "..yyyyyyy", "...yyyyy", "....ddd", "...yyyyy", "..yyyyyyy", ".ddddddddd"],
+  lis: [".....y", "....yyy", "....yyy", ".yy.yyy.yy", "yyyyyyyyyyy", "yy.yyyyy.yy", ".y..yyy..y", "..ooooooo", "...y.y.y", "..yy.y.yy", ".....y"],
+  dinastia: ["...rrrrr", "...rwrwr", "...rrrrr", "..yyyyyyy", ".yy.....yy", "yy.......yy", "yy.......yy", "yy.......yy", ".yy.....yy", "..yyyyyyy"],
+  trueque: ["...g", "..gg", ".ggggggggg", "..gg", "...g...o", ".......oo", ".ooooooooo", ".......oo", ".......o"],
+  balanza: [".....y", "yyyyyyyyyyy", ".y...y...y", "y.y..y..y.y", "yyy..y..yyy", ".....y", ".....y", ".....y", "...yyyyy", "..yyyyyyy"],
+  ermitano: ["...sssss", "..sssssss", ".sswwwwwss", ".swkwwwkws", ".swwwwwwws", ".sswwwwwss", "ssssswsssss", "sssssssssss", "sssssssssss", "oo.oo.oo.oo"],
+  temple: [".....b", "....bbb", "...bbbbb", "..bbbbbbb", ".bbcbbbcbb", ".bccbbbccb", ".bcbbbbbcb", ".bbbbbbbbb", "..bbbbbbb", "...bbbbb"],
+  plegaria: ["....www", "....wsw", "...wwsww", "...wwsww", "..wwwswww", "..wwwswww", ".wwwwswwww", ".wwwwswwww", "bbbbbbbbbbb", ".bbbbbbbbb"],
+  sacrificio: ["....yyy", "....yyy", "..yyyyyyy", "....sss", "....sws", "....sws", "....sws", "....sss", ".....s", "...rrrrr", "..rrrrrrr"],
+  salvavidas: ["..rrwwwrr", ".rrrwwwrrr", "rrr.....rrr", "ww.......ww", "ww.......ww", "ww.......ww", "rrr.....rrr", ".rrrwwwrrr", "..rrwwwrr"],
+  gula: [".......ww", "......www", "..ddddww", ".dooood", "doowoood", "dowooood", "dooooood", ".dooood", "..dddd"],
+  farero: ["....rrr", "...rrrrr", "y..yyyyy..y", ".yyyyyyyyy", "....www", "...rrrrr", "...wwwww", "..rrrrrrr", "..wwwwwww", ".rrrrrrrrr"],
+  mosquetero: [".....ww", "....wwww", "..bbbwwww", ".bbbbbbww", ".bbbbbbbw", ".yyyyyyyy", "bbbbbbbbbbb", ".bbbbbbbbb"],
+  caldero: ["..g..g..g", ".g..g.g..g", "..g..g..g", "sssssssssss", ".sgggggggs", "sssssssssss", "swsssssssws", "sssssssssss", ".sssssssss", ".s.......s"],
+  impuesto: ["wwwwwwwwwww", ".wsssssssw", ".wwwwwwwww", ".wsssssssw", ".wwwwwwwww", ".wwwyyywww", ".wwyyyyyww", ".wwyyyyyww", "wwwwyyywwww"],
+  bruja: ["........dd", ".......dd", "......dd", ".....dd", "..vvdd", ".yyyvv", "yyyyyv", "yyyyyy", "yyyyy", "yy.y"],
+  reliquia: ["..wwwwwww", ".wwwwwwwww", ".wkkwwwkkw", ".wkkwwwkkw", ".wwwwkwwww", "..wwwwwww", "..wkwkwkw", "yyyyyyyyyyy", ".ddddddddd"],
+  grito: ["..ccccccc", ".ccccccccc", ".ckkccckkc", ".ckkccckkc", ".ccccccccc", ".cccckcccc", ".ccckkkccc", ".ccckkkccc", "..ccckccc", "...ccccc"],
+  resurreccion: [".....v", "....vvv", "...vvwvv", "..vvwvwvv", ".vvwvvvwvv", ".vvvvvvvvv", "..vvvvvvv", "...vvvvv", "....vvv", ".....v"],
+  ultimapalabra: [".wwwwwwwww", "wwwwwwwwwww", "wwrwwrwwrww", "wwrwwrwwrww", "wwwwwwwwwww", "wwrwwrwwrww", "wwwwwwwwwww", ".wwwwwwwww", "..www", "..ww", "..w"],
+  princesa: [".....y", "..y.yyy.y", "..yyryryy", "..ooooooo", ".owwwwwwwo", ".owkwwwkwo", ".owwwwwwwo", ".oowrrrwoo", ".ovvvvvvvo", ".vvvvvvvvv"],
+  demonio: ["r.........r", "rr.......rr", "rr.rrrrr.rr", ".rrrrrrrrr", ".ryyrrryyr", ".rykrrrkyr", ".rrrrrrrrr", ".rwrwrwrwr", "..rrrrrrr", "...rrrrr"],
+  torrecilla: ["..w.www.w", "..wwwwwww", "...wwwww", "...wwwww", "....www", "...wwwww", "..wwwwwww", "..sssssss", ".wwwwwwwww", ".sssssssss"],
+  liche: [".y.y.y.y.y", ".yyyyyyyyy", ".wwwwwwwww", "wwwwwwwwwww", "wccwwwwwccw", "wccwwwwwccw", "wwwwwkwwwww", ".wwwwwwwww", "..wkwkwkw", "..wwwwwww"],
+  valhalla: ["w.........w", "ww.......ww", "www.sss.www", ".wwsssssww", "..sssssss", "..yyyyyyy", "..ooooooo", "..okoooko", "..ooooooo", ".ooooooooo", "..ooooooo"],
+  nigromante: ["...vvvvv", "..vvvvvvv", ".vvkkkkkvv", ".vkgkkkgkv", ".vkkkkkkkv", ".vvkkkkkvv", "vvvvvvvvvvv", "vvvvvvvvvvv", "vvgvvvvvgvv", "vvvvvvvvvvv"],
+  recompensa: ["ddddddddddd", "dwwwwwwwwwd", "dwrrrrrrrwd", "dwwwwwwwwwd", "dwwkkkkkwwd", "dwwkkkkkwwd", "dwwwkkkwwwd", "dwkkkkkkkwd", "dwwwwwwwwwd", "dwyyyyyyywd", "ddddddddddd"],
+  serafin: ["...yyyyy", "w.........w", "ww..www..ww", "www.www.www", "wwwwwwwwwww", ".wwwwwwwww", "..wwwwwww", ".wwwwwwwww", ".ww.www.ww", ".....w"],
+  condecoracion: ["rrbb...bbrr", ".rrbb.bbrr", "..rrbbbrr", "...rrbrr", "....yyy", "...yyyyy", "..yyywyyy", "..yywywyy", "..yyyyyyy", "...yyyyy"],
+  evolucion: [".....g", "....ggg", "...ggggg", "..ggggggg", "....ggg", ".....g", "....yyy", "...yyyyy", "..yyyyyyy", "....yyy", "....yyy"],
+  valquiria: ["w.........w", "ww...y...ww", "www.yyy.www", "wwwyyyyywww", ".wwyyyyyww", "..wyyyyyw", "..ooooooo", "..owwwwwo", "..owkwkwo", "..owwwwwo", ".oo.www.oo"],
+  moneda: ["...yyyyy", ".ywwyyywwy", ".yygygygyy", "yygggggggyy", "yyygygygyyy", "yygggggggyy", ".yygygygyy", ".yyyygyyyy", "...ddddd"],
+  inventor: ["...yyyyy", "..yyyyyyy", ".yywyyywyy", ".ywyyyyywy", ".yyyoyoyyy", "..yyoyoyy", "...yyyyy", "...sssss", "...sssss", "....sss"],
+  abuela: [".oo..o..oo", ".o.ooooo.o", "..ooooooo", "gggggoggggg", "gggggoggggg", "ooooooooooo", ".ggggogggg", ".ggggogggg", ".ggggogggg", ".ggggogggg"],
+  undecimo: ["bbb.....bbb", "bbbbb.bbbbb", "bbbbbbbbbbb", "bbbbwbwbbbb", ".bbwwbwwbb", ".bbbwbwbbb", ".bbbwbwbbb", ".bbbbbbbbb", ".bbbbbbbbb"],
+  emperador: ["..gg...gg", ".gg.g.g.gg", "gg.g...g.gg", "g.gg...gg.g", "gg.......gg", ".ggg...ggg", "gg.......gg", ".ggg...ggg", "..gg.y.gg", "....yyy"],
+  coronablanca: ["w....w....w", "ww..www..ww", "www.www.www", "wwwwwwwwwww", "wwwwwwwwwww", "wcwwwcwwwcw", "wwwwwwwwwww", "sssssssssss"],
+  caza: ["d..d...d..d", "d.dd...dd.d", "ddd.....ddd", "..dd...dd", "...ooooo", "..ooooooo", "..okoooko", "...ooooo", "...ooooo", "....oko", "..ddddddd", "...ddddd"],
+  fatuo: ["....c", "....cc", "...cccc", ".c.cbbcc", ".cccbbbcc", ".ccbbwbbcc", ".ccbwwwbcc", ".ccbbwbbcc", "..ccbbbcc", "...ccccc"],
   muro: ["ooo.ooooo.oo", "ddd.ddddd.dd", "", "o.ooooo.oooo", "d.ddddd.dddd", "", "ooo.ooooo.oo", "ddd.ddddd.dd", "", "o.ooooo.oooo", "d.ddddd.dddd"],
   paracaidas: ["...wwwwww", ".wwbbwwbbww", "wwbbbwwbbbww", "wwbbbwwbbbww", "w..w....w..w", ".w..w..w..w", "..w.w..w.w", "...ww..ww", "....ssss", "....ssss", ".....ss"],
   torcido: ["......b", "......bbb", "..bbbbbbbbb", ".bbbbbbbbbbb", ".bbb..bbbbb", ".bbb..bbb", ".bbb..b", ".bbb", ".bbb", ".bbb"],
@@ -1886,7 +2402,7 @@ function setView(v) {
 const KEY = "tablero-roto.v2";
 let run = newRun(), G = null, sel = null, busy = false, cell = 60, note = "", shopSel = null;
 let seen = new Map(), seenHoles = new Set(), pieceEls = new Map(), mood = -1;
-let enterAt = -1e9, firing = new Set(), shownCoins = null;
+let offer = null, enterAt = -1e9, firing = new Set(), shownCoins = null;
 const RAYS = ["#ff4f9a", "#3fe0a0", "#ffb13d", "#4fb4ff", "#ff7a3d", "#3fd6e0"];
 const BOSS_RAY = {marea: "#35c8ff", carcelero: "#ffa53d", niebla: "#b3a4ff", maldito: "#8dff5a", urraca: "#6f86ff", telon: "#ff4d5e",
   medusa: "#7be08a", trilero: "#ffd23d", relojero: "#ff9f5a", damero: "#d9ccff", roto: "#ff3df0"};
@@ -1922,6 +2438,7 @@ const DEEDS = {
   cien:      {n: "Cien capturas",     d: "Captura 100 piezas entre todas tus partidas.", t: () => profile.captures >= 100},
   bestiario: {n: "Bestiario",         d: "Vence a los diez jefes.", t: () => Object.keys(BOSSES).every(b => profile.beaten[b])},
   sabio:     {n: "Coleccionista",     d: "Consigue 25 gambitos distintos entre todas tus partidas.", t: () => foundOf(GAMBITS) >= 25},
+  archivo:   {n: "Archivo completo",  d: "Consigue 100 gambitos distintos entre todas tus partidas.", t: () => foundOf(GAMBITS) >= 100},
   temerario: {n: "Temerario",         d: "Completa una partida con un reto.", t: c => c.cleared && run.trials.length >= 1},
   imposible: {n: "Más difícil todavía", d: "Completa una partida con tres retos a la vez.", t: c => c.cleared && run.trials.length >= 3},
   medallas:  {n: "Medallero",         d: "Consigue medalla con 15 gambitos distintos.", t: () => Object.keys(profile.medals).length >= 15},
@@ -1940,6 +2457,15 @@ const BOARDS = {
   menta:   {n: "Menta",   c: ["#eafff2", "#3f9c8c"], d: "Corona dos peones en el mismo combate.", t: () => profile.done.coronas},
   chicle:  {n: "Chicle",  c: ["#ffe3f1", "#d1558f"], d: "Lleva cinco gambitos a la vez.", t: () => profile.done.lleno},
   carbon:  {n: "Carbón",  c: ["#a9a9b5", "#33323f"], d: "Completa una partida con un reto.", t: () => profile.done.temerario},
+  oceano:  {n: "Océano",  c: ["#c4f1ee", "#1f6f8f"], d: "Gana un combate en 6 turnos o menos.", t: () => profile.done.relampago},
+  trigo:   {n: "Trigo",   c: ["#fff3cf", "#b98a4a"], d: "Junta 40 monedas.", t: () => profile.done.rico},
+  cereza:  {n: "Cereza",  c: ["#fff1f4", "#8f3358"], d: "Vence a un jefe sin perder ninguna pieza.", t: () => profile.done.intacto},
+  uva:     {n: "Uva",     c: ["#ecd9ff", "#7f55b5"], d: "Ten tres damas en tu ejército.", t: () => profile.done.damas},
+  otono:   {n: "Otoño",   c: ["#ffe0a3", "#b5532a"], d: "Gana un combate con una sola pieza en pie y la reserva vacía.", t: () => profile.done.solo},
+  cafe:    {n: "Café",    c: ["#ead8c3", "#6b4636"], d: "Gana 50 combates entre todas tus partidas.", t: () => (profile.wonFights || 0) >= 50},
+  jade:    {n: "Jade",    c: ["#d3f5d6", "#1f7a63"], d: "Vence a los diez jefes.", t: () => profile.done.bestiario},
+  neon:    {n: "Neón",    c: ["#ff7ad9", "#3a1a78"], d: "Completa una partida con tres retos a la vez.", t: () => profile.done.imposible},
+  aurora:  {n: "Aurora",  c: ["#b8ffe9", "#5a4bc4"], d: "Consigue 100 gambitos distintos.", t: () => profile.done.archivo},
   propio:  {n: "A tu gusto", get c() { return profile.colors; }, d: "", t: () => true},
   vacio:   {n: "Vacío",   c: ["#cdb9ff", "#472480"], d: "Vence a El Gran Roto.", t: () => profile.done.final}
 };
@@ -2124,7 +2650,22 @@ function slot(parent, html, label, fn) {
   return b;
 }
 
+/* Selling mid-fight: tap a gambit to read it, then the button beside its description. */
+function offerSale() {
+  const old = $("sell"); if (old) old.remove();
+  $("msg").classList.remove("sale");
+  if (!offer || offer.note !== note || lesson || busy || !G.started || G.done || !run.gambits.includes(offer.id)) return;
+  $("msg").classList.add("sale");
+  add($("msg"), "button", "blue", "Vender +" + gambitResale(run, offer.id), () => {
+    if (busy) return;
+    const id = offer.id, arrows = G.intents.length, gifts = sellInFight(run, G, id);
+    offer = null; sel = null; note = "Has vendido " + GAMBITS[id].n + "." + (arrows && !G.intents.length ? " El rival acepta el soborno y no jugará este turno." : "");
+    if (gifts.length) { banner("¡Regalo!", gifts.join(" y "), "win"); confetti(50); }
+    spark(); SFX.buy(); render(); save();
+  }).id = "sell";
+}
 function render() {
+  if (G.broken) { const gone = sweep(run, G); if (gone.length) banner("¡Crac!", "Se rompe " + gone.map(id => GAMBITS[id].n).join(" y "), "lose"); }
   const f = fightInfo(run);
   const stageNo = Math.floor(run.fight / 3);
   const moodNow = f.boss ? 3 : [0, 1, 2, 4, 5][stageNo % 5];
@@ -2151,7 +2692,7 @@ function render() {
   for (let i = 0; i < MAX_GAMBITS; i++) {
     const id = run.gambits[i], g = GAMBITS[id], shut = i >= gambitRoom(run);
     const card = slot(rail, g ? icon(id) : shut ? icon("lock") : "", g ? g.n : shut ? "Hueco cerrado" : "Hueco de gambito libre",
-      () => { note = g ? g.n + ": " + g.d : shut ? "Hueco cerrado por un reto. Amplía la escuadra en la tienda para abrirlo." : "Hueco libre. Los gambitos se compran en la tienda."; SFX.pick(); render(); });
+      () => { note = g ? g.n + ": " + g.d : shut ? "Hueco cerrado por un reto. Amplía la escuadra en la tienda para abrirlo." : "Hueco libre. Los gambitos se compran en la tienda."; offer = g ? {id, note} : null; SFX.pick(); render(); });
     if (g) card.classList.add("r-" + g.r);
     else if (shut) card.classList.add("shut");
     if (firing.has(id)) card.classList.add("fire");
@@ -2198,11 +2739,11 @@ function render() {
         setTimeout(() => el.classList.remove("arrive"), 1600);
       }
     }
-    const skin = skinOf(p), sig = p.type + skin + (p.armor ? "a" : "") + (p.stuck ? "s" : "") + (p.gild ? "g" : "");
+    const skin = skinOf(p), sig = p.type + skin + (p.armor ? "a" : "") + (p.stuck ? "s" : "") + (p.gild ? "g" : "") + (p.bless ? "b" : "");
     if (el.dataset.sig !== sig) {
       el.dataset.sig = sig;
       el.innerHTML = `<span class="shadow"></span><img style="animation-delay:var(--wait,-${(p.id % 7) * .21}s)" src="${pieceURL(p.type, skin)}" alt="${NAMES[p.type]} ${p.side === "me" ? "tuyo" : "rival"}">`
-        + (p.armor ? icon("santuario", "badge") : p.stuck ? icon("cepo", "badge") : p.gild ? icon("coin", "badge") : "");
+        + (p.armor ? icon("santuario", "badge") : p.stuck ? icon("cepo", "badge") : p.bless ? icon("bendita", "badge") : p.gild ? icon("coin", "badge") : "");
     }
     const moved = !fresh && (el.dataset.at !== key(p.x, p.y));
     el.dataset.at = key(p.x, p.y);
@@ -2249,6 +2790,7 @@ function render() {
     : G.started ? "Las flechas rojas son lo que hará el rival después de tu jugada."
     : "Coloca tus piezas: toca una y luego una casilla sin rayas.";
   say(lesson ? lessonText() : note || (G.started && fogged(G) ? "La Niebla oculta sus flechas este turno." : hint));
+  offerSale();
   $("dots").innerHTML = Array.from({length: quietLimit(G)}, (_, i) => `<i class="${G.started && i < G.quiet ? "on" : ""}"></i>`).join("");
   $("crumble").classList.toggle("alert", G.cracked.length > 0);
   const go = $("go");
@@ -2256,7 +2798,7 @@ function render() {
   go.className = !G.started || G.skip ? "green" : "";
   go.disabled = busy;
   if (lesson) { go.textContent = lesson.won ? "Siguiente" : "Esperar"; go.className = lesson.won ? "green" : ""; go.disabled = !lesson.won; }
-  $("turn").innerHTML = !G.started ? `Piezas <b>${G.pieces.filter(p => p.side === "me").length}/${run.board}</b>` : busy ? "Rival..." : "¡Tu turno!";
+  $("turn").innerHTML = !G.started ? `Piezas <b>${G.pieces.filter(p => p.side === "me").length}/${boardRoom(run)}</b>` : busy ? "Rival..." : "¡Tu turno!";
 }
 
 /* Four pieces to choose from, right below the square where the pawn is crowned. */
@@ -2308,7 +2850,7 @@ function drawReserve(f) {
     if (type && sel && sel.kind === "reserve" && sel.index === i) b.classList.add("sel");
   }
   if (guard) slot(res, "<small>Retirar</small>", "Mandar a la reserva",
-    () => { const p = myPiece(sel.id); G.pieces.splice(G.pieces.indexOf(p), 1); G.reserve.push(p.base || p.type); sel = null; SFX.move(); render(); save(); });
+    () => { const p = myPiece(sel.id); G.pieces.splice(G.pieces.indexOf(p), 1); G.reserve.push(p.base || p.type); G.touched = true; sel = null; SFX.move(); render(); save(); });
   for (const {t, i} of loose) {
     const b = slot(res, icon(t.type), TILES[t.type].n, () => { sel = {kind: "tile", index: i}; note = TILES[t.type].n + ": " + TILES[t.type].d + " Toca una casilla sin rayas."; SFX.pick(); render(); });
     b.classList.add("tileslot");
@@ -2445,7 +2987,7 @@ function tap(x, y) {
   if (a) return request(a);
   if (p) {
     sel = {kind: p.side === "me" ? "piece" : "foe", id: p.id};
-    note = p.side === "foe" ? foeText(p) : G.skip ? "" : NAMES[p.type] + (p.ghost ? " fantasma: desaparece al acabar el combate." : ": verde es seguro, rojo te lo capturan.");
+    note = p.side === "foe" ? foeText(p) : G.skip ? "" : NAMES[p.type] + (p.ghost ? " fantasma: desaparece al acabar el combate." : ": verde es seguro, rojo te lo capturan." + (p.bless ? " Está bendita: si la capturan, vuelve a la reserva." : ""));
     SFX.pick();
   } else { sel = null; note = G.tiles[key(x, y)] ? tileText(G.tiles[key(x, y)]) : ""; }
   render();
@@ -2464,11 +3006,11 @@ function setupTap(x, y, p) {
   if (!sel || !setupSquare(x, y)) return render();
   if (sel.kind === "piece") { const m = myPiece(sel.id); m.x = x; m.y = y; }
   else if (sel.kind === "reserve") {
-    if (G.pieces.filter(o => o.side === "me").length >= run.board) { note = "Caben " + run.board + " piezas al empezar. Retira una primero."; return render(); }
+    if (G.pieces.filter(o => o.side === "me").length >= boardRoom(run)) { note = "Caben " + boardRoom(run) + " piezas al empezar. Retira una primero."; return render(); }
     const type = G.reserve.splice(sel.index, 1)[0];
     G.pieces.push({id: G.nextId++, type, base: type, side: "me", x, y});
   }
-  sel = null; note = ""; SFX.move(); render(); save();
+  G.touched = true; sel = null; note = ""; SFX.move(); render(); save();
 }
 
 const wait = ms => new Promise(r => setTimeout(r, fast ? ms * .4 : ms));
@@ -2591,6 +3133,7 @@ function enterBoard() {
   closeScreen(); render(); announce();
 }
 function nextFight() {
+  if (leaveShop(run)) toast("Ermitaño", "Se rompe y te da 25 monedas", "ermitano");
   run.shop = null; G = newFight(run); sel = null; note = ""; shopSel = null; shownCoins = null;
   enterBoard(); save();
 }
@@ -2600,6 +3143,7 @@ function conclude(result) {
   G = {...G, done: report};
   save();
   profile.fights++; profile.best = Math.max(profile.best, run.wins);
+  if (win) profile.wonFights = (profile.wonFights || 0) + 1;
   if (win && G.boss) profile.beaten[G.boss] = 1;
   if (cleared) {
     for (const id of run.gambits) profile.medals[id] = Math.max(profile.medals[id] || 0, run.tier);
@@ -2651,6 +3195,7 @@ function showShop() {
   if (gone) add(panel, "p", "warn", "Has perdido: " + gone + "." + (r.recruits ? " Se alista algún peón para llegar a " + MIN_ARMY + "." : ""));
 
   if (r.expired && r.expired.length) add(panel, "p", "warn", "Han caducado: " + r.expired.map(id => GAMBITS[id].n).join(", ") + ".");
+  if (r.gifts && r.gifts.length) add(panel, "p", "", "Tus gambitos te traen: " + r.gifts.join(", ") + ".");
   const shelf = add(panel, "div", "shelf"), again = cost(run, 2);
   const re = add(shelf, "button", "blue", `Cambiar<br>${icon("coin")} ${again}`, () => {
     run.coins -= again; const fresh = makeShop(run); s.gambits = fresh.gambits; s.pieces = fresh.pieces;
@@ -2703,7 +3248,11 @@ function showShop() {
 }
 
 function buyButton(box, cost, blocked, fn) {
-  const b = add(box, "button", "green", blocked || "Comprar " + cost, () => { fn(); SFX.buy(); save(); showShop(); });
+  const b = add(box, "button", "green", blocked || "Comprar " + cost, () => {
+    const kind = shopSel.kind; fn();
+    if (bought(run, kind)) banner("¡Tiovivo!", "Un caballo de regalo", "cool");
+    SFX.buy(); save(); showShop();
+  });
   b.disabled = !!blocked || run.coins < cost;
   return b;
 }
@@ -2717,7 +3266,7 @@ function describe(box) {
     add(box, "b", "", g.n);
     add(box, "span", "chip r-" + g.r, RARITY[g.r]);
     add(box, "span", "", rich(g.d) + (kind === "own" && dares(run, "caducos") ? ` Le quedan ${5 - (run.age[id] || 0)} combates.` : "")
-      + (kind === "own" && id === "huevo" ? ` Lleva ${Math.min(3, run.egg)} de 3.` : "") + medalText(id));
+      + (kind === "own" && id === "huevo" ? ` Lleva ${Math.min(3, run.egg)} de 3.` : id === "ermitano" && kind === "own" ? ` Lleva ${run.fasts} de 3.` : id === "trueque" && kind === "own" ? ` Llevas ${run.sold % 3} de 3.` : "") + medalText(id));
     if (kind === "own") add(box, "button", "blue", "Vender +" + gambitResale(run, id), () => {
       const gifts = sellGambit(run, id);
       if (gifts.length) { banner("¡Regalo!", gifts.join(" y "), "win"); confetti(50); }
@@ -2735,7 +3284,7 @@ function describe(box) {
   if (kind === "piece") {
     const type = s.pieces[id], cash = cost(run, PIECE_PRICE[type]);
     add(box, "b", "", NAMES[type]);
-    add(box, "span", "", rich(HOW[type]) + " Al empezar caben " + run.board + " piezas; las demás van a la reserva.");
+    add(box, "span", "", rich(HOW[type]) + " Al empezar caben " + boardRoom(run) + " piezas; las demás van a la reserva.");
     buyButton(box, cash, full, () => { run.coins -= cash; if (enlist(run, type)) banner("¡Camada!", "Un peón de regalo", "cool"); s.pieces.splice(id, 1); shopSel = null; });
   }
   if (kind === "grave") {
@@ -2749,7 +3298,7 @@ function describe(box) {
     add(box, "b", "", NAMES[type] + " de tu ejército");
     add(box, "span", "", rich(HOW[type]) + " Si te la capturan en un combate que ganas, la pierdes.");
     const few = run.army.length <= MIN_ARMY;
-    add(box, "button", "blue", few ? "Mínimo " + MIN_ARMY + " piezas" : "Vender +" + pieceResale(run, type), () => { if (sellPiece(run, id)) { shopSel = null; SFX.buy(); save(); showShop(); } }).disabled = few;
+    add(box, "button", "blue", few ? "Mínimo " + MIN_ARMY + " piezas" : "Vender +" + pieceResale(run, type), () => { const gifts = sellPiece(run, id); if (gifts) { if (gifts.length) { banner("¡Regalo!", gifts.join(" y "), "win"); confetti(50); } shopSel = null; SFX.buy(); save(); showShop(); } }).disabled = few;
   }
   if (kind === "tile") {
     const cash = cost(run, TILES[id].p);
@@ -2769,7 +3318,7 @@ function describe(box) {
   }
   if (kind === "squad") {
     add(box, "b", "", "Ampliar escuadra");
-    add(box, "span", "", "Empiezas cada combate con " + (run.board + 1) + " piezas en el tablero en vez de " + run.board + ".");
+    add(box, "span", "", "Empiezas cada combate con " + (boardRoom(run) + 1) + " piezas en el tablero en vez de " + boardRoom(run) + ".");
     buyButton(box, cost(run, BOARD_COST[run.board]), false, () => { upgradeBoard(run); shopSel = null; });
   }
   if (kind === "pack" || kind === "peek") {
@@ -2786,6 +3335,7 @@ function describe(box) {
       const packed = packFull(run), cash = cost(run, PACK_COST);
       const b = add(box, "button", "green", packed ? "No hay hueco" : "Abrir " + cash, () => {
         if (!openPack(run)) return;
+        s.bought = true;
         const best = sort === "gambit" ? ["epic", "rare", "common"].find(r => s.pack.some(g => GAMBITS[g].r === r)) : "common";
         banner(sort === "gambit" ? "¡" + RARITY[best] + "!" : "¡Sorpresa!", {gambit: "Elige un gambito", piece: "Elige una pieza", tile: "Elige una casilla"}[sort], best === "epic" ? "" : best === "rare" ? "boss" : "cool");
         confetti(best === "epic" ? 90 : 40);
@@ -2804,6 +3354,7 @@ function describe(box) {
     const b = add(box, "button", "green", "Tirar " + SPIN_COST, () => {
       const result = spin(run);
       if (!result) return;
+      s.bought = true;
       save(); SFX.reel(); b.disabled = true; reels.classList.add("spinning");
       $("sheet").querySelectorAll(".next,.quit").forEach(e => { e.disabled = true; });
       const names = ["coin", "pawn", "star", "heart"];

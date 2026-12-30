@@ -2,7 +2,7 @@
 
 Roguelike de ajedrez para el navegador, pensado para el móvil, en vertical u horizontal.
 
-El rival enseña con flechas su próxima jugada: cada turno es un puzle. Gana quien capture **todas** las piezas rivales. Son 15 combates en 5 fases, cada una con un jefe, y entre combates hay tienda, cementerio, sobres y tragaperras. Hay seis rangos de dificultad, 13 retos opcionales, 86 gambitos, colección con medallas, logros y tableros por desbloquear.
+El rival enseña con flechas su próxima jugada: cada turno es un puzle. Gana quien capture **todas** las piezas rivales. Son 15 combates en 5 fases, cada una con un jefe, y entre combates hay tienda, cementerio, sobres y tragaperras. Hay seis rangos de dificultad, 13 retos opcionales, 204 gambitos, colección con medallas, logros y tableros por desbloquear.
 
 ## Jugar
 
