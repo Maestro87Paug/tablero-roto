@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Tablero Roto</title>
+<meta name="claude:search" content="Tablero Roto es un roguelike de ajedrez para móvil con pixel art, en vertical u horizontal: el rival enseña con flechas su próxima jugada, el tablero se derrumba y entre combates compras gambitos, piezas, casillas y trucos, o pruebas suerte en la tragaperras. Tres fases, cada una con un jefe.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap">
+<style>
+  :root{--ink:#160c18;--cream:#f8e9bd;--cream2:#fff6da;--rose:#8d4852;--rose2:#733844;--rose3:#54283a;--sq-light:#f0d9a8;--sq-dark:#9d5559;--gold:#f4b740;--green:#3f8a4f;--blue:#465f98;--red:#e8443f;--blotch:#5c1650;--night:#130e20}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overscroll-behavior:none}
+  body{overflow:hidden;background:var(--night);background-size:384px 384px;image-rendering:pixelated;color:var(--cream);font-family:"Pixelify Sans",ui-monospace,"Courier New",monospace;font-variant-ligatures:none;user-select:none;-webkit-user-select:none}
+  /* Old tube screen: scan lines and darkened corners. */
+  body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(10,0,12,.2) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 45%,transparent 62%,rgba(8,2,10,.62) 100%)}
+  ::selection{background:var(--gold);color:var(--ink)}
+  img{image-rendering:pixelated;pointer-events:none;-webkit-user-drag:none}
+  #stage{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;justify-content:center;transform-origin:0 0}
+  #app{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 9px calc(8px + env(safe-area-inset-bottom))}
+  button{font:inherit;color:var(--cream);background:var(--rose);border:3px solid var(--cream);border-radius:9px;box-shadow:0 0 0 2px var(--ink),0 5px 0 2px var(--ink);cursor:pointer;touch-action:manipulation;text-shadow:0 2px 0 var(--ink)}
+  button:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 2px var(--ink),0 1px 0 2px var(--ink)}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  button:disabled{filter:saturate(.35) brightness(.75);cursor:default}
+  button.green{background:var(--green)}
+  button.blue{background:var(--blue)}
+  .plate{background:var(--rose);border:3px solid var(--cream);border-radius:9px;box-shadow:0 0 0 2px var(--ink),0 5px 0 2px var(--ink);text-shadow:0 2px 0 var(--ink)}
+  .card{background:var(--cream);color:var(--ink);border:3px solid var(--rose);border-radius:9px;box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink)}
+
+  header{display:flex;align-items:center;gap:9px;flex:none;padding:0 2px 4px}
+  header button{width:36px;height:34px;font-size:18px;flex:none;display:flex;align-items:center;justify-content:center}
+  #title{flex:1;min-width:0;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  #title b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;max-width:100%}
+  #hearts{display:flex;gap:3px;margin-top:2px}
+  #hearts img{width:13px}
+  #coins{flex:none;height:34px;min-width:64px;display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:0 8px;font-size:20px;font-weight:700;background:var(--cream);color:var(--ink);border-color:var(--rose);text-shadow:none;font-variant-numeric:tabular-nums}
+  #coins img{width:16px}
+
+  .rail{flex:none;height:42px;margin:4px 2px 2px;display:flex;justify-content:space-around;align-items:center;border-radius:9px;box-shadow:0 0 0 2px var(--ink),0 5px 0 2px var(--ink)}
+  #gambits{background:var(--rose);border:3px solid var(--cream)}
+  #reserve{background:var(--cream);border:3px solid var(--rose)}
+  .slot{width:46px;height:40px;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;border-radius:6px;box-shadow:none;position:relative}
+  .slot:active:not(:disabled){box-shadow:none}
+  .slot img{width:38px;margin-bottom:5px}
+  .slot.dot::after{content:"";width:10px;height:10px;border-radius:3px;background:var(--ink);margin-bottom:13px}
+  .slot.sel{background:rgba(244,183,64,.55)}
+  #reserve .label{font-size:12px;color:var(--rose3);writing-mode:horizontal-tb}
+
+  #area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  #board{position:relative;touch-action:manipulation}
+  .sq{position:absolute;background:var(--sq-light)}
+  .sq.dark{background:var(--sq-dark)}
+  .sq.hatch{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,transparent 3px 8px),var(--sq-light)}
+  .sq.dark.hatch{background:repeating-linear-gradient(45deg,var(--ink) 0 3px,transparent 3px 8px),var(--sq-dark)}
+  .sq.oro{background:linear-gradient(45deg,#e79a1d 0 22%,#fff0b0 22% 38%,#f4b740 38% 62%,#fff0b0 62% 74%,#e79a1d 74%);box-shadow:inset 0 0 0 3px var(--ink)}
+  .sq.santuario{background:#6b4a9c;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px var(--cream)}
+  .sq .tile{position:absolute;left:22%;top:22%;width:56%;opacity:.95}
+  .sq.water{background:repeating-linear-gradient(0deg,#2f6f99 0 6px,#3f8bb4 6px 9px,#2f6f99 9px 12px);animation:waves 1.2s steps(4) infinite}
+  @keyframes waves{to{background-position:0 24px}}
+  .sq.flood{animation:warn .7s steps(2) infinite}
+  @keyframes warn{50%{background:#3f8bb4}}
+  .sq.crack{animation:tremble .24s steps(2) infinite}
+  .sq .fissure{position:absolute;left:0;top:0;width:100%;height:100%}
+  @keyframes tremble{50%{transform:translate(2px,1px)}}
+  .piece{position:absolute;pointer-events:none;transition:left .18s steps(5),top .18s steps(5)}
+  .piece img{position:relative;width:100%;height:100%;display:block}
+  .piece .shadow{position:absolute;left:12%;right:12%;bottom:-3%;height:16%;border-radius:40%;background:rgba(22,12,24,.4)}
+  .piece.hop img{animation:hop .2s steps(4)}
+  @keyframes hop{50%{transform:translateY(-22%)}}
+  .piece.sel img{animation:bob .5s steps(2) infinite;filter:drop-shadow(0 0 0 var(--gold)) drop-shadow(2px 0 0 var(--gold)) drop-shadow(-2px 0 0 var(--gold)) drop-shadow(0 -2px 0 var(--gold))}
+  @keyframes bob{50%{transform:translateY(-6%)}}
+  .piece .badge{position:absolute;right:2%;bottom:2%;width:34%;height:auto}
+  .mark{position:absolute;pointer-events:none;z-index:20}
+  .mark img{position:absolute;left:18%;top:18%;width:64%;height:64%}
+  .mark.frame img{left:0;top:0;width:100%;height:100%}
+  #arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:21;image-rendering:pixelated;animation:blink 1.1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.78}}
+  .bit{position:absolute;width:6px;height:6px;z-index:25;pointer-events:none;animation:fly .55s cubic-bezier(.2,.7,.4,1) forwards}
+  @keyframes fly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+  .falling{position:absolute;pointer-events:none;z-index:1;animation:fall .6s cubic-bezier(.5,0,.8,.4) forwards}
+  @keyframes fall{to{transform:translateY(70px) rotate(25deg) scale(.5);opacity:0}}
+  .shake{animation:shake .25s steps(5)}
+  @keyframes shake{20%{transform:translate(-5px,2px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,2px)}}
+
+  #msg{flex:none;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 10px;margin:4px 2px 2px;font-size:13px;line-height:1.15}
+  .tray{flex:none;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:11px;padding:9px 9px 11px;margin:2px 2px 2px;background:var(--rose);border:3px solid var(--cream);border-radius:12px;box-shadow:0 0 0 2px var(--ink),0 4px 0 2px var(--ink)}
+  .box{height:38px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px solid var(--cream);border-radius:8px;font-size:12px;line-height:1;text-shadow:0 2px 0 var(--ink)}
+  .dots{display:flex;gap:4px}
+  .dots i{width:7px;height:7px;background:var(--ink);border-radius:2px}
+  .dots i.on{background:var(--gold)}
+  .box.alert{background:var(--red);animation:warnbox .6s steps(2) infinite}
+  @keyframes warnbox{50%{background:var(--rose2)}}
+  #go{height:46px;font-size:18px;font-weight:700}
+
+  #screen{position:absolute;inset:0;display:none;justify-content:center;overflow-y:auto;z-index:40;background:rgba(14,7,18,.72)}
+  #screen.show{display:flex}
+    #sheet{width:100%;max-width:400px;margin:auto;padding:14px 12px 20px;display:flex;flex-direction:column;gap:12px;text-align:center}
+  .col{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .col:empty{display:none}
+  .sign{align-self:center;min-width:72%;padding:7px 18px;font-size:28px;font-weight:700;z-index:1;margin-bottom:-22px}
+  .panel{background:var(--rose);border:3px solid var(--cream);border-radius:14px;box-shadow:0 0 0 2px var(--ink),0 6px 0 2px var(--ink);padding:22px 10px 12px;display:flex;flex-direction:column;gap:10px;text-shadow:0 2px 0 var(--ink)}
+  .panel p{font-size:14px;line-height:1.35}
+  .shelf{display:flex;justify-content:center;align-items:flex-start;gap:14px;padding:12px 6px 14px;background:var(--rose2);border-radius:9px}
+  .item{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:var(--rose);flex:none}
+  .item img{width:44px}
+  .item.piecef img{width:46px}
+  .item.tilef{background:var(--blue)}
+  .item.sel{background:var(--gold)}
+  .item .price{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;background:var(--rose3);border:2px solid var(--ink);border-radius:5px;padding:0 6px;font-size:13px}
+  .item .price img{width:11px}
+  .item.sold{visibility:hidden}
+  #reroll{width:74px;height:52px;font-size:14px;line-height:1.1;align-self:center}
+  .detail{min-height:92px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;justify-content:center;text-shadow:none;font-size:13px;line-height:1.25}
+  .detail b{font-size:16px}
+  .detail>button{align-self:center;padding:3px 22px;height:34px;font-size:16px}
+  .own{display:flex;justify-content:center;gap:6px;min-height:40px;align-items:center;font-size:13px}
+  .own .slot img{margin-bottom:2px}
+  .preview{padding:7px 10px;font-size:13px;line-height:1.25;text-shadow:none}
+  .big{align-self:center;min-width:60%;height:50px;font-size:22px;font-weight:700}
+
+  
+  header button img{width:21px;flex:none}
+  #title .sub{display:flex;align-items:center;gap:6px;font-size:11px;margin-top:2px}
+  #title #hearts{margin-top:0}
+  #title.boss{background:var(--rose3);border-color:var(--red)}
+  .rail .slot{flex:0 1 46px;min-width:26px}
+  .slot.man img{width:34px;max-width:100%;margin-bottom:3px}
+  .slot.tileslot img,#items .slot img{width:28px;margin-bottom:6px}
+  .slot small{font-size:12px;color:var(--rose3);margin-bottom:11px}
+  .slot.locked{filter:grayscale(1) brightness(.55)}
+  #msgrow{flex:none;display:flex;gap:8px;align-items:stretch;margin:4px 2px 2px}
+  #msgrow #msg{flex:1;margin:0;min-width:0}
+  #items{flex:none;width:96px;height:auto;min-height:40px;margin:0;background:var(--cream);border:3px solid var(--blue)}
+  #items .slot{flex:0 0 42px;height:36px}
+  .sq.gap{background:none;outline:2px dashed var(--cream);outline-offset:-5px}
+  .sq.cepo{background:#59606f;box-shadow:inset 0 0 0 3px var(--ink)}
+  .sq.bendita{background:#3f7d8f;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px var(--cream)}
+  .sq.maldita{background:#2c1838;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px #9a3fb0}
+
+  .item{width:auto;height:56px;flex:0 1 56px;min-width:0}
+  .item>img{width:38px;max-width:80%}
+  .item.piecef>img{width:40px}
+  .item.trickf{background:var(--green)}
+  .item .price{white-space:nowrap}
+  .shelf{gap:9px;padding:10px 4px 14px}
+  .purse{display:inline-flex;align-items:center;gap:3px;background:var(--cream);color:var(--ink);text-shadow:none;border-radius:5px;padding:0 6px;margin-left:4px}
+  .purse img{width:11px}
+  #reroll{width:70px;height:48px;font-size:13px}
+  #reroll img{width:11px}
+  .pick{display:flex;justify-content:center;gap:12px}
+  .reels{display:flex;justify-content:center;gap:8px}
+  .reel{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--rose3);border:3px solid var(--ink);border-radius:7px}
+  .reel img{width:30px}
+  .preview.danger{border-color:var(--red);background:#f6cfa8}
+  .next{position:sticky;bottom:8px;z-index:2;flex:none}
+  .choices{display:flex;gap:10px;justify-content:center}
+  .choices button{flex:1;min-height:38px;font-size:13px;padding:0 2px}
+  .screenpick{padding-top:10px}
+
+  /* Landscape: reserve and gambits become side columns. */
+  .wide #app{max-width:920px;display:grid;grid-template-columns:132px 52px minmax(0,1fr) 52px 100px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head res area gam tray" "msg res area gam tray";gap:6px 8px;padding:9px 10px}
+  .wide header{grid-area:head;flex-wrap:wrap;gap:9px 8px;padding:0 0 4px}
+  .wide header button{width:38px}
+  .wide #title{order:-1;flex:1 1 100%;height:40px}
+  .wide #coins{flex:1 1 100%;justify-content:center}
+  .wide #gambits{grid-area:gam}
+  .wide #reserve{grid-area:res}
+  .wide #gambits,.wide #reserve{flex-direction:column;height:auto;min-height:0;margin:0 0 5px}
+  .wide #gambits .slot,.wide #reserve .slot{flex:0 1 44px;min-height:26px;width:42px}
+  .wide #area{grid-area:area;min-width:0}
+  .wide #msgrow{grid-area:msg;flex-direction:column;min-height:0;margin:0 0 5px}
+  .wide #msgrow #msg{flex:1;min-height:0;overflow-y:auto;font-size:12px;padding:4px 6px;align-items:safe center}
+  .wide #items{width:auto;height:46px;flex:none}
+  .wide .tray{grid-area:tray;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:13px;margin:0 0 4px;padding:9px 7px 11px;min-height:0}
+  .wide #go{height:100%;min-height:52px;font-size:16px}
+  .wide .box{padding:4px}
+  .wide #sheet{max-width:720px;flex-direction:row;align-items:flex-start;gap:14px;padding:10px 14px 16px}
+  .wide .col{flex:1;gap:10px}
+  .wide .sign{font-size:21px;padding:3px 14px;margin-bottom:-20px}
+  .wide .panel{padding-top:18px}
+  .wide .panel p{font-size:12.5px;line-height:1.25}
+  .wide .shelf{padding:8px 3px 13px;gap:7px}
+  .wide .item{height:48px;flex-basis:48px}
+  .wide .item>img{width:32px}
+  .wide #reroll{width:62px;height:44px;font-size:12px}
+  .wide .big{height:44px;font-size:19px}
+  
+  :root{--rose:#a8455e;--rose2:#86324c;--rose3:#5c2040;--green:#27a35a;--blue:#3f6fd8;--gold:#ffcb3d;--red:#ff4757}
+
+  /* Living backdrop: drifting blotches, turning rays and motes. */
+  body{animation:drift 30s steps(384) infinite}
+  @keyframes drift{to{background-position:384px 384px}}
+  #sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  #rays{position:absolute;left:50%;top:48%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(var(--ray,#ff5d9e) 0 7deg,transparent 7deg 20deg);opacity:.13;animation:turn 70s linear infinite;-webkit-mask:radial-gradient(closest-side,#000 5%,transparent 55%);mask:radial-gradient(closest-side,#000 5%,transparent 55%)}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  #motes i{position:absolute;bottom:-10px;opacity:.75;animation:rise linear infinite}
+  @keyframes rise{0%{transform:translate(0,0)}50%{transform:translate(22px,-55vh)}100%{transform:translate(-8px,-112vh);opacity:0}}
+  #app{position:relative;z-index:1}
+  #stage.titled #app{visibility:hidden}
+
+  #area{position:relative}
+  #area.boss{align-items:flex-end;padding-bottom:5px}
+  #beast{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+  #board{z-index:1}
+  #board::before{content:"";position:absolute;inset:-6px;border-radius:5px;background:var(--ray,#ff5d9e);box-shadow:0 0 0 3px var(--ink),0 0 26px 4px var(--ray,#ff5d9e);opacity:.9}
+
+  /* Squares fall into place and pieces drop on them at the start of a fight. */
+  .sq.enter{animation:enter .42s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes enter{from{transform:scale(0) rotate(-25deg)}}
+  .piece{transition:left .22s cubic-bezier(.45,0,.55,1),top .22s cubic-bezier(.45,0,.55,1)}
+  .piece img{transform-origin:50% 100%;animation:breathe 1.5s steps(3) infinite}
+  @keyframes breathe{50%{transform:scaleY(.955) scaleX(1.025)}}
+  .piece.arrive img{animation:dropin .5s cubic-bezier(.5,0,.6,1.4) both}
+  @keyframes dropin{from{transform:translateY(-260%);opacity:0}70%{transform:translateY(0) scale(1.18,.8);opacity:1}}
+  .piece.hop img{animation:hop .34s ease-out}
+  @keyframes hop{45%{transform:translateY(-48%) scale(.92,1.12)}80%{transform:scale(1.2,.82)}}
+  .piece.sel img{animation:bob .5s steps(3) infinite}
+  @keyframes bob{50%{transform:translateY(-9%)}}
+  .piece.ko{z-index:30!important;transition:none}
+  .piece.ko img{animation:ko .55s cubic-bezier(.2,.6,.6,1) forwards}
+  @keyframes ko{15%{filter:brightness(9)}to{transform:translate(var(--kx),-190%) rotate(var(--kr)) scale(.4);opacity:0;filter:brightness(2)}}
+  .piece .shadow{animation:none}
+
+  .cursor{z-index:19;animation:cursor .5s steps(2) infinite;--c:#fff8dc;background:linear-gradient(var(--c),var(--c)) 0 0/34% 4px,linear-gradient(var(--c),var(--c)) 0 0/4px 34%,linear-gradient(var(--c),var(--c)) 100% 0/34% 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px 34%,linear-gradient(var(--c),var(--c)) 0 100%/34% 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px 34%,linear-gradient(var(--c),var(--c)) 100% 100%/34% 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px 34%;background-repeat:no-repeat;filter:drop-shadow(0 0 0 var(--ink)) drop-shadow(1px 2px 0 var(--ink))}
+  @keyframes cursor{50%{transform:scale(1.1)}}
+  .mark:not(.cursor) img{animation:throb .7s steps(3) infinite}
+  @keyframes throb{50%{transform:scale(1.18)}}
+  .nametag{position:absolute;z-index:26;pointer-events:none;transform:translate(-50%,-100%);font-size:15px;font-weight:700;color:var(--gold);text-transform:uppercase;white-space:nowrap;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),0 4px 0 var(--ink);animation:pop .2s steps(3)}
+  @keyframes pop{from{transform:translate(-50%,-60%) scale(.3)}}
+
+  .float{position:absolute;z-index:40;pointer-events:none;transform:translate(-50%,-50%);font-size:21px;font-weight:700;white-space:nowrap;color:#fff6da;text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),0 5px 0 var(--ink);animation:float 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+  .float.coin{color:var(--gold);font-size:25px}
+  .float.hit{color:#ff6b7a}
+  .float.cool{color:#6ff0c4}
+  @keyframes float{0%{transform:translate(-50%,0) scale(.2)}20%{transform:translate(-50%,-90%) scale(1.35) rotate(-6deg)}35%{transform:translate(-50%,-90%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-190%);opacity:0}}
+  .spark{position:absolute;width:6px;height:6px;z-index:35;pointer-events:none;animation:spark .65s cubic-bezier(.15,.7,.4,1) forwards}
+  .spark.big{width:10px;height:10px}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(.2);opacity:0}}
+  .flash{position:absolute;z-index:24;pointer-events:none;background:#fff;animation:flash .3s steps(3) forwards}
+  @keyframes flash{to{opacity:0;transform:scale(1.7)}}
+
+  #fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+  .flycoin{position:absolute;width:20px;animation:flycoin .7s cubic-bezier(.5,0,.8,.6) both}
+  .flycoin img{width:100%}
+  @keyframes flycoin{0%{transform:scale(.3)}35%{transform:translate(var(--kick),-46px) scale(1.4)}100%{transform:translate(var(--dx),var(--dy)) scale(.8)}}
+  .confetti{position:absolute;top:-14px;height:10px;animation:confetti linear forwards}
+  @keyframes confetti{to{top:104%;transform:translateX(var(--dx)) rotate(720deg)}}
+  .banner{position:absolute;left:0;right:0;top:40%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 16px;text-align:center;background:#f2a93b;color:#fff8dc;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);box-shadow:inset 0 5px 0 #ffd56b,inset 0 -5px 0 #c86f1f;animation:banner 1.4s cubic-bezier(.2,.9,.2,1) both}
+  .banner b{font-size:34px;line-height:1;text-transform:uppercase;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),0 7px 0 var(--ink)}
+  .banner span{font-size:14px;line-height:1.2;text-shadow:0 2px 0 var(--ink),1px 1px 0 var(--ink);max-width:340px}
+  .banner.win{background:#27a35a;box-shadow:inset 0 5px 0 #5fd98c,inset 0 -5px 0 #146b39}
+  .banner.lose{background:#5b4a86;box-shadow:inset 0 5px 0 #8a74c2,inset 0 -5px 0 #33284f}
+  .banner.boss{background:repeating-linear-gradient(-45deg,#c22342 0 16px,#a1173a 16px 32px);box-shadow:inset 0 5px 0 #ff6b7a,inset 0 -5px 0 #5c0b22;animation-duration:2.4s}
+  .banner.cool{background:#3f6fd8;box-shadow:inset 0 5px 0 #7fa8ff,inset 0 -5px 0 #223f86}
+  @keyframes banner{0%{transform:translateX(-110%) skewX(-18deg)}14%{transform:translateX(3%) skewX(6deg)}20%,82%{transform:none}100%{transform:translateX(110%) skewX(-18deg)}}
+
+  /* The frog reads the messages. */
+  #msg{gap:7px;justify-content:flex-start;text-align:left}
+  #frog{width:38px;flex:none;align-self:center;animation:breathe 1.1s steps(3) infinite;transform-origin:50% 100%}
+  #talk{flex:1;min-width:0}
+  .wide #msgrow #msg{flex-direction:column;justify-content:flex-start;text-align:center;align-items:center}
+  .wide #talk{flex:none}
+
+  /* Gambits are coloured by rarity and jump when they fire. */
+  .rail .slot.r-common,.rail .slot.r-rare,.rail .slot.r-epic,.own .slot{border:2px solid var(--ink);height:36px;align-items:center}
+  .rail .slot.r-common img,.rail .slot.r-rare img,.rail .slot.r-epic img,.own .slot img{margin:0;width:31px;animation:wobble 2.4s steps(4) infinite}
+  .r-common{background:#4f8cf0!important}
+  .r-rare{background:#e8527a!important}
+  .r-epic{background:linear-gradient(115deg,#f2a21e 30%,#fff3b0 46%,#ffcb3d 62%) 0 0/300% 100%!important;animation:shine 2.2s linear infinite}
+  @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+  @keyframes wobble{50%{transform:rotate(6deg) translateY(-2px)}}
+  .slot.fire{animation:fire .8s cubic-bezier(.2,1.6,.4,1)!important;z-index:5}
+  @keyframes fire{20%{transform:scale(1.6) rotate(-14deg);filter:brightness(2)}50%{transform:scale(1.3) rotate(10deg)}}
+
+  #go.green{animation:beat .8s steps(4) infinite}
+  @keyframes beat{50%{transform:scale(1.07)}}
+  #coins.bump{animation:fire .5s}
+  .box b{font-size:17px}
+
+  /* Shop: things float, pop in and shine. */
+  .shelf{background:linear-gradient(var(--rose3),var(--rose2))}
+  .item{animation:hover 2.2s ease-in-out infinite}
+  .item:nth-child(2){animation-delay:-.4s}.item:nth-child(3){animation-delay:-.8s}.item:nth-child(4){animation-delay:-1.2s}.item:nth-child(5){animation-delay:-1.6s}
+  .item.r-epic{animation:shine 2.2s linear infinite}
+  .item:active{animation:none}
+  @keyframes hover{50%{transform:translateY(-5px)}}
+  .item.piecef{background:#8b5fd6}
+  .item.tilef{background:#2f9fb8}
+  .item.trickf{background:#27a35a}
+  .item.packf{background:#e2602f}
+  .item.sel{background:var(--gold)!important;outline:3px solid #fff;outline-offset:3px}
+  .detail{animation:popin .22s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes popin{from{transform:scale(.85)}}
+  .chip{align-self:center;border:2px solid var(--ink);border-radius:5px;padding:0 10px;font-size:12px;color:#fff;text-shadow:0 1px 0 var(--ink)}
+  em{font-style:normal;font-weight:700}
+  .kw-man{color:#7b3fc4}.kw-coin{color:#a96400}.kw-hit{color:#c11f3a}
+  .pick .item{animation:flip .5s cubic-bezier(.3,1.5,.5,1) both}
+  .pick .item:nth-child(2){animation-delay:.14s}.pick .item:nth-child(3){animation-delay:.28s}
+  @keyframes flip{from{transform:rotateY(180deg) scale(.4);opacity:0}}
+  .reel{background:linear-gradient(#fff6da,#e9cf8f)}
+  .reels.spinning .reel img{animation:reel .1s linear infinite}
+  @keyframes reel{from{transform:translateY(-16px);opacity:.4}to{transform:translateY(16px);opacity:.4}}
+
+  /* Title screen. */
+  #screen.title{background:none}
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:.95;margin-top:8px}
+  .logo span{display:flex;font-size:clamp(44px,15vw,68px);font-weight:700}
+  .logo i{font-style:normal;display:inline-block;color:var(--hue);text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),0 9px 0 var(--ink),-6px 0 0 rgba(255,60,90,.55),6px 0 0 rgba(60,220,255,.55);animation:wave 1.6s ease-in-out infinite}
+  @keyframes wave{50%{transform:translateY(-11px) rotate(-4deg)}}
+  .parade{display:flex;justify-content:center;gap:6px;padding:12px 0 6px}
+  .parade img{width:46px;animation:march .7s cubic-bezier(.3,0,.5,1) infinite alternate;transform-origin:50% 100%}
+  @keyframes march{from{transform:scale(1.08,.9)}to{transform:translateY(-22px) scale(.96,1.05)}}
+  .wide .logo span{font-size:50px}
+  .wide .parade img{width:36px}
+
+  @media (prefers-reduced-motion:reduce){body{animation:none}#rays,#motes{display:none}.banner{animation:none!important}}
+  /* The idle delay set on each piece must not skip the one-off animations. */
+  .piece.hop img,.piece.sel img,.piece.ko img{animation-delay:0s!important}
+  .piece.arrive img{animation-delay:var(--wait,0s)!important}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="sky"><div id="rays"></div><div id="motes"></div></div>
+<div id="app">
+  <header>
+    <button id="help" aria-label="Cómo se juega">?</button>
+    <div id="title" class="plate"><b id="name"></b><span class="sub"><span id="stageNo"></span><span id="hearts"></span></span></div>
+    <button id="rotate"></button>
+    <button id="mute" aria-label="Sonido"></button>
+    <div id="coins" class="plate"></div>
+  </header>
+  <div id="gambits" class="rail" aria-label="Gambitos"></div>
+  <div id="area"><canvas id="beast"></canvas><div id="board"></div></div>
+  <div id="reserve" class="rail" aria-label="Reserva"></div>
+  <div id="msgrow"><div id="msg" class="card" role="status"><img id="frog" alt=""><span id="talk" aria-hidden="true"></span></div><div id="items" class="rail" aria-label="Trucos"></div></div>
+  <div class="tray">
+    <div class="box" id="crumble"><span>Derrumbe</span><span class="dots" id="dots"></span></div>
+    <button id="go"></button>
+    <div class="box" id="turn"></div>
+  </div>
+</div>
+<div id="screen"><div id="sheet"></div></div>
+<div id="fx"></div>
+</div>
+
+<script id="engine">
+"use strict";
+/* ===== data ===== */
+const NAMES = {P: "Peón", N: "Caballo", B: "Alfil", R: "Torre", Q: "Dama", K: "Rey"};
+const VALUE = {P: 1, N: 3, B: 3, R: 5, Q: 9, K: 4};
+const COIN = {P: 1, N: 2, B: 2, R: 3, Q: 5, K: 3};
+const PIECE_PRICE = {P: 3, N: 6, B: 6, R: 8, Q: 13};
+const GAMBITS = {
+  botin:      {n: "Botín del borde", r: "common", p: 4,  d: "Capturar una pieza en el borde da +2 monedas."},
+  veterano:   {n: "Peón veterano",   r: "common", p: 4,  d: "Un peón que ya ha capturado puede retroceder."},
+  muro:       {n: "Muro",            r: "common", p: 4,  d: "Dos peones tuyos juntos en fila no pueden ser capturados."},
+  paracaidas: {n: "Paracaidista",    r: "common", p: 4,  d: "Tu primer despliegue de cada combate no gasta turno y llega hasta media mesa."},
+  cazador:    {n: "Cazador",         r: "common", p: 4,  d: "Cada captura de un peón tuyo paga +2."},
+  estreno:    {n: "Estreno",         r: "common", p: 4,  d: "La primera captura de cada combate paga +3."},
+  cantera:    {n: "Cantera",         r: "common", p: 4,  d: "Coronar un peón paga +4."},
+  torcido:    {n: "Alfil torcido",   r: "rare",   p: 7,  d: "Tu alfil puede dar además un paso recto."},
+  carga:      {n: "Carga",           r: "rare",   p: 7,  d: "La primera captura de tu caballo en cada combate te da otro turno."},
+  quemada:    {n: "Tierra quemada",  r: "rare",   p: 7,  d: "Al capturar, la casilla de la que sales se hunde."},
+  cimientos:  {n: "Cimientos",       r: "rare",   p: 7,  d: "Las casillas bajo tus piezas no se derrumban."},
+  pertiga:    {n: "Pértiga",         r: "rare",   p: 7,  d: "Tus torres, alfiles y damas saltan por encima de los huecos."},
+  ultima:     {n: "Última en pie",   r: "epic",   p: 10, d: "Si solo te queda una pieza, se mueve también como una dama."},
+  relevo:     {n: "Relevo",          r: "epic",   p: 10, d: "La primera pieza que pierdas en cada combate vuelve a la reserva."},
+  trueno:     {n: "Trueno",          r: "epic",   p: 10, d: "Al capturar con un peón, vuelves a jugar."}
+};
+const TILES = {
+  oro:       {n: "Casilla de oro", p: 4, d: "La pieza que capture saliendo de aquí cobra el doble."},
+  santuario: {n: "Santuario",      p: 5, d: "La pieza que llega aquí no puede ser capturada ese turno."},
+  cepo:      {n: "Cepo",           p: 4, d: "El rival que caiga aquí no se mueve en el turno siguiente. Vale una vez por combate."},
+  bendita:   {n: "Casilla bendita", p: 5, d: "Si capturan tu pieza aquí, vuelve a la reserva."}
+};
+const CURSE_TEXT = "Casilla maldita: tu pieza que la pise se convierte en peón.";
+/* Tricks: one use each, and using one does not spend your turn. */
+const ITEMS = {
+  placa:   {n: "Placa",   p: 4, d: "Da armadura a una pieza tuya: aguanta un golpe."},
+  pausa:   {n: "Pausa",   p: 5, d: "El rival no hace la jugada que ha anunciado."},
+  cemento: {n: "Cemento", p: 3, d: "Repara una casilla hundida o agrietada."}
+};
+const BOSSES = {
+  marea:     {n: "La Marea",     d: "Cada 3 turnos inunda tu fila más baja que siga seca."},
+  carcelero: {n: "El Carcelero", d: "Tu reserva está encerrada: no puedes desplegar."},
+  niebla:    {n: "La Niebla",    d: "Uno de cada dos turnos no ves sus flechas."},
+  maldito:   {n: "El Maldito",   d: "Siembra tres casillas malditas que convierten tus piezas en peones."}
+};
+/* Three stages: two fights and a boss. */
+const FIGHTS = [
+  {n: "La avanzadilla", cols: 5, rows: 5, army: ["P", "P", "N"], actions: 1},
+  {n: "La guardia",     cols: 5, rows: 5, army: ["K", "B", "P", "P"], armor: ["K"], actions: 1},
+  {stageBoss: 0,        cols: 5, rows: 6, army: ["K", "N", "B", "P", "P"], armor: ["K"], actions: 1},
+  {n: "El torreón",     cols: 5, rows: 6, army: ["R", "N", "P", "P", "P"], armor: ["R"], actions: 2},
+  {n: "La caballería",  cols: 6, rows: 6, army: ["N", "N", "K", "P", "P"], armor: ["K"], actions: 2},
+  {stageBoss: 1,        cols: 6, rows: 7, army: ["K", "R", "N", "P", "P", "P"], armor: ["K"], actions: 2},
+  {n: "Las murallas",   cols: 6, rows: 7, army: ["R", "R", "B", "P", "P", "P"], armor: ["R"], actions: 2},
+  {n: "La corte",       cols: 6, rows: 7, army: ["Q", "K", "N", "P", "P", "P"], armor: ["K"], actions: 2},
+  {stageBoss: 2,        cols: 6, rows: 7, army: ["Q", "K", "R", "B", "P", "P", "P"], armor: ["K", "R"], actions: 2}
+];
+const MAX_ARMY = 8, MAX_GAMBITS = 5, MAX_ITEMS = 2, MAX_TILES = 3, QUIET_LIMIT = 4;
+const BOARD_COST = {4: 7, 5: 11}, SPIN_COST = 3, PACK_COST = 6;
+
+/* ===== rules ===== */
+const key = (x, y) => x + "," + y;
+const clone = o => JSON.parse(JSON.stringify(o));
+const inside = (G, x, y) => x >= 0 && y >= 0 && x < G.cols && y < G.rows && !G.holes.includes(key(x, y));
+const at = (G, x, y) => G.pieces.find(p => p.x === x && p.y === y);
+const has = (G, id) => G.gambits.includes(id);
+const forward = side => side === "me" ? -1 : 1;
+const onBorder = (G, x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !inside(G, x + a, y + b));
+const fogged = G => G.boss === "niebla" && G.turn % 2 === 1;
+
+const DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]], ORTHO = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const JUMPS = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+
+function isProtected(G, p) {
+  if (p.side !== "me") return false;
+  if (p.shield) return true;
+  return has(G, "muro") && p.type === "P" &&
+    G.pieces.some(o => o !== p && o.side === "me" && o.type === "P" && o.y === p.y && Math.abs(o.x - p.x) === 1);
+}
+const lastStanding = (G, p) => p.side === "me" && has(G, "ultima") && !G.reserve.length && G.pieces.filter(o => o.side === "me").length === 1;
+
+/* Squares a piece may move to, as [x, y]. */
+function moves(G, p) {
+  const out = [], seen = new Set();
+  const add = (x, y) => { if (!seen.has(key(x, y))) { seen.add(key(x, y)); out.push([x, y]); } };
+  const canLand = (x, y) => {
+    if (!inside(G, x, y)) return false;
+    const q = at(G, x, y);
+    return !q || (q.side !== p.side && !isProtected(G, q));
+  };
+  const step = dirs => { for (const [a, b] of dirs) if (canLand(p.x + a, p.y + b)) add(p.x + a, p.y + b); };
+  const vault = p.side === "me" && has(G, "pertiga");
+  const slide = dirs => {
+    for (const [a, b] of dirs) for (let x = p.x + a, y = p.y + b; x >= 0 && y >= 0 && x < G.cols && y < G.rows; x += a, y += b) {
+      if (!inside(G, x, y)) { if (vault) continue; break; }
+      if (canLand(x, y)) add(x, y);
+      if (at(G, x, y)) break;
+    }
+  };
+  if (p.type === "P") {
+    const f = forward(p.side);
+    if (inside(G, p.x, p.y + f) && !at(G, p.x, p.y + f)) add(p.x, p.y + f);
+    for (const a of [-1, 1]) { const q = at(G, p.x + a, p.y + f); if (q && canLand(p.x + a, p.y + f)) add(p.x + a, p.y + f); }
+    if (p.side === "me" && p.vet && has(G, "veterano") && inside(G, p.x, p.y - f) && !at(G, p.x, p.y - f)) add(p.x, p.y - f);
+  }
+  if (p.type === "N") step(JUMPS);
+  if (p.type === "K") step([...DIAG, ...ORTHO]);
+  if (p.type === "B" || p.type === "Q") slide(DIAG);
+  if (p.type === "R" || p.type === "Q") slide(ORTHO);
+  if (p.type === "B" && p.side === "me" && has(G, "torcido")) step(ORTHO);
+  if (lastStanding(G, p)) slide([...DIAG, ...ORTHO]);
+  return out;
+}
+
+function deploySquares(G) {
+  if (G.boss === "carcelero") return [];
+  const para = has(G, "paracaidas") && !G.paraUsed;
+  const from = para ? Math.floor(G.rows / 2) : G.rows - 2;
+  const out = [];
+  for (let y = from; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && !at(G, x, y)) out.push([x, y]);
+  /* After the tide there may be no home rows left: use the lowest dry row. */
+  if (!out.length) for (let y = G.rows - 1; y >= 0 && !out.length; y--) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && !at(G, x, y)) out.push([x, y]);
+  return out;
+}
+
+function capture(G, victim) {
+  G.pieces.splice(G.pieces.indexOf(victim), 1);
+  G.quiet = 0;
+  if (victim.side !== "me") return;
+  if (G.tiles[key(victim.x, victim.y)] === "bendita") G.reserve.push(victim.type);
+  else if (has(G, "relevo") && !G.relayUsed) { G.reserve.push(victim.type); G.relayUsed = true; }
+}
+
+function arrive(G, p, x, y) {
+  p.x = x; p.y = y;
+  const k = key(x, y), tile = G.tiles[k];
+  if (p.type === "P" && y === (p.side === "me" ? 0 : G.rows - 1)) {
+    p.type = "Q";
+    if (p.side === "me" && has(G, "cantera")) G.earned += 4;
+  }
+  if (p.side === "me") {
+    if (tile === "santuario") p.shield = 1;
+    if (tile === "maldita" && p.type !== "P") { p.type = "P"; delete G.tiles[k]; }
+  } else if (tile === "cepo") { p.stuck = 2; delete G.tiles[k]; }
+}
+
+/* The player's action. Returns {extra} when it does not end the turn. */
+function playerAct(G, action) {
+  if (action.kind === "deploy") {
+    const type = G.reserve.splice(action.index, 1)[0];
+    const p = {id: G.nextId++, type, side: "me", x: action.x, y: action.y};
+    G.pieces.push(p);
+    arrive(G, p, action.x, action.y);
+    const free = has(G, "paracaidas") && !G.paraUsed;
+    G.paraUsed = true;
+    return {extra: free};
+  }
+  if (action.kind === "pass") return {extra: false};
+  const p = G.pieces.find(o => o.id === action.id), target = at(G, action.x, action.y);
+  const ox = p.x, oy = p.y;
+  let extra = false;
+  /* Armour takes the first hit: it breaks and the attacker stays put. */
+  if (target && target.armor) { target.armor = 0; G.quiet = 0; return {extra: false}; }
+  if (target) {
+    let gain = COIN[target.type] * (G.tiles[key(ox, oy)] === "oro" ? 2 : 1);
+    if (has(G, "botin") && onBorder(G, target.x, target.y)) gain += 2;
+    if (has(G, "cazador") && p.type === "P") gain += 2;
+    if (has(G, "estreno") && !G.debut) gain += 3;
+    G.debut = true;
+    G.earned += gain;
+    if (p.type === "N" && has(G, "carga") && !G.charged) { extra = true; G.charged = true; }
+    if (p.type === "P" && has(G, "trueno")) extra = true;
+    capture(G, target);
+    p.vet = true;
+  }
+  arrive(G, p, action.x, action.y);
+  if (target && has(G, "quemada")) { G.holes.push(key(ox, oy)); delete G.tiles[key(ox, oy)]; }
+  return {extra};
+}
+
+/* Carries out an announced enemy move against whatever the board looks like now. */
+function resolveIntent(G, it) {
+  const p = G.pieces.find(o => o.id === it.id);
+  if (!p) return false;
+  const take = q => {
+    if (q.side !== "me" || isProtected(G, q)) return false;
+    if (q.armor) { q.armor = 0; G.quiet = 0; return true; }
+    const x = q.x, y = q.y;
+    capture(G, q); arrive(G, p, x, y); return true;
+  };
+  const dx = it.tx - p.x, dy = it.ty - p.y;
+  const straight = dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy);
+  if (p.type === "P") {
+    if (!inside(G, it.tx, it.ty)) return false;
+    const q = at(G, it.tx, it.ty);
+    if (dx !== 0) return q ? take(q) : false;
+    if (q) return false;
+    arrive(G, p, it.tx, it.ty); return true;
+  }
+  /* Sliding pieces take the first of your pieces that steps into their way. */
+  if ((p.type === "R" || p.type === "B" || p.type === "Q") && straight) {
+    const a = Math.sign(dx), b = Math.sign(dy);
+    for (let x = p.x + a, y = p.y + b; inside(G, x, y); x += a, y += b) {
+      const q = at(G, x, y);
+      if (q) return take(q);
+      if (x === it.tx && y === it.ty) { arrive(G, p, x, y); return true; }
+    }
+    return false;
+  }
+  if (!inside(G, it.tx, it.ty)) return false;
+  const q = at(G, it.tx, it.ty);
+  if (q) return take(q);
+  arrive(G, p, it.tx, it.ty); return true;
+}
+
+function attacks(G, p) {
+  if (p.type !== "P") return moves(G, p);
+  const f = forward(p.side);
+  return [[p.x - 1, p.y + f], [p.x + 1, p.y + f]].filter(([x, y]) => inside(G, x, y));
+}
+
+function planEnemy(G, rnd = Math.random) {
+  G.intents = [];
+  const sim = clone(G), used = new Set();
+  for (let n = 0; n < G.actions; n++) {
+    let best = null;
+    for (const p of sim.pieces.filter(o => o.side === "foe" && !used.has(o.id) && !o.stuck)) {
+      for (const [x, y] of moves(sim, p)) {
+        const q = at(sim, x, y);
+        let score = rnd() * 6;
+        if (q) score += 100 + VALUE[q.type] * 10;
+        const after = clone(sim), me = after.pieces.find(o => o.id === p.id);
+        resolveIntent(after, {id: p.id, tx: x, ty: y});
+        const mine = after.pieces.filter(o => o.side === "me");
+        const threatened = new Set();
+        for (const o of mine) for (const [a, b] of attacks(after, o)) threatened.add(key(a, b));
+        if (threatened.has(key(me.x, me.y))) score -= VALUE[me.type] * 2;
+        else if (mine.some(o => attacks(sim, o).some(([a, b]) => a === p.x && b === p.y))) score += VALUE[p.type] * 5;
+        for (const [a, b] of attacks(after, me)) { const v = at(after, a, b); if (v && v.side === "me") score += 6 + VALUE[v.type] * 8; }
+        if (mine.length) {
+          const near = (ax, ay) => Math.min(...mine.map(o => Math.max(Math.abs(o.x - ax), Math.abs(o.y - ay))));
+          score += (near(p.x, p.y) - near(x, y)) * 4;
+        }
+        if (p.type === "P") score += me.type === "Q" ? 60 : 5;
+        if (!best || score > best.score) best = {score, id: p.id, fx: p.x, fy: p.y, tx: x, ty: y};
+      }
+    }
+    if (!best) break;
+    used.add(best.id);
+    G.intents.push({id: best.id, fx: best.fx, fy: best.fy, tx: best.tx, ty: best.ty});
+    resolveIntent(sim, best);
+  }
+}
+
+/* Lowest row that is still dry, or -1 when the tide may not rise further. */
+function nextTideRow(G) {
+  for (let y = G.rows - 1; y >= 3; y--) if ([...Array(G.cols).keys()].some(x => inside(G, x, y))) return y;
+  return -1;
+}
+const tideDue = G => G.boss === "marea" && G.turn % 3 === 2 ? nextTideRow(G) : -1;
+
+/* Everything that happens after the enemy has moved. */
+function endTurn(G, rnd = Math.random) {
+  G.pieces.forEach(p => { if (p.shield) p.shield = 0; if (p.stuck) p.stuck--; });
+  for (const k of G.cracked) {
+    const [x, y] = k.split(",").map(Number), p = at(G, x, y);
+    if (p && p.side === "me" && has(G, "cimientos")) continue;
+    if (!G.holes.includes(k)) G.holes.push(k);
+    delete G.tiles[k];
+    if (p) G.pieces.splice(G.pieces.indexOf(p), 1);
+  }
+  G.cracked = [];
+  const flood = tideDue(G);
+  if (flood >= 0) for (let x = 0; x < G.cols; x++) {
+    const k = key(x, flood), p = at(G, x, flood);
+    if (!G.holes.includes(k)) G.holes.push(k);
+    G.water.push(k);
+    delete G.tiles[k];
+    if (p) G.pieces.splice(G.pieces.indexOf(p), 1);
+  }
+  G.turn++; G.quiet++;
+  if (G.quiet >= QUIET_LIMIT) {
+    const edge = [];
+    for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) if (inside(G, x, y) && onBorder(G, x, y)) edge.push(key(x, y));
+    if (edge.length) G.cracked = [edge[Math.floor(rnd() * edge.length)]];
+  }
+}
+
+function outcome(G) {
+  if (!G.pieces.some(p => p.side === "foe")) return "win";
+  if (!G.pieces.some(p => p.side === "me") && (!G.reserve.length || !deploySquares(G).length)) return "lose";
+  return null;
+}
+
+/* What the player's piece would suffer if this action were taken. */
+function danger(G, action) {
+  const c = clone(G);
+  const id = action.kind === "deploy" ? c.nextId : action.id;
+  const {extra} = playerAct(c, action);
+  if (outcome(c) === "win" || extra) return false;
+  for (const it of c.intents) resolveIntent(c, it);
+  endTurn(c, () => 0);
+  return !c.pieces.some(p => p.id === id);
+}
+
+/* Uses a trick on a square. Returns false, and keeps the trick, if it cannot apply. */
+function useItem(run, G, id, x, y) {
+  const i = run.items.indexOf(id);
+  if (i < 0) return false;
+  if (id === "placa") {
+    const p = at(G, x, y);
+    if (!p || p.side !== "me" || p.armor) return false;
+    p.armor = 1;
+  }
+  if (id === "pausa") {
+    if (!G.started || !G.intents.length) return false;
+    G.intents = [];
+  }
+  if (id === "cemento") {
+    const k = key(x, y);
+    if (G.water.includes(k) || (!G.holes.includes(k) && !G.cracked.includes(k))) return false;
+    G.holes = G.holes.filter(h => h !== k);
+    G.cracked = G.cracked.filter(h => h !== k);
+  }
+  run.items.splice(i, 1);
+  return true;
+}
+
+/* ===== run ===== */
+function shuffle(list, rnd) {
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  return list;
+}
+
+function newRun(rnd = Math.random) {
+  return {fight: 0, hearts: 3, coins: 3, army: ["R", "N", "P", "P"], gambits: [], tiles: [], items: ["pausa"], board: 4,
+          bosses: shuffle(Object.keys(BOSSES), rnd).slice(0, 3), wins: 0, shop: null};
+}
+
+/* The current fight, with its boss filled in. */
+function fightInfo(run) {
+  const f = FIGHTS[run.fight];
+  if (f.stageBoss === undefined) return {...f, boss: null};
+  const boss = run.bosses[f.stageBoss];
+  return {...f, boss, n: BOSSES[boss].n, rule: BOSSES[boss].d};
+}
+
+/* Builds the board for the current fight, with your pieces placed by default. */
+function newFight(run, rnd = Math.random) {
+  const f = fightInfo(run);
+  const G = {cols: f.cols, rows: f.rows, actions: f.actions, boss: f.boss, pieces: [], reserve: [], holes: [], water: [], cracked: [],
+             tiles: {}, gambits: [...run.gambits], intents: [], turn: 0, quiet: 0, earned: 0, nextId: 1, started: false};
+  for (const pawns of [false, true]) {
+    const list = f.army.filter(t => (t === "P") === pawns), cols = shuffle([...Array(f.cols).keys()], rnd);
+    list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, side: "foe", x: cols[i], y: pawns ? 1 : 0, armor: (f.armor || []).includes(type) ? 1 : 0}));
+  }
+  const placed = run.army.slice(0, run.board), big = placed.filter(t => t !== "P");
+  const back = big.slice(0, f.cols), front = [...big.slice(f.cols), ...placed.filter(t => t === "P")];
+  G.reserve = [...front.slice(f.cols), ...run.army.slice(run.board)];
+  [back, front.slice(0, f.cols)].forEach((list, row) => {
+    const start = Math.floor((f.cols - list.length) / 2);
+    list.forEach((type, i) => G.pieces.push({id: G.nextId++, type, side: "me", x: start + i, y: f.rows - 1 - row}));
+  });
+  for (const t of run.tiles) if (t.x !== null && t.x < f.cols && t.up < f.rows - 2) G.tiles[key(t.x, f.rows - 1 - t.up)] = t.type;
+  if (f.boss === "maldito") {
+    const spots = [];
+    for (let y = 2; y < f.rows - 2; y++) for (let x = 0; x < f.cols; x++) if (!at(G, x, y) && !G.tiles[key(x, y)]) spots.push(key(x, y));
+    for (const k of shuffle(spots, rnd).slice(0, 3)) G.tiles[k] = "maldita";
+  }
+  return G;
+}
+
+function drawGambits(run, weight, count, rnd) {
+  const pool = Object.keys(GAMBITS).filter(id => !run.gambits.includes(id)), out = [];
+  while (out.length < count && pool.length) {
+    let r = rnd() * pool.reduce((s, id) => s + weight[GAMBITS[id].r], 0), i = 0;
+    while ((r -= weight[GAMBITS[pool[i]].r]) > 0) i++;
+    out.push(pool.splice(i, 1)[0]);
+  }
+  return out;
+}
+
+function makeShop(run, rnd = Math.random) {
+  const pieces = ["P", "P", "N", "N", "B", "B", "R", "Q"];
+  return {gambits: drawGambits(run, {common: 6, rare: 3, epic: 1}, 3, rnd), piece: pieces[Math.floor(rnd() * pieces.length)],
+          tiles: shuffle(Object.keys(TILES), rnd).slice(0, 2), items: shuffle(Object.keys(ITEMS), rnd).slice(0, 2), spin: null, pack: null};
+}
+
+/* Slot machine: one pull per shop. Three alike wins a prize, a pair returns the price. */
+const REEL = ["coin", "coin", "coin", "pawn", "pawn", "star", "heart"];
+function spin(run, rnd = Math.random) {
+  if (!run.shop || run.shop.spin || run.coins < SPIN_COST) return null;
+  run.coins -= SPIN_COST;
+  const reels = [0, 1, 2].map(() => REEL[Math.floor(rnd() * REEL.length)]);
+  const [a, b, c] = reels;
+  const coins = n => { run.coins += n; return "+" + n + " monedas."; };
+  let text = "Sin premio.";
+  if (a === b && b === c) {
+    if (a === "coin") text = "¡Premio! " + coins(12);
+    if (a === "pawn") {
+      const type = ["N", "B", "R", "Q"][Math.floor(rnd() * 4)];
+      if (run.army.length < MAX_ARMY) { run.army.push(type); text = "¡Pieza nueva: " + NAMES[type].toLowerCase() + "!"; }
+      else text = "Ejército lleno: " + coins(8);
+    }
+    if (a === "star") {
+      const [id] = drawGambits(run, {common: 2, rare: 3, epic: 2}, 1, rnd);
+      if (id && run.gambits.length < MAX_GAMBITS) { run.gambits.push(id); text = "¡Gambito gratis: " + GAMBITS[id].n + "!"; }
+      else text = "Sin hueco para gambitos: " + coins(8);
+    }
+    if (a === "heart") {
+      if (run.hearts < 4) { run.hearts++; text = "¡Un corazón más!"; }
+      else text = "Ya tienes 4 corazones: " + coins(8);
+    }
+  } else if (a === b || b === c || a === c) { run.coins += SPIN_COST; text = "Pareja: recuperas " + SPIN_COST + "."; }
+  run.shop.spin = {reels, text};
+  return run.shop.spin;
+}
+
+/* Mystery envelope: pick one of three gambits, with better odds of rare ones. */
+function openPack(run, rnd = Math.random) {
+  if (!run.shop || run.shop.pack || run.coins < PACK_COST || run.gambits.length >= MAX_GAMBITS) return false;
+  run.coins -= PACK_COST;
+  run.shop.pack = drawGambits(run, {common: 2, rare: 4, epic: 3}, 3, rnd);
+  return true;
+}
+function takeFromPack(run, id) {
+  if (!Array.isArray(run.shop.pack) || !run.shop.pack.includes(id)) return false;
+  run.gambits.push(id);
+  run.shop.gambits = run.shop.gambits.filter(x => x !== id);
+  run.shop.pack = "done";
+  return true;
+}
+function upgradeBoard(run) {
+  const cost = BOARD_COST[run.board];
+  if (!cost || run.coins < cost) return false;
+  run.coins -= cost; run.board++;
+  return true;
+}
+
+const interest = coins => Math.min(5, Math.floor(coins / 5));
+
+/* Applies the result of a fight to the run. */
+function finishFight(run, G, result, rnd = Math.random) {
+  const report = {result, captured: G.earned, bonus: 0, interest: 0};
+  if (result === "win") {
+    report.bonus = FIGHTS[run.fight].stageBoss === undefined ? 4 : 7; report.interest = interest(run.coins);
+    run.coins += G.earned + report.bonus + report.interest;
+    run.wins++;
+    if (run.fight === FIGHTS.length - 1) return report;
+    run.fight++;
+  } else {
+    run.hearts--;
+    run.coins += 2;
+  }
+  if (run.hearts > 0) run.shop = makeShop(run, rnd);
+  return report;
+}
+</script>
+
+<script>
+"use strict";
+/* ===================== pixel art (all drawn here) ===================== */
+const PIECE_ART = {
+  P: ["","","","......++##",".....++###-",".....+####-",".....#####-","......###-","....++####--",".....------","......+##-","......+##-",".....++##--","....++####--","....--------","...++######--","...+########-","...----------"],
+  R: ["","..+#-.+##-.+#-","..+#-.+##-.+#-","..+##########-","..++########--","...----------","....+######-","....+######-","....+######-","....+######-","....+######-","....+######-","...++######--","...----------","..++########--","..+##########-","..------------",""],
+  N: ["",".......+.+","......+#+#-",".....+#####-","....+##o####-","...+########-","..+#########-","..+####-####-","..++##-.+###-","...--..+####-","......+####-",".....+####-","....+######-","....--------","..++########--","..+##########-","..------------",""],
+  B: [".......+-","......+##-",".......--","......++#-",".....++##o-","....++##o##-","....+##o###-","....+######-",".....+####-","....--------","......+##-",".....++##--","....++####--","....--------","..++########--","..+##########-","..------------",""],
+  Q: [".......+#","..+#...--...+-","..--.+#..+#.--","..+#.+#..#-.#-","..+##+##.##-#-","..+###########-","..+##########-","...+########-","....+######-","....--------",".....+####-",".....+####-","....++####--","....--------","..++########--","..+##########-","..------------",""],
+  K: [".......+-",".....++##--",".....--##--",".......+-","..+##-.+-.+##-",".+####+##+####-",".+############-",".++##########--","..+##########-","...+########-","....--------",".....+####-","....++####--","....--------","..++########--","..+##########-","..------------",""]
+};
+const SKINS = {
+  me:    {"#": "#f1dcae", "+": "#fff8e0", "-": "#c1926f", o: "#160c18", line: "#160c18"},
+  safe:  {"#": "#f1dcae", "+": "#fff8e0", "-": "#c1926f", o: "#160c18", line: "#2f66c4"},
+  foe:   {"#": "#63283f", "+": "#97455a", "-": "#3d1730", o: "#f1dcae", line: "#12060f"},
+  steel: {"#": "#77809f", "+": "#c3cbe0", "-": "#464d6c", o: "#12060f", line: "#12060f"}
+};
+const INK = {k: "#160c18", w: "#fff4d6", y: "#f7bd3a", d: "#b9741f", o: "#ee7f32", r: "#e2453c", g: "#62b957", b: "#4f8fe0", s: "#9aa3bd", line: "#160c18"};
+const ICON_ART = {
+  botin: [".....dd",  "....dyyd", ".....oo", "....yyyy", "..yyyyyyyy", ".yyywwyyyyd", ".yywyyyyyyd", ".yyywwyyyyd", ".yyyyyywyyd", ".yyywwwyydd", "..yyyyyydd", "...dddddd"],
+  veterano: [".rr....bb", ".rrr..bbb", "..rrrbbb", "...rrbb", "....yy", "..yyyyyy", ".yywyyyyd", ".ywyyyyyd", ".yyyyyyyd", ".yyyyyydd", "..yyyydd", "....dd"],
+  muro: ["ooo.ooooo.oo", "ddd.ddddd.dd", "", "o.ooooo.oooo", "d.ddddd.dddd", "", "ooo.ooooo.oo", "ddd.ddddd.dd", "", "o.ooooo.oooo", "d.ddddd.dddd"],
+  paracaidas: ["...wwwwww", ".wwbbwwbbww", "wwbbbwwbbbww", "wwbbbwwbbbww", "w..w....w..w", ".w..w..w..w", "..w.w..w.w", "...ww..ww", "....ssss", "....ssss", ".....ss"],
+  torcido: ["......b", "......bbb", "..bbbbbbbbb", ".bbbbbbbbbbb", ".bbb..bbbbb", ".bbb..bbb", ".bbb..b", ".bbb", ".bbb", ".bbb"],
+  carga: [".....o.o", "....ooooo", "...ookoooo", "..ooooooooo", ".oooooooooo", ".ooo.ooooo", ".oo..ooooo", "....ooooo", "...oooooo", "..dddddddd", "..dddddddd"],
+  quemada: ["......r", ".....rr", "....rrr..r", "...rrorr.rr", "..rrooorrrr", "..roooooorr", ".rrooyyooorr", ".rooyyyyoorr", ".rooyywyyorr", "..rooywyorr", "...rrrrrrr"],
+  cimientos: [".....ww", "...wwwwww", ".wwwwwwwwww", "ssssssssssss", ".ww..ww..ww", ".ww..ww..ww", ".ww..ww..ww", ".ww..ww..ww", "ssssssssssss", "wwwwwwwwwwww"],
+  ultima: ["y....yy....y", "y...yyyy...y", "yy..yyyy..yy", "yyy.yyyy.yyy", "yyyyyyyyyyyy", "yyyrryyrryyy", "yyyyyyyyyyyy", "dddddddddddd"],
+  relevo: ["....gggg", "..gg....gg.g", ".g.......ggg", ".g......gggg", "g", "g..........g", "...........g", "gggg......g", "ggg.......g", "g.gg....gg", "....gggg"],
+  oro: ["...yyyyyy", ".yyyyyyyyyy", ".yywwyyyyyd", "yywyyddyyyyd", "yywyydyyyyyd", "yyyyyddyyydd", "yyyyyyydyydd", ".yyyyddyydd", ".yyyyyyyydd", "...dddddd"],
+  santuario: ["bbbbbbbbbbbb", "bwwbbbbbbbbb", "bwbbbwwbbbbb", "bbbbbwwbbbbb", "bbbwwwwwwbbb", "bbbwwwwwwbbb", ".bbbbwwbbbb", ".bbbbwwbbbb", "..bbbbbbbb", "...bbbbbb", ".....bb"],
+  heart: [".rr..rr", "rwrrrrrr", "rrrrrrrr", "rrrrrrrr", ".rrrrrr", "..rrrr", "...rr"],
+  coin: ["..yyyy", ".ywyyyd", "yywyyyyd", "yywyyyyd", "yyyyyydd", ".yyyydd", "..dddd"],
+  sound: ["....w..w", "...ww...w", "wwwww.w.w", "wwwww.w.w", "wwwww.w.w", "...ww...w", "....w..w"],
+  silent: ["....w", "...ww", "wwwww.w.w", "wwwww..w", "wwwww.w.w", "...ww", "....w"],
+  ok: ["", "", "", "....gg", "...gggg", "..gggggg", "..gggggg", "...gggg", "....gg", ""],
+  bad: ["", "", "..rr..rr", "..rrrrrr", "...rrrr", "...rrrr", "..rrrrrr", "..rr..rr", "", ""],
+  take: ["yyyy......yyyy", "y............y", "y............y", "y............y", "", "", "", "", "", "", "y............y", "y............y", "y............y", "yyyy......yyyy"],
+  lose: ["rrrr......rrrr", "r............r", "r............r", "r............r", "", "", "", "", "", "", "r............r", "r............r", "r............r", "rrrr......rrrr"]
+};
+
+const CRACK_ART = ["..kk","...kk","....kk",".....kkk",".......kk...k",".......kk..kk","......kk.kkk",".....kk.kk","....kkkkk","...kk..kk",".......kkk","........kkk",".........kk",".........kk","........kk","........kk"];
+
+/* Turns a character map into a PNG, adding a one-pixel dark outline. */
+const spriteCache = new Map();
+function sprite(rows, palette, width, id) {
+  if (spriteCache.has(id)) return spriteCache.get(id);
+  const height = rows.length, c = document.createElement("canvas");
+  c.width = width + 2; c.height = height + 2;
+  const g = c.getContext("2d");
+  const filled = (x, y) => { const ch = (rows[y] || "")[x]; return ch !== undefined && ch !== "." && ch !== " "; };
+  for (let y = -1; y <= height; y++) for (let x = -1; x <= width; x++) {
+    let color = null;
+    if (filled(x, y)) color = palette[rows[y][x]];
+    else if (filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1) || filled(x, y + 1)) color = palette.line;
+    if (color) { g.fillStyle = color; g.fillRect(x + 1, y + 1, 1, 1); }
+  }
+  const url = c.toDataURL();
+  spriteCache.set(id, url);
+  return url;
+}
+const pieceURL = (type, skin) => sprite(PIECE_ART[type], SKINS[skin], 16, type + skin);
+const iconURL = name => sprite(ICON_ART[name], INK, Math.max(...ICON_ART[name].map(r => r.length)), "icon-" + name);
+const icon = (name, cls = "") => `<img src="${iconURL(name)}" class="${cls}" alt="">`;
+
+/* Blotchy backdrop, one colour per fight. */
+const MOODS = [["#110d1f", "#57154d"], ["#0b120f", "#1c3b23"], ["#14111c", "#5a5236"], ["#0b1022", "#174568"]];
+function backdrop(mood) {
+  const N = 128, c = document.createElement("canvas"); c.width = c.height = N;
+  const g = c.getContext("2d");
+  let seed = 3 + mood * 97; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const layer = cells => {
+    const v = Array.from({length: cells * cells}, rnd), at2 = (x, y) => v[(y % cells) * cells + (x % cells)];
+    const smooth = t => t * t * (3 - 2 * t);
+    return (px, py) => {
+      const x = px / N * cells, y = py / N * cells, x0 = Math.floor(x), y0 = Math.floor(y), tx = smooth(x - x0), ty = smooth(y - y0);
+      const top = at2(x0, y0) * (1 - tx) + at2(x0 + 1, y0) * tx, low = at2(x0, y0 + 1) * (1 - tx) + at2(x0 + 1, y0 + 1) * tx;
+      return top * (1 - ty) + low * ty;
+    };
+  };
+  const a = layer(7), b = layer(16), d = layer(40);
+  const [base, blot] = MOODS[mood];
+  g.fillStyle = base; g.fillRect(0, 0, N, N);
+  g.fillStyle = blot;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+    if (a(x, y) * .5 + b(x, y) * .3 + d(x, y) * .2 > .57) g.fillRect(x, y, 1, 1);
+  document.body.style.backgroundImage = `url(${c.toDataURL()})`;
+}
+
+/* ===================== extra icons (all drawn here) ===================== */
+Object.assign(ICON_ART, {
+  cazador: ["....rrrr", "..rr....rr", ".r...ww...r", ".r..w..w..r", "r..w.rr.w..r", "r..w.rr.w..r", ".r..w..w..r", ".r...ww...r", "..rr....rr", "....rrrr"],
+  estreno: ["wrrrrr", "wrrrrrrrr", "wrrrrrrrrr", "wrrrrrrrr", "wrrrrr", "w", "w", "w", "w", "w", "www"],
+  cantera: ["....gg", "...gggg", "..gggggg", ".gggggggg", "....gg", "....gg", "....gg", "..ssssss", ".ssssssss"],
+  pertiga: ["....bbbb", "..bb....bb", ".b........b", ".b......bbbbb", "b........bbb", "b.........b", "b", "ss......", "ss.......ss", ".........ss"],
+  trueno: [".....yyyy", "....yyyy", "...yyyy", "..yyyy", ".yyyyyyyy", "....yyyy", "...yyy", "...yy", "..yy", "..y"],
+  cepo: ["", ".w..w..w..w", ".ss.ss.ss.ss", ".sssssssssss", "..dd.....dd", "..dd.....dd", ".sssssssssss", ".ss.ss.ss.ss", ".w..w..w..w"],
+  bendita: ["...yyyyy", "..y.....y", "...yyyyy", "", "....ww", "....ww", "..wwwwww", "..wwwwww", "....ww", "....ww", "....ww"],
+  maldita: ["...wwwww", "..wwwwwww", ".wwwwwwwww", ".wkkwwwkkw", ".wkkwwwkkw", ".wwwwkwwww", "..wwwwwww", "...w.w.w", "...w.w.w"],
+  placa: ["sssssssssss", "swwsssssssd", "swsssssssdd", "swsssyssssd", "sssssyssssd", "sssyyyyyssd", ".sssssyssd", ".sssssyssd", "..sssssdd", "...sssdd", "....sdd"],
+  pausa: ["ddddddddd", ".wwwwwww", ".wyyyyyw", "..wyyyw", "...wyw", "....w", "...wyw", "..w.y.w", ".w..y..w", ".wyyyyyw", "ddddddddd"],
+  cemento: ["...dd.dd", "....ddd", "...sssss", "..sssssss", ".sssssssss", ".swwwwwwss", ".sssssssss", ".swwwwssss", ".sssssssss", "sssssssssss"],
+  pack: ["yyyyyyyyyyyy", "ydyyyyyyyydy", "yydyyyyyydyy", "yyydyyyydyyy", "yyyyddddyyyy", "yyyyyrryyyyy", "yyyyrrrryyyy", "yyyyyrryyyyy", "dddddddddddd"],
+  squad: ["wwwrrr....g", "wwwrrr....g", "wwwrrr..ggggg", "rrrwww....g", "rrrwww....g", "rrrwww", "wwwrrrwww", "wwwrrrwww", "wwwrrrwww"],
+  slot: ["..rrrrrr", "rrrrrrrrrr..rr", "rwwrwwrwwr..rr", "rwwrwwrwwr..s", "rwwrwwrwwr.s", "rrrrrrrrrrss", "rryyyyyyrr", "rrrrrrrrrr", "dddddddddd"],
+  star: [".....y", "....yyy", "....yyy", "yyyyyyyyyyy", ".yyyywyyyy", "..yyyyyyy", "...yyyyy", "..yyy.yyy", "..yy...yy", ".yy.....yy"],
+  rotate: ["...wwwww", "..w.....w..w", ".w.......w.w", "w.........ww", "w........www", "", "www........w", "ww.........w", "w.w.......w", "w..w.....w", "....wwwww"],
+  fog: ["..wwww", ".ww..ww", ".....ww", "....ww", "...ww", "...ww", "", "...ww", "...ww"]
+});
+
+const $ = id => document.getElementById(id);
+
+/* ===================== chiptune blips ===================== */
+let audio = null, muted = false;
+function unlock() {
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === "suspended") audio.resume().catch(() => {}); }
+  catch (e) { audio = null; }
+}
+function tone(freq, start, dur, type = "square", vol = .05, to) {
+  if (muted || !audio) return;
+  const t = audio.currentTime + start, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur);
+}
+const SFX = {
+  pick: () => tone(520, 0, .05),
+  move: () => { tone(220, 0, .05); tone(330, .05, .06); },
+  hit:  () => { tone(400, 0, .18, "sawtooth", .08, 60); tone(150, .02, .14, "square", .06, 40); },
+  fall: () => tone(120, 0, .4, "sawtooth", .07, 30),
+  buy:  () => { tone(660, 0, .07); tone(990, .07, .12); },
+  reel: () => { for (let i = 0; i < 9; i++) tone(300 + (i % 3) * 90, i * .09, .04); },
+  win:  () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .14)),
+  lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, i * .13, .18, "triangle", .1))
+};
+document.addEventListener("pointerdown", unlock);
+
+
+/* ===================== show: particles, banners, mascot and bosses ===================== */
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const PARTY = ["#ffcb3d", "#ff5d73", "#48d9a8", "#59a7ff", "#c77dff", "#fff2c4"];
+
+/* Position inside the stage. Offsets ignore the quarter turn, unlike getBoundingClientRect. */
+function pos(el) {
+  let x = 0, y = 0;
+  while (el && el.id !== "stage") { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+  return {x, y};
+}
+function spawn(parent, cls, html, css, ms) {
+  const e = document.createElement("div");
+  e.className = cls; e.innerHTML = html || "";
+  if (css) e.style.cssText = css;
+  parent.appendChild(e);
+  setTimeout(() => e.remove(), ms);
+  return e;
+}
+const floatText = (x, y, text, cls = "") => spawn($("board"), "float " + cls, text, `left:${x}px;top:${y}px`, 1100);
+function banner(title, sub = "", tone = "") {
+  $("fx").querySelectorAll(".banner").forEach(e => e.remove());
+  spawn($("fx"), "banner " + tone, `<b>${title}</b>${sub ? `<span>${sub}</span>` : ""}`, "", tone === "boss" ? 2400 : 1400);
+}
+function confetti(count = 70) {
+  if (calm) return;
+  for (let i = 0; i < count; i++) spawn($("fx"), "confetti", "",
+    `left:${rand(0, 100)}%;width:${5 + (i % 3) * 2}px;background:${PARTY[i % PARTY.length]};--dx:${rand(-70, 70)}px;animation-delay:${rand(0, .5)}s;animation-duration:${rand(1.3, 2.3)}s`, 3000);
+}
+function burst(parent, x, y, colors, count, reach) {
+  if (calm) return;
+  for (let i = 0; i < count; i++) {
+    const a = i / count * Math.PI * 2 + rand(-.3, .3), d = reach * rand(.45, 1);
+    spawn(parent, "spark" + (i % 3 ? "" : " big"), "", `left:${x}px;top:${y}px;background:${colors[i % colors.length]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px`, 700);
+  }
+}
+function flyCoins(x, y, count) {
+  if (calm) return;
+  const to = pos($("coins"));
+  for (let i = 0; i < Math.min(count, 8); i++) {
+    spawn($("fx"), "flycoin", icon("coin"), `left:${x}px;top:${y}px;--dx:${to.x + 8 - x}px;--dy:${to.y + 8 - y}px;--kick:${rand(-50, 50)}px;animation-delay:${i * .07}s`, 800 + i * 70);
+    setTimeout(() => tone(900 + i * 70, 0, .05), 520 + i * 70);
+  }
+}
+
+/* Drifting motes behind everything. */
+(function motes() {
+  const box = $("motes");
+  for (let i = 0; i < 26; i++) {
+    const e = document.createElement("i");
+    e.style.cssText = `left:${rand(0, 100)}%;background:${PARTY[i % PARTY.length]};width:${i % 5 ? 4 : 8}px;height:${i % 5 ? 4 : 8}px;animation-delay:-${rand(0, 14)}s;animation-duration:${rand(9, 18)}s`;
+    box.appendChild(e);
+  }
+})();
+
+/* The mascot: a frog in a red hat that reads out every message. */
+const FROG = ["......rr", ".....rrrr", "....rrrrrr", ".ggyyyyyyyygg", "gwwggggggggwwg", "gwkggggggggkwg", "gggggggggggggg", "ggkkkkkkkkkkgg", ".gggwwwwwwggg", "..ggwwwwwwgg", ".gg.gwwwwg.gg", "ggg.gg..gg.ggg"];
+const FROG_TALK = FROG.map((row, i) => i === 7 ? "ggkrrrrrrrrkgg" : row);
+const frogURL = open => sprite(open ? FROG_TALK : FROG, INK, 14, open ? "frog-talk" : "frog");
+let saying = null, sayTimer = 0;
+function say(text) {
+  if (text === saying) return;
+  saying = text;
+  clearInterval(sayTimer);
+  const out = $("talk"), frog = $("frog");
+  $("msg").setAttribute("aria-label", text);
+  if (calm) { out.textContent = text; frog.src = frogURL(false); return; }
+  let n = 0;
+  sayTimer = setInterval(() => {
+    n += 2;
+    out.textContent = text.slice(0, n);
+    frog.src = frogURL(n < text.length && n % 8 < 4);
+    if (n % 6 === 0 && n < text.length) tone(620 + (n % 5) * 60, 0, .025, "square", .018);
+    if (n >= text.length) clearInterval(sayTimer);
+  }, 22);
+}
+
+/* Bosses loom behind the board. Each is drawn pixel by pixel, about nine times a second. */
+function brush(g) {
+  const disc = (x, y, r, color) => {
+    g.fillStyle = color;
+    r = Math.max(1, Math.round(r));
+    for (let dy = -r; dy <= r; dy++) { const w = Math.round(Math.sqrt(r * r - dy * dy)); g.fillRect(Math.round(x) - w, Math.round(y) + dy, w * 2 + 1, 1); }
+  };
+  const rect = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  return {
+    disc, rect,
+    box: (x, y, w, h, color) => { rect(x - 1, y - 1, w + 2, h + 2, "#0d0612"); rect(x, y, w, h, color); },
+    blobs: (list, color, line = "#0d0612") => { for (const [x, y, r] of list) disc(x, y, r + 1, line); for (const [x, y, r] of list) disc(x, y, r, color); }
+  };
+}
+const BEASTS = {
+  marea(b, cx, cy, R, t) {
+    for (let i = 0; i < 6; i++) {
+      const side = i < 3 ? -1 : 1, k = i % 3, arm = [];
+      for (let s = 0; s < 15; s++) {
+        const u = s / 14;
+        arm.push([cx + side * (R * (.3 + k * .22) + s * R * (.12 + .045 * k)),
+                  cy + R * .45 + (k - 1) * s * R * .09 + Math.sin(t * 2.4 + i * 1.7 + s * .55) * R * .34 * u, R * .25 * (1 - u) + 1]);
+      }
+      b.blobs(arm, k === 1 ? "#14807a" : "#1fa592");
+      for (let s = 2; s < 13; s += 2) b.disc(arm[s][0], arm[s][1] + arm[s][2] * .35, 1, "#c6ffe4");
+    }
+    b.blobs([[cx, cy, R]], "#2cc4ab");
+    b.disc(cx - R * .4, cy - R * .45, R * .2, "#8ff2d6");
+    const blink = t % 3.7 < .18;
+    for (const s of [-1, 1]) {
+      if (blink) b.rect(cx + s * R * .4 - R * .2, cy, R * .4, 2, "#0d0612");
+      else { b.blobs([[cx + s * R * .4, cy - R * .05, R * .24]], "#ffe45c"); b.rect(cx + s * R * .4 - 1, cy - R * .22, 3, R * .36, "#0d0612"); }
+    }
+  },
+  carcelero(b, cx, cy, R, t) {
+    for (const s of [-1, 1]) {
+      const fx = cx + s * R * 1.45, fy = cy + R * .35 + Math.sin(t * 2 + s) * R * .1;
+      for (let i = 0; i < 11; i++) {
+        const x = fx + s * i * R * .17, y = fy - R * .1 + i * R * .06 + Math.sin(t * 2.2 + i * .5 + s) * R * .016 * i;
+        b.blobs([[x, y, Math.max(2, R * .09)]], "#f0b63c"); b.disc(x, y, 1, "#0d0612");
+      }
+      b.blobs([[fx, fy, R * .36]], "#7e88a8");
+    }
+    b.box(cx - R * 1.3, cy + R * .2, R * 2.6, R, "#59607f");
+    b.box(cx - R * .72, cy - R, R * 1.44, R * 1.6, "#9aa3bd");
+    b.rect(cx - R * .1, cy - R, R * .2, R * 1.6, "#d3daee");
+    b.rect(cx - R * .72, cy + R * .2, R * 1.44, 2, "#59607f");
+    b.box(cx - R * .56, cy - R * .42, R * 1.12, R * .34, "#160c18");
+    const glow = Math.sin(t * 7) > -.6 ? "#ffb02e" : "#ff6a2e";
+    for (const s of [-1, 1]) b.disc(cx + s * R * .27, cy - R * .26, R * .11, glow);
+    for (const s of [-1, 1]) b.blobs([[cx + s * R * .72, cy - R * .85, R * .2]], "#d0473f");
+  },
+  niebla(b, cx, cy, R, t) {
+    const puffs = [];
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2, spread = 1.15 + .14 * Math.sin(t * 1.3 + i);
+      puffs.push([cx + Math.cos(a) * R * spread, cy + Math.sin(a) * R * .55 + Math.sin(t * 1.6 + i) * R * .1, R * (.36 + .09 * Math.sin(t * 1.9 + i * 2))]);
+    }
+    for (const s of [-1, 1]) for (let i = 0; i < 5; i++) {
+      const run = (t * .25 + i / 5) % 1;
+      puffs.push([cx + s * R * (1.3 + run * 1.6), cy + R * .3 + Math.sin(t * 2 + i) * R * .25, R * .28 * (1 - run) + 1]);
+    }
+    b.blobs(puffs, "#a9a3ee", "#453c82");
+    b.blobs([[cx, cy - R * .08, R * .88]], "#dcd8ff", "#a9a3ee");
+    for (const s of [-1, 1]) { b.disc(cx + s * R * .34, cy - R * .2, R * .21, "#1b1140"); b.disc(cx + s * R * .34 + Math.sin(t) * 2, cy - R * .2, R * .07, "#7df9ff"); }
+    b.disc(cx, cy + R * .25, R * (.14 + .06 * Math.sin(t * 3)), "#1b1140");
+  },
+  maldito(b, cx, cy, R, t) {
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
+      const up = (t * .7 + i / 9) % 1;
+      b.disc(cx + s * R * (1 + .12 * i % .5) + Math.sin(t * 5 + i) * 2, cy + R * .7 - up * R * 1.7, R * .2 * (1 - up) + 1, up < .45 ? "#b6ff6a" : "#2f9e56");
+    }
+    const top = cy - R * 1.15;
+    for (let y = 0; y < R * 2; y++) { const half = R * (.12 + y / (R * 2) * 1.05); b.rect(cx - half - 1, top + y, half * 2 + 2, 1, "#0d0612"); b.rect(cx - half, top + y, half * 2, 1, y % 7 < 5 ? "#6a2390" : "#541a74"); }
+    b.disc(cx, cy - R * .05, R * .52, "#120819");
+    if (t % 4.3 > .2) for (const s of [-1, 1]) { b.disc(cx + s * R * .2, cy - R * .1, R * .1, "#b6ff6a"); b.rect(cx + s * R * .2, cy - R * .1, 1, 1, "#ffffff"); }
+    for (let i = 0; i < 3; i++) {
+      const a = t * .9 + i * 2.1, x = cx + Math.cos(a) * R * 1.75, y = cy - R * .2 + Math.sin(a) * R * .55;
+      b.blobs([[x, y, R * .22]], "#f2e9d0"); b.box(x - R * .12, y + R * .14, R * .24, R * .14, "#f2e9d0");
+      for (const s of [-1, 1]) b.disc(x + s * R * .09, y - R * .02, R * .07, "#4a1763");
+    }
+  }
+};
+let beastTimer = 0;
+function drawBeast() {
+  const canvas = $("beast");
+  if (!G || !BEASTS[G.boss]) return;
+  const area = $("area"), board = $("board"), S = 3;
+  const W = Math.ceil(area.clientWidth / S), H = Math.ceil(area.clientHeight / S);
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  const g = canvas.getContext("2d");
+  g.clearRect(0, 0, W, H);
+  const top = board.offsetTop / S, R = Math.max(9, Math.min(top * .7, W * .17));
+  BEASTS[G.boss](brush(g), W / 2, Math.max(R * 1.1, top - R * .5), R, performance.now() / 1000);
+}
+function beast() {
+  const on = !!(G && BEASTS[G.boss]);
+  $("beast").style.display = on ? "block" : "none";
+  if (on && !beastTimer && !calm) beastTimer = setInterval(drawBeast, 110);
+  if (!on && beastTimer) { clearInterval(beastTimer); beastTimer = 0; }
+  if (on) drawBeast();
+}
+
+/* Coloured words in descriptions. */
+const rich = text => text
+  .replace(/(peón|peones|caballo|alfil|alfiles|torres?|damas?|\brey\b)/gi, '<em class="kw-man">$1</em>')
+  .replace(/(\+\d+(?: monedas)?|monedas)/gi, '<em class="kw-coin">$1</em>')
+  .replace(/(capturar|capturas|captura|capturen|captures)/gi, '<em class="kw-hit">$1</em>');
+const RARITY = {common: "Común", rare: "Raro", epic: "Legendario"};
+
+/* ===================== orientation ===================== */
+const VIEW_KEY = "tablero-roto.pantalla";
+let view = "auto", wide = false;
+try { view = localStorage.getItem(VIEW_KEY) || "auto"; } catch (e) {}
+
+/* A phone held the other way gets the whole game turned a quarter, so the choice works even with rotation locked. */
+function layout() {
+  const W = window.innerWidth, H = window.innerHeight, sideways = W > H;
+  wide = view === "auto" ? sideways : view === "h";
+  const turn = Math.min(W, H) < 520 && wide !== sideways;
+  const stage = $("stage");
+  stage.style.width = (turn ? H : W) + "px";
+  stage.style.height = (turn ? W : H) + "px";
+  stage.style.transform = turn ? `translate(${W}px,0) rotate(90deg)` : "none";
+  stage.classList.toggle("wide", wide);
+}
+function setView(v) {
+  view = v;
+  try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+  layout();
+  if (G && !busy) render();
+}
+
+/* ===================== state ===================== */
+const KEY = "tablero-roto.v2";
+let run = newRun(), G = null, sel = null, busy = false, cell = 60, note = "", shopSel = null;
+let seen = new Map(), seenHoles = new Set(), pieceEls = new Map(), mood = -1;
+let enterAt = -1e9, firing = new Set(), shownCoins = null;
+const RAYS = ["#ff4f9a", "#3fe0a0", "#ffb13d", "#4fb4ff"];
+const BOSS_RAY = {marea: "#35c8ff", carcelero: "#ffa53d", niebla: "#b3a4ff", maldito: "#8dff5a"};
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify({run, G, muted})); } catch (e) {} }
+function load(data) {
+  let s = data && data.run ? data : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} }
+  if (!s || !s.run || !s.run.bosses || !FIGHTS[s.run.fight]) return false;
+  run = s.run; G = s.G; muted = !!s.muted;
+  return true;
+}
+
+const myPiece = id => G.pieces.find(p => p.id === id);
+const HOW = {P: "Avanza 1 y captura en diagonal.", N: "Salta en L.", B: "Va en diagonal.", R: "Va en línea recta.", Q: "Va recto y en diagonal.", K: "Da un paso en cualquier dirección."};
+const skinOf = p => p.side === "foe" ? (p.armor ? "steel" : "foe") : (isProtected(G, p) ? "safe" : "me");
+const pieceImg = (type, skin = "me") => `<img src="${pieceURL(type, skin)}" alt="">`;
+const tileText = t => t === "maldita" ? CURSE_TEXT : TILES[t].d;
+
+/* ===================== drawing ===================== */
+function options() {
+  const map = new Map();
+  if (!sel || !G || busy) return map;
+  if (sel.kind === "item") {
+    if (sel.id === "placa") for (const p of G.pieces) if (p.side === "me" && !p.armor) map.set(key(p.x, p.y), {kind: "item", x: p.x, y: p.y});
+    if (sel.id === "cemento") for (const k of [...G.holes, ...G.cracked]) if (!G.water.includes(k)) { const [x, y] = k.split(",").map(Number); map.set(k, {kind: "item", x, y}); }
+    return map;
+  }
+  if (!G.started) return map;
+  if (sel.kind === "piece") {
+    const p = myPiece(sel.id);
+    if (p) for (const [x, y] of moves(G, p)) map.set(key(x, y), {kind: "move", id: p.id, x, y});
+  }
+  if (sel.kind === "reserve") for (const [x, y] of deploySquares(G)) map.set(key(x, y), {kind: "deploy", index: sel.index, x, y});
+  return map;
+}
+const setupSquare = (x, y) => y >= G.rows - 2 && inside(G, x, y) && !at(G, x, y);
+const tileSquare = (x, y) => y >= 2 && inside(G, x, y) && !G.tiles[key(x, y)];
+
+function place(el, x, y) { el.style.left = x * cell + "px"; el.style.top = y * cell + "px"; el.style.width = el.style.height = cell + "px"; }
+
+function slot(parent, html, label, fn) {
+  const b = document.createElement("button");
+  b.className = "slot" + (html ? "" : " dot"); b.innerHTML = html; b.setAttribute("aria-label", label);
+  if (fn) b.onclick = fn;
+  parent.appendChild(b);
+  return b;
+}
+
+function render() {
+  const f = fightInfo(run);
+  const stageNo = Math.floor(run.fight / 3);
+  const moodNow = f.boss ? 3 : stageNo % 3;
+  if (mood !== moodNow) { mood = moodNow; backdrop(mood); $("stage").style.setProperty("--ray", RAYS[mood]); }
+  $("stage").style.setProperty("--ray", BOSS_RAY[f.boss] || RAYS[mood]);
+  $("name").textContent = f.n;
+  $("stageNo").textContent = (run.fight + 1) + "/" + FIGHTS.length;
+  $("title").classList.toggle("boss", !!f.boss);
+  $("hearts").innerHTML = icon("heart").repeat(Math.max(0, run.hearts));
+  $("hearts").setAttribute("aria-label", run.hearts + " corazones");
+  const purse = run.coins + (G.done ? 0 : G.earned);
+  $("coins").innerHTML = icon("coin") + purse;
+  if (shownCoins !== null && purse !== shownCoins) { $("coins").classList.remove("bump"); void $("coins").offsetWidth; $("coins").classList.add("bump"); }
+  shownCoins = purse;
+  $("mute").innerHTML = icon(muted ? "silent" : "sound");
+  $("rotate").innerHTML = icon("rotate");
+  $("rotate").setAttribute("aria-label", wide ? "Jugar en vertical" : "Jugar en horizontal");
+
+  const rail = $("gambits"); rail.innerHTML = "";
+  for (let i = 0; i < MAX_GAMBITS; i++) {
+    const id = run.gambits[i], g = GAMBITS[id];
+    const card = slot(rail, g ? icon(id) : "", g ? g.n : "Hueco de gambito libre",
+      () => { note = g ? g.n + ": " + g.d : "Hueco libre. Los gambitos se compran en la tienda."; SFX.pick(); render(); });
+    if (g) card.classList.add("r-" + g.r);
+    if (firing.has(id)) card.classList.add("fire");
+  }
+
+  const area = $("area");
+  const lair = BEASTS[G.boss] ? Math.max(40, Math.min(110, area.clientHeight * .2)) : 0;
+  area.classList.toggle("boss", !!lair);
+  cell = Math.floor(Math.max(30, Math.min(62, (area.clientWidth - 18) / G.cols, (area.clientHeight - 18 - lair) / (G.rows + .2))));
+  const board = $("board");
+  board.style.width = G.cols * cell + "px"; board.style.height = G.rows * cell + "px";
+  board.querySelectorAll(".sq,.mark,.nametag,#arrows").forEach(e => e.remove());
+
+  const opts = options(), flood = G.started ? tideDue(G) : -1;
+  const placing = !!sel && sel.kind === "tile", mending = !!sel && sel.kind === "item" && sel.id === "cemento";
+  for (let y = 0; y < G.rows; y++) for (let x = 0; x < G.cols; x++) {
+    const k = key(x, y), wet = G.water.includes(k), hole = G.holes.includes(k) && !wet;
+    if (hole && !mending) continue;
+    const d = document.createElement("div");
+    const blocked = !G.started && (placing ? y < 2 : y < G.rows - 2 && !at(G, x, y));
+    d.className = "sq" + (hole ? " gap" : (x + y) % 2 ? " dark" : "") + (wet ? " water" : "") + (G.cracked.includes(k) ? " crack" : "")
+      + (y === flood && !wet ? " flood" : "") + (blocked ? " hatch" : "");
+    const t = G.tiles[k];
+    if (t) { d.classList.add(t); if (t !== "oro") d.innerHTML = icon(t, "tile"); }
+    if (G.cracked.includes(k)) d.insertAdjacentHTML("beforeend", `<img class="fissure" src="${sprite(CRACK_ART, {k: "#160c18"}, 16, "crack")}" alt="">`);
+    place(d, x, y);
+    d.onclick = () => tap(x, y);
+    const since = performance.now() - enterAt;
+    if (since < 900) { d.classList.add("enter"); d.style.animationDelay = (x + y) * 45 - since + "ms"; }
+    board.appendChild(d);
+  }
+
+  effects(board);
+
+  for (const p of G.pieces) {
+    let el = pieceEls.get(p.id);
+    const fresh = !el;
+    if (fresh) {
+      el = document.createElement("div"); pieceEls.set(p.id, el); board.appendChild(el);
+      if (performance.now() - enterAt < 900 || G.started) {
+        el.classList.add("arrive");
+        el.style.setProperty("--wait", (G.started ? 0 : 250 + p.id * 70) + "ms");
+        setTimeout(() => el.classList.remove("arrive"), 1600);
+      }
+    }
+    const skin = skinOf(p), sig = p.type + skin + (p.armor ? "a" : "") + (p.stuck ? "s" : "");
+    if (el.dataset.sig !== sig) {
+      el.dataset.sig = sig;
+      el.innerHTML = `<span class="shadow"></span><img style="animation-delay:var(--wait,-${(p.id % 7) * .21}s)" src="${pieceURL(p.type, skin)}" alt="${NAMES[p.type]} ${p.side === "me" ? "tuyo" : "rival"}">`
+        + (p.armor ? icon("santuario", "badge") : p.stuck ? icon("cepo", "badge") : "");
+    }
+    const moved = !fresh && (el.dataset.at !== key(p.x, p.y));
+    el.dataset.at = key(p.x, p.y);
+    el.classList.add("piece");
+    el.classList.toggle("sel", !!sel && sel.kind === "piece" && sel.id === p.id);
+    if (moved) { el.classList.remove("hop", "arrive"); el.style.removeProperty("--wait"); void el.offsetWidth; el.classList.add("hop"); setTimeout(() => el.classList.remove("hop"), 360); }
+    const w = cell * .88, h = w * 20 / 18;
+    el.style.width = w + "px"; el.style.height = h + "px";
+    el.style.left = p.x * cell + (cell - w) / 2 + "px";
+    el.style.top = (p.y + 1) * cell - h - cell * .04 + "px";
+    el.style.zIndex = 2 + p.y;
+  }
+
+  for (const [k, a] of opts) {
+    const [x, y] = k.split(",").map(Number), m = document.createElement("div");
+    const take = a.kind !== "item" && !!at(G, x, y);
+    let mark = "take";
+    if (a.kind !== "item") {
+      const bad = !fogged(G) && danger(G, a);
+      mark = take ? (bad ? "lose" : "take") : fogged(G) ? "fog" : bad ? "bad" : "ok";
+    }
+    m.className = "mark" + (mark === "take" || mark === "lose" ? " frame" : ""); m.innerHTML = icon(mark);
+    place(m, x, y);
+    board.appendChild(m);
+  }
+  const chosen = sel && (sel.kind === "piece" || sel.kind === "foe") && myPiece(sel.id);
+  if (chosen) {
+    const c = document.createElement("div");
+    c.className = "mark cursor"; place(c, chosen.x, chosen.y); board.appendChild(c);
+    const tag = document.createElement("div");
+    tag.className = "nametag"; tag.textContent = NAMES[chosen.type];
+    tag.style.left = (chosen.x + .5) * cell + "px"; tag.style.top = chosen.y * cell - cell * .08 + "px";
+    board.appendChild(tag);
+  }
+  drawArrows(board);
+  drawReserve(f);
+  beast();
+  drawItems();
+
+  const hint = f.boss ? f.n + ": " + f.rule
+    : G.started ? "Las flechas rojas son lo que hará el rival después de tu jugada."
+    : "Coloca tus piezas: toca una y luego una casilla sin rayas.";
+  say(note || (G.started && fogged(G) ? "La Niebla oculta sus flechas este turno." : hint));
+  $("dots").innerHTML = Array.from({length: QUIET_LIMIT}, (_, i) => `<i class="${G.started && i < G.quiet ? "on" : ""}"></i>`).join("");
+  $("crumble").classList.toggle("alert", G.cracked.length > 0);
+  const go = $("go");
+  go.textContent = G.started ? "Esperar" : "¡Al ataque!";
+  go.className = G.started ? "" : "green";
+  go.disabled = busy;
+  $("turn").innerHTML = !G.started ? `Piezas <b>${G.pieces.filter(p => p.side === "me").length}/${run.board}</b>` : busy ? "Rival..." : "¡Tu turno!";
+}
+
+function drawReserve(f) {
+  const res = $("reserve"); res.innerHTML = "";
+  const locked = f.boss === "carcelero";
+  const loose = G.started ? [] : run.tiles.map((t, i) => ({t, i})).filter(o => o.t.x === null);
+  const guard = !G.started && sel && sel.kind === "piece" && G.pieces.filter(p => p.side === "me").length > 1;
+  const slots = Math.max(G.reserve.length, 3 - loose.length - (guard ? 1 : 0));
+  for (let i = 0; i < slots; i++) {
+    const type = G.reserve[i];
+    const b = slot(res, type ? pieceImg(type) : "", type ? NAMES[type] + " en reserva" : "Hueco de reserva", type ? () => {
+      if (busy) return;
+      if (locked) { note = "El Carcelero tiene tu reserva encerrada."; return render(); }
+      sel = {kind: "reserve", index: i}; note = NAMES[type] + " en reserva. Toca una casilla para desplegarlo."; SFX.pick(); render();
+    } : null);
+    if (type) b.classList.add("man");
+    if (type && locked) b.classList.add("locked");
+    if (type && sel && sel.kind === "reserve" && sel.index === i) b.classList.add("sel");
+  }
+  if (guard) slot(res, "<small>Guardar</small>", "Mandar a la reserva",
+    () => { const p = myPiece(sel.id); G.pieces.splice(G.pieces.indexOf(p), 1); G.reserve.push(p.type); sel = null; SFX.move(); render(); });
+  for (const {t, i} of loose) {
+    const b = slot(res, icon(t.type), TILES[t.type].n, () => { sel = {kind: "tile", index: i}; note = TILES[t.type].n + ": " + TILES[t.type].d + " Toca una casilla sin rayas."; SFX.pick(); render(); });
+    b.classList.add("tileslot");
+    if (sel && sel.kind === "tile" && sel.index === i) b.classList.add("sel");
+  }
+}
+
+function drawItems() {
+  const box = $("items"); box.innerHTML = "";
+  for (let i = 0; i < MAX_ITEMS; i++) {
+    const id = run.items[i];
+    const b = slot(box, id ? icon(id) : "", id ? "Truco: " + ITEMS[id].n : "Hueco de truco", () => useTrick(id));
+    if (id && sel && sel.kind === "item" && sel.id === id) b.classList.add("sel");
+  }
+}
+
+function useTrick(id) {
+  if (busy) return;
+  if (!id) { note = "Los trucos se compran en la tienda. Usarlos no gasta turno."; return render(); }
+  const it = ITEMS[id];
+  SFX.pick();
+  if (id === "pausa") {
+    /* A first tap explains, a second one spends it. */
+    if (!G.started) note = it.n + ": " + it.d + " Se usa durante el combate.";
+    else if (!sel || sel.kind !== "item" || sel.id !== id) { sel = {kind: "item", id}; note = it.n + ": " + it.d + " Toca otra vez para usarla."; }
+    else if (useItem(run, G, id)) { sel = null; note = "El rival se queda quieto este turno."; SFX.buy(); save(); }
+    else note = "El rival no tiene ninguna jugada que frenar.";
+    return render();
+  }
+  if (sel && sel.kind === "item" && sel.id === id) { sel = null; note = ""; }
+  else { sel = {kind: "item", id}; note = it.n + ": " + it.d + " Toca una casilla marcada."; }
+  render();
+}
+
+/* What changed since the last drawing: captures, broken armour, promotions and falling squares. */
+function effects(board) {
+  const alive = new Set(G.pieces.map(p => p.id));
+  for (const [id, el] of pieceEls) {
+    if (alive.has(id)) continue;
+    const was = seen.get(id);
+    pieceEls.delete(id);
+    if (!was || !G.started) { el.remove(); continue; }
+    el.classList.remove("hop", "arrive", "sel");
+    el.classList.add("ko");
+    el.style.setProperty("--kx", (was.x < G.cols / 2 ? -1 : 1) * cell + "px");
+    el.style.setProperty("--kr", (was.x < G.cols / 2 ? -260 : 260) + "deg");
+    setTimeout(() => el.remove(), 560);
+    const cx = (was.x + .5) * cell, cy = (was.y + .5) * cell;
+    spawn(board, "flash", "", `left:${was.x * cell}px;top:${was.y * cell}px;width:${cell}px;height:${cell}px`, 320);
+    burst(board, cx, cy, was.side === "me" ? ["#f1dcae", "#ffffff", "#59a7ff"] : ["#ff5d73", "#ffcb3d", "#c77dff"], 22, cell * 1.7);
+    floatText(cx, cy - cell * .2, NAMES[was.type] + "!", was.side === "me" ? "hit" : "cool");
+    SFX.hit();
+    shake();
+  }
+  for (const p of G.pieces) {
+    const was = seen.get(p.id);
+    if (!was || !G.started) continue;
+    const cx = (p.x + .5) * cell, cy = (p.y + .3) * cell;
+    if (was.armor && !p.armor) { floatText(cx, cy, "¡Clang!"); burst(board, cx, cy, ["#dfe6ff", "#9aa3bd"], 14, cell); SFX.hit(); shake(); }
+    if (!was.armor && p.armor) { floatText(cx, cy, "¡Placa!", "cool"); burst(board, cx, cy, ["#9fd0ff", "#ffffff"], 12, cell); }
+    if (was.type !== p.type) {
+      floatText(cx, cy, p.type === "Q" ? "¡Dama!" : "¡Maldito!", p.type === "Q" ? "coin" : "hit");
+      burst(board, cx, cy, p.type === "Q" ? ["#ffcb3d", "#fff2c4"] : ["#8dff5a", "#6a2390"], 20, cell * 1.4);
+      if (p.type === "Q") SFX.win();
+    }
+  }
+  seen = new Map(G.pieces.map(p => [p.id, {x: p.x, y: p.y, side: p.side, type: p.type, armor: p.armor}]));
+  let fell = false;
+  for (const k of G.holes) {
+    if (seenHoles.has(k) || !G.started) continue;
+    const [x, y] = k.split(",").map(Number);
+    if (G.water.includes(k)) { burst(board, (x + .5) * cell, (y + .5) * cell, ["#7fd4ff", "#ffffff", "#2f9fb8"], 8, cell); fell = true; continue; }
+    const d = document.createElement("div");
+    d.className = "sq falling" + ((x + y) % 2 ? " dark" : "");
+    place(d, x, y); board.appendChild(d); setTimeout(() => d.remove(), 650);
+    burst(board, (x + .5) * cell, (y + .5) * cell, ["#c9a46a", "#6b4a3a"], 12, cell);
+    fell = true;
+  }
+  if (fell) { SFX.fall(); shake(); }
+  seenHoles = new Set(G.holes);
+}
+function shake() { const a = $("area"); a.classList.remove("shake"); void a.offsetWidth; a.classList.add("shake"); }
+
+/* Enemy intentions, drawn pixel by pixel on a small canvas and scaled up. */
+function drawArrows(board) {
+  if (!G.started || !G.intents.length || fogged(G)) return;
+  const U = 20, c = document.createElement("canvas");
+  c.id = "arrows"; c.width = G.cols * U; c.height = G.rows * U;
+  c.style.width = G.cols * cell + "px"; c.style.height = G.rows * cell + "px";
+  const g = c.getContext("2d");
+  const line = (x0, y0, x1, y1, size) => {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+    for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + (x1 - x0) * i / n - size / 2), Math.round(y0 + (y1 - y0) * i / n - size / 2), size, size);
+  };
+  const DIGIT = {1: ["010", "110", "010", "010", "111"], 2: ["111", "001", "111", "100", "111"], 3: ["111", "001", "011", "001", "111"]};
+  G.intents.forEach((it, i) => {
+    const p = G.pieces.find(o => o.id === it.id);
+    if (!p) return;
+    const x1 = (p.x + .5) * U, y1 = (p.y + .5) * U, x2 = (it.tx + .5) * U, y2 = (it.ty + .5) * U;
+    const a = Math.atan2(y2 - y1, x2 - x1), head = 5.5;
+    const hx = x2 - Math.cos(a) * head, hy = y2 - Math.sin(a) * head;
+    for (const [color, shaft, tip] of [["#160c18", 4, 3], ["#ff5348", 2, 1]]) {
+      g.fillStyle = color;
+      line(x1, y1, hx, hy, shaft);
+      for (let s = -4; s <= 4; s++) line(x2, y2, hx - Math.sin(a) * s, hy + Math.cos(a) * s, tip);
+    }
+    if (G.intents.length > 1) {
+      const mx = Math.round((x1 + x2) / 2), my = Math.round((y1 + y2) / 2);
+      g.fillStyle = "#160c18"; g.fillRect(mx - 4, my - 5, 9, 11);
+      g.fillStyle = "#fff4d6";
+      DIGIT[i + 1].forEach((row, r) => [...row].forEach((bit, k) => { if (bit === "1") g.fillRect(mx - 1 + k, my - 2 + r, 1, 1); }));
+    }
+  });
+  board.appendChild(c);
+}
+
+/* ===================== input ===================== */
+const foeText = p => NAMES[p.type] + " rival. " + HOW[p.type] + (p.armor ? " Lleva armadura: golpéalo dos veces." : "") + (p.stuck ? " Está atrapado en el cepo." : "");
+
+function tap(x, y) {
+  if (busy) return;
+  const p = at(G, x, y);
+  if (sel && sel.kind === "item") {
+    if (sel.id !== "pausa" && useItem(run, G, sel.id, x, y)) {
+      note = sel.id === "placa" ? "Armadura puesta." : "Casilla reparada.";
+      seenHoles = new Set(G.holes); sel = null; SFX.buy(); render(); return save();
+    }
+    sel = null; note = "";
+  }
+  if (!G.started) return setupTap(x, y, p);
+  const a = options().get(key(x, y));
+  if (a) return act(a);
+  if (p) {
+    sel = {kind: p.side === "me" ? "piece" : "foe", id: p.id};
+    note = p.side === "me" ? NAMES[p.type] + ": verde es seguro, rojo te lo capturan." : foeText(p);
+    SFX.pick();
+  } else { sel = null; note = G.tiles[key(x, y)] ? tileText(G.tiles[key(x, y)]) : ""; }
+  render();
+}
+
+function setupTap(x, y, p) {
+  if (sel && sel.kind === "tile") {
+    const t = run.tiles[sel.index];
+    if (!tileSquare(x, y)) return render();
+    t.x = x; t.up = G.rows - 1 - y; G.tiles[key(x, y)] = t.type;
+    sel = null; note = ""; SFX.move(); return render();
+  }
+  if (p && p.side === "me") { sel = {kind: "piece", id: p.id}; note = NAMES[p.type] + ". " + HOW[p.type]; SFX.pick(); return render(); }
+  if (p) { note = foeText(p); return render(); }
+  if (G.tiles[key(x, y)] && !sel) { note = tileText(G.tiles[key(x, y)]); return render(); }
+  if (!sel || !setupSquare(x, y)) return render();
+  if (sel.kind === "piece") { const m = myPiece(sel.id); m.x = x; m.y = y; }
+  else if (sel.kind === "reserve") {
+    if (G.pieces.filter(o => o.side === "me").length >= run.board) { note = "Caben " + run.board + " piezas al empezar. Guarda una primero."; return render(); }
+    G.pieces.push({id: G.nextId++, type: G.reserve.splice(sel.index, 1)[0], side: "me", x, y});
+  }
+  sel = null; note = ""; SFX.move(); render();
+}
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function act(action) {
+  busy = true; sel = null; note = "";
+  const mover = action.kind === "move" ? myPiece(action.id) : null, prey = mover ? at(G, action.x, action.y) : null;
+  const pre = {type: mover && mover.type, earned: G.earned, debut: G.debut, border: !!prey && onBorder(G, prey.x, prey.y), hit: !!prey && !prey.armor};
+  const {extra} = playerAct(G, action);
+  if (action.kind !== "pass") SFX.move();
+  const fired = [];
+  if (pre.hit) fired.push(pre.border && "botin", pre.type === "P" && "cazador", !pre.debut && "estreno", pre.type === "P" && "trueno", pre.type === "N" && extra && "carga", "quemada");
+  if (mover && pre.type === "P" && mover.type === "Q") fired.push("cantera");
+  firing = new Set(fired.filter(id => id && has(G, id)));
+  render();
+  if (firing.size) setTimeout(() => { firing = new Set(); }, 700);
+  const gain = G.earned - pre.earned;
+  if (gain > 0) {
+    const bx = (action.x + .5) * cell, by = (action.y + .5) * cell, at0 = pos($("board"));
+    setTimeout(() => floatText(bx, by + cell * .35, "+" + gain, "coin"), 120);
+    flyCoins(at0.x + bx, at0.y + by, gain);
+  }
+  if (!outcome(G) && extra) { busy = false; note = "¡Turno extra!"; banner("¡Turno extra!", "", "cool"); SFX.buy(); render(); return save(); }
+  if (!outcome(G)) {
+    for (const it of [...G.intents]) {
+      await wait(330);
+      G.intents.shift();
+      if (resolveIntent(G, it)) SFX.move();
+      render();
+      if (outcome(G)) break;
+    }
+  }
+  await wait(280);
+  const wet = G.water.length;
+  if (!outcome(G)) { endTurn(G); if (!outcome(G)) planEnemy(G); }
+  busy = false;
+  const result = outcome(G);
+  render();
+  if (result) { busy = true; await wait(500); return conclude(result); }
+  if (G.water.length > wet) banner("¡Sube la marea!", "", "cool");
+  else if (G.cracked.length) banner("¡Derrumbe!", "Una casilla se agrieta", "lose");
+  if (G.cracked.length) note = "¡La casilla agrietada caerá al acabar tu turno!";
+  else if (tideDue(G) >= 0) note = "¡La marea subirá al acabar tu turno!";
+  render(); save();
+}
+
+$("go").onclick = () => {
+  if (busy) return;
+  if (!G.started) { G.started = true; sel = null; note = ""; planEnemy(G); SFX.buy(); banner("¡Al ataque!"); render(); save(); }
+  else act({kind: "pass"});
+};
+$("mute").onclick = () => { muted = !muted; render(); save(); SFX.pick(); };
+$("rotate").onclick = () => { if (busy) return; setView(wide ? "v" : "h"); if (G.done) showDone(); SFX.pick(); };
+
+/* ===================== screens ===================== */
+function openScreen(html) { $("sheet").innerHTML = html; $("screen").classList.add("show"); $("screen").classList.remove("title"); $("stage").classList.remove("titled"); }
+function closeScreen() { $("screen").classList.remove("show", "title"); $("stage").classList.remove("titled"); }
+function add(parent, tag, cls, html, fn) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.innerHTML = html || "";
+  if (fn) e.onclick = fn;
+  parent.appendChild(e);
+  return e;
+}
+
+function announce() {
+  const f = fightInfo(run);
+  if (f.boss) { banner("¡Jefe! " + f.n, f.rule, "boss"); SFX.lose(); }
+  else banner(f.n, "Combate " + (run.fight + 1) + " de " + FIGHTS.length, "cool");
+}
+function enterBoard() {
+  pieceEls.clear(); seen = new Map(); seenHoles = new Set(G.holes); $("board").innerHTML = "";
+  enterAt = performance.now(); saying = null;
+  closeScreen(); render(); announce();
+}
+function nextFight() {
+  run.shop = null; G = newFight(run); sel = null; note = ""; shopSel = null; shownCoins = null;
+  enterBoard(); save();
+}
+
+function conclude(result) {
+  const report = finishFight(run, G, result);
+  G = {...G, done: report};
+  save();
+  if (result === "win") { banner("¡Victoria!", "+" + (report.captured + report.bonus + report.interest) + " monedas", "win"); confetti(); SFX.win(); }
+  else { banner("¡Has caído!", run.hearts > 0 ? "Pierdes un corazón" : "", "lose"); SFX.lose(); }
+  setTimeout(() => { busy = false; showDone(); }, 1300);
+}
+
+function showDone() {
+  if (G.done.result === "win" && !run.shop) return showEnd(true);
+  if (run.hearts <= 0) return showEnd(false);
+  showShop();
+}
+
+function showEnd(won) {
+  openScreen(`<div class="plate sign">${won ? "¡Victoria!" : "Se rompió"}</div>
+    <div class="panel"><p>${won ? "Has superado las tres fases." : "Has caído en " + fightInfo(run).n + "."}</p>
+    <p>Combates ganados: ${run.wins} · Gambitos: ${run.gambits.length}</p></div>`);
+  if (won) confetti(160);
+  add($("sheet"), "button", "green big", "Otra partida", () => { run = newRun(); nextFight(); });
+}
+
+const price = n => `<span class="price">${icon("coin")}${n}</span>`;
+function shopItem(parent, ref, html, cost, label, extra = "") {
+  const on = shopSel && shopSel.kind === ref.kind && shopSel.id === ref.id;
+  const rarity = ref.kind === "gambit" || ref.kind === "peek" ? " r-" + GAMBITS[ref.id].r : "";
+  const b = add(parent, "button", "item " + extra + rarity + (on ? " sel" : ""), html + (cost === null ? "" : price(cost)), () => { shopSel = ref; SFX.pick(); showShop(); });
+  b.setAttribute("aria-label", label);
+  return b;
+}
+
+function showShop() {
+  const r = G.done, s = run.shop, top = $("screen").scrollTop;
+  openScreen(`<div class="col"><div class="plate sign">TIENDA</div></div><div class="col"></div>`);
+  const [colA, colB] = $("sheet").children;
+  const panel = add(colA, "div", "panel");
+  add(panel, "p", "", (r.result === "win" ? `¡Ganado! Capturas ${r.captured} · premio ${r.bonus} · interés ${r.interest}` : "Pierdes un corazón. Recibes 2 monedas y repites.") + ` <b class="purse">${icon("coin")}${run.coins}</b>`);
+
+  const shelf = add(panel, "div", "shelf");
+  const re = add(shelf, "button", "blue", `Cambiar<br>${icon("coin")} 2`, () => {
+    run.coins -= 2; const old = s; run.shop = {...makeShop(run), tiles: old.tiles, items: old.items, spin: old.spin, pack: old.pack};
+    shopSel = null; SFX.buy(); save(); showShop();
+  });
+  re.id = "reroll"; re.disabled = run.coins < 2;
+  for (const id of s.gambits) shopItem(shelf, {kind: "gambit", id}, icon(id), GAMBITS[id].p, GAMBITS[id].n);
+
+  const shelf2 = add(panel, "div", "shelf");
+  if (s.piece) shopItem(shelf2, {kind: "piece", id: s.piece}, pieceImg(s.piece), PIECE_PRICE[s.piece], NAMES[s.piece], "piecef");
+  for (const id of s.tiles) shopItem(shelf2, {kind: "tile", id}, icon(id), TILES[id].p, TILES[id].n, "tilef");
+  for (const id of s.items) shopItem(shelf2, {kind: "item", id}, icon(id), ITEMS[id].p, ITEMS[id].n, "trickf");
+
+  const shelf3 = add(panel, "div", "shelf");
+  if (s.pack !== "done") shopItem(shelf3, {kind: "pack", id: "pack"}, icon("pack"), s.pack ? null : PACK_COST, "Sobre misterioso", "packf");
+  if (BOARD_COST[run.board]) shopItem(shelf3, {kind: "squad", id: "squad"}, icon("squad"), BOARD_COST[run.board], "Ampliar escuadra");
+  shopItem(shelf3, {kind: "slot", id: "slot"}, icon("slot"), s.spin ? null : SPIN_COST, "Tragaperras");
+
+  describe(add(colB, "div", "card detail"));
+
+  const own = add(colB, "div", "own");
+  if (!run.gambits.length) own.textContent = "Aún no tienes gambitos";
+  for (const id of run.gambits) {
+    const b = slot(own, icon(id), GAMBITS[id].n, () => { shopSel = {kind: "own", id}; SFX.pick(); showShop(); });
+    b.classList.add("r-" + GAMBITS[id].r);
+    if (shopSel && shopSel.kind === "own" && shopSel.id === id) b.classList.add("sel");
+  }
+
+  const f = fightInfo(run);
+  add(colB, "div", "card preview" + (f.boss ? " danger" : ""), `<b>Siguiente: ${f.n}</b> (${run.fight + 1}/${FIGHTS.length})<br>${f.boss ? f.rule : "Rivales: " + f.army.map(t => NAMES[t].toLowerCase()).join(", ") + "."}`);
+  add(colB, "button", "green big next", "¡Siguiente!", nextFight);
+  $("screen").scrollTop = top;
+}
+
+function buyButton(box, cost, blocked, fn) {
+  const b = add(box, "button", "green", blocked || "Comprar " + cost, () => { fn(); SFX.buy(); save(); showShop(); });
+  b.disabled = !!blocked || run.coins < cost;
+  return b;
+}
+
+function describe(box) {
+  const s = run.shop;
+  if (!shopSel) { add(box, "span", "", "Toca algo para ver qué hace. Cada 5 monedas guardadas dan +1 al ganar."); return; }
+  const {kind, id} = shopSel;
+  if (kind === "gambit" || kind === "own" || kind === "peek") {
+    const g = GAMBITS[id];
+    add(box, "b", "", g.n);
+    add(box, "span", "chip r-" + g.r, RARITY[g.r]);
+    add(box, "span", "", rich(g.d));
+    if (kind === "own") add(box, "button", "blue", "Vender +" + Math.floor(g.p / 2), () => {
+      run.coins += Math.floor(g.p / 2); run.gambits = run.gambits.filter(x => x !== id); shopSel = null; SFX.buy(); save(); showShop();
+    });
+    else if (kind === "peek") add(box, "button", "green", "Elegir", () => { takeFromPack(run, id); shopSel = null; confetti(40); SFX.win(); save(); showShop(); });
+    else buyButton(box, g.p, run.gambits.length >= MAX_GAMBITS && "No hay hueco", () => {
+      run.coins -= g.p; run.gambits.push(id); s.gambits = s.gambits.filter(x => x !== id); shopSel = null;
+    });
+    if (kind !== "peek") return;
+  }
+  if (kind === "piece") {
+    add(box, "b", "", NAMES[id]);
+    add(box, "span", "", rich(HOW[id]) + " Al empezar caben " + run.board + " piezas; las demás van a la reserva.");
+    buyButton(box, PIECE_PRICE[id], run.army.length >= MAX_ARMY && "Ejército lleno", () => { run.coins -= PIECE_PRICE[id]; run.army.push(id); s.piece = null; shopSel = null; });
+  }
+  if (kind === "tile") {
+    add(box, "b", "", TILES[id].n);
+    add(box, "span", "", rich(TILES[id].d) + " La colocas antes de cada combate.");
+    buyButton(box, TILES[id].p, run.tiles.length >= MAX_TILES && "Máximo " + MAX_TILES + " casillas", () => {
+      run.coins -= TILES[id].p; run.tiles.push({type: id, x: null, up: 0}); s.tiles = s.tiles.filter(x => x !== id); shopSel = null;
+    });
+  }
+  if (kind === "item") {
+    add(box, "b", "", "Truco: " + ITEMS[id].n);
+    add(box, "span", "", rich(ITEMS[id].d) + " Un solo uso y no gasta turno.");
+    buyButton(box, ITEMS[id].p, run.items.length >= MAX_ITEMS && "Ya llevas " + MAX_ITEMS, () => {
+      run.coins -= ITEMS[id].p; run.items.push(id); s.items = s.items.filter(x => x !== id); shopSel = null;
+    });
+  }
+  if (kind === "squad") {
+    add(box, "b", "", "Ampliar escuadra");
+    add(box, "span", "", "Empiezas cada combate con " + (run.board + 1) + " piezas en el tablero en vez de " + run.board + ".");
+    buyButton(box, BOARD_COST[run.board], false, () => { upgradeBoard(run); shopSel = null; });
+  }
+  if (kind === "pack" || kind === "peek") {
+    const picking = Array.isArray(s.pack);
+    if (kind === "pack") {
+      add(box, "b", "", "Sobre misterioso");
+      add(box, "span", "", picking ? "Elige uno de los tres:" : "Tres gambitos a elegir uno, con más opciones de raros y legendarios.");
+    }
+    if (picking) {
+      const row = add(box, "div", "pick");
+      for (const gid of s.pack) shopItem(row, {kind: "peek", id: gid}, icon(gid), null, GAMBITS[gid].n, shopSel.id === gid ? "sel" : "");
+    } else {
+      const full = run.gambits.length >= MAX_GAMBITS;
+      const b = add(box, "button", "green", full ? "No hay hueco" : "Abrir " + PACK_COST, () => {
+        if (!openPack(run)) return;
+        const best = ["epic", "rare", "common"].find(r => run.shop.pack.some(g => GAMBITS[g].r === r));
+        banner("¡" + RARITY[best] + "!", "Elige un gambito", best === "epic" ? "" : best === "rare" ? "boss" : "cool");
+        if (best !== "common") confetti(best === "epic" ? 90 : 40);
+        SFX.win(); save(); showShop();
+      });
+      b.disabled = full || run.coins < PACK_COST;
+    }
+  }
+  if (kind === "slot") {
+    add(box, "b", "", "Tragaperras");
+    const reels = add(box, "div", "reels");
+    const face = name => name === "pawn" ? pieceImg("P") : icon(name);
+    for (const name of s.spin ? s.spin.reels : ["coin", "pawn", "heart"]) add(reels, "span", "reel", face(name));
+    const info = add(box, "span", "", s.spin ? s.spin.text : "Tres iguales: monedas, pieza, gambito o corazón. Pareja: recuperas la tirada.");
+    if (s.spin) return;
+    const b = add(box, "button", "green", "Tirar " + SPIN_COST, () => {
+      const result = spin(run);
+      if (!result) return;
+      save(); SFX.reel(); b.disabled = true; reels.classList.add("spinning");
+      const next = $("sheet").querySelector(".next"); next.disabled = true;
+      const names = ["coin", "pawn", "star", "heart"];
+      let tick = 0;
+      const timer = setInterval(() => {
+        tick++;
+        [...reels.children].forEach((el, i) => { el.innerHTML = face(tick > 5 + i * 3 ? result.reels[i] : names[(tick + i) % names.length]); });
+        if (tick > 12) {
+          clearInterval(timer); reels.classList.remove("spinning"); info.textContent = result.text;
+          if (result.reels.every(r => r === result.reels[0])) { confetti(110); banner("¡Premio!", result.text, "win"); SFX.win(); }
+          setTimeout(() => { if (G.done) showShop(); }, 900);
+        }
+      }, 80);
+    });
+    b.disabled = run.coins < SPIN_COST;
+  }
+}
+
+function showHelp(first) {
+  openScreen(`<div class="col"><div class="plate sign">Tablero Roto</div>
+    <div class="panel"><p>Gana capturando <b>todas</b> las piezas rivales. No hay jaque: el rey es una pieza más. Las de acero necesitan dos golpes.</p>
+    <p>Las <b>flechas rojas</b> son la próxima jugada del rival. Se hará después de la tuya: aparta tu pieza o captura al atacante. Si cruzas otra pieza en el camino de una torre, alfil o dama, se llevará esa.</p>
+    <p>Al tocar una pieza, el punto verde es seguro y la cruz roja significa que te la capturan.</p>
+    <p>Los <b>trucos</b> están junto al mensaje: un solo uso y no gastan turno.</p>
+    <p>Son 3 fases, cada una con su jefe. Tras 4 turnos sin capturas, el tablero empieza a derrumbarse.</p></div></div><div class="col"></div>`);
+  const colB = $("sheet").children[1];
+  const card = add(colB, "div", "panel screenpick");
+  add(card, "p", "", "Pantalla");
+  const row = add(card, "div", "choices");
+  for (const [v, label] of [["auto", "Automática"], ["v", "Vertical"], ["h", "Horizontal"]])
+    add(row, "button", view === v ? "green" : "", label, () => { setView(v); SFX.pick(); showHelp(first); });
+  add(colB, "button", "green big", first ? "¡A jugar!" : "Seguir", () => { closeScreen(); render(); });
+  if (!first) add(colB, "button", "big", "Partida nueva", () => { run = newRun(); nextFight(); });
+}
+$("help").onclick = () => { if (!busy && !G.done) showHelp(false); };
+
+function showTitle(resumed) {
+  const word = (text, from) => `<span>${[...text].map((ch, i) => `<i style="--hue:${PARTY[(from + i) % 5]};animation-delay:-${(from + i) * .13}s">${ch}</i>`).join("")}</span>`;
+  openScreen(`<div class="col"><div class="logo">${word("TABLERO", 0)}${word("ROTO", 2)}</div>
+    <div class="parade">${["R", "N", "Q", "K", "B", "P"].map((t, i) => `<img src="${pieceURL(t, i % 2 ? "foe" : "me")}" alt="" style="animation-delay:-${i * .23}s">`).join("")}</div></div><div class="col"></div>`);
+  $("screen").classList.add("title"); $("stage").classList.add("titled");
+  const col = $("sheet").children[1];
+  add(col, "button", "green big", resumed ? "¡Continuar!" : "¡Jugar!", () => {
+    unlock(); SFX.buy();
+    if (G.done) { closeScreen(); return showDone(); }
+    if (resumed) { closeScreen(); enterAt = performance.now(); saying = null; return render(); }
+    enterBoard(); showHelp(true);
+  });
+  if (resumed) add(col, "button", "blue big", "Partida nueva", () => { unlock(); SFX.buy(); run = newRun(); nextFight(); });
+  add(col, "button", "big", "Cómo se juega", () => { closeScreen(); render(); showHelp(false); });
+}
+
+function start(data) {
+  layout();
+  const resumed = !!(load(data) && G);
+  if (!resumed) { run = newRun(); G = newFight(run); }
+  seenHoles = new Set(G.holes);
+  $("frog").src = frogURL(false);
+  new ResizeObserver(() => { if (!busy) render(); }).observe($("area"));
+  window.addEventListener("resize", () => { layout(); if (!busy) render(); });
+  render();
+  if (document.fonts) document.fonts.ready.then(() => { if (!busy) render(); });
+  showTitle(resumed);
+  if (!resumed) save();
+}
+window.claude?.hot?.snapshot(() => ({run, G, muted}));
+if (window.claude?.hot?.ready) window.claude.hot.ready(start);
+else start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
