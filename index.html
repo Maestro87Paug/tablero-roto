@@ -326,6 +326,13 @@
   .foot{align-self:center;width:100%;max-width:300px}
   .foot .big{flex:1;min-width:0;height:46px;font-size:19px}
 
+  /* Tutorial: a hand over what to touch, and room for the frog's longer lines. */
+  .hand{z-index:33}
+  .mark.hand img{left:38%;top:46%;width:58%;height:auto;animation:poke .7s steps(3) infinite}
+  @keyframes poke{50%{transform:translate(-3px,-7px)}}
+  .slot.lead{background:var(--gold);animation:beat .8s steps(4) infinite}
+  .lesson:not(.wide) #msgrow{min-height:74px}
+
   .crownpick{position:absolute;z-index:32;display:flex;justify-content:center;padding:3px 6px;animation:popin .22s cubic-bezier(.3,1.6,.5,1)}
   .crownpick .slot{flex:none;align-items:center}
   .crownpick .slot img{width:82%;margin:0}
@@ -1309,6 +1316,7 @@ Object.assign(ICON_ART, {
   mellizos: ["..ww..cc", ".wwwwcccc", ".wwwwcccc", "..ww..cc", ".wwwwcccc", "..ww..cc", "..ww..cc", ".wwwwcccc", "wwwwwccccc", "wwwwwccccc"],
   aliento: [".rrr.ccc", "rrrrrwccc", "rwrrwwwcc", "rrrwwwccc", "rrrrwwwcc", ".rrrrwcc", "..rrrcc", "...rrc", "....r"],
   contactos: ["yyyyyyyyyyy", "ywwwwwwwwwy", "ywrrwkkkkwy", "ywrrwwwwwwy", "yrrrrkkkwwy", "yrrrrwwwwwy", "ywwwwwwwwwy", "ywkkkkkkkwy", "yyyyyyyyyyy"],
+  hand: ["...ww", "...ww", "...ww", "...ww", "...wwww", "...wwwwww", "ww.wwwwww", "wwwwwwwww", ".wwwwwwww", "..wwwwwww", "..wwwwww", "...rrrrr", "...rrrrr"],
   note: ["....wwwwww", "....wwwwww", "....w....w", "....w....w", "....w....w", "....w....w", ".www..www", "wwww.wwww", "wwww.wwww", ".ww...ww"],
   nonote: ["r...wwwwww", "rr..wwwwww", ".rr.w....w", "..rrw....w", "...rr....w", "....rr...w", ".wwwwrrww", "wwww.wrrw", "wwww.wwrr", ".ww...wwrr"],
   espejo: ["...yyyyy", "..yccccwy", ".yccccwccy", ".ycccwcccy", ".yccwccccy", ".ycwcccccy", "..ycccccy", "...yyyyy", "....ddd", "....ddd", "....ddd"],
@@ -1750,6 +1758,7 @@ const isOver = () => !!(G && G.done) && (run.hearts <= 0 || (G.done.result === "
 
 /* The run lives in this browser. A finished run is cleared, so there is nothing stale to continue. */
 function save(state = G) {
+  if (lesson) return;
   try {
     if (isOver()) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, JSON.stringify({run, G: state}));
@@ -1771,6 +1780,96 @@ function load(data) {
   return true;
 }
 
+/* ===================== tutorial ===================== */
+/* Lessons run on the real board and rules, on a run of their own. The saved one waits in lesson.kept. */
+let lesson = null;
+const seeing = kind => !!sel && sel.kind === kind;
+const LESSONS = [
+  {n: "Capturar", pieces: [["R", "me", 1, 4], ["P", "foe", 1, 1]],
+   say: () => seeing("piece") ? "Las marcas enseñan adónde puede ir. Toca el peón rival para capturarlo." : "Esta es tu torre. Tócala para ver sus movimientos.",
+   point: () => seeing("piece") ? [1, 1] : [1, 4],
+   ok: a => a.x === 1 && a.y === 1, no: "Puedes ir ahí, pero ahora captura el peón: toca su casilla.",
+   done: () => !G.pieces.some(p => p.side === "foe"), end: "¡Bien! Ganas cuando capturas todas las piezas rivales. No hay jaque: el rey es una más."},
+  {n: "Las flechas", pieces: [["N", "me", 2, 4], ["R", "foe", 2, 0], ["B", "foe", 3, 0]], intents: [[2, 2, 4], [3, 1, 2]],
+   say: () => seeing("piece") ? "Punto verde: a salvo. Cruz roja: te la capturan ahí. Elige un punto verde." : "Las flechas rojas son lo que hará el rival después de ti. ¡Van a por tu caballo! Tócalo.",
+   point: () => seeing("piece") ? [4, 3] : [2, 4],
+   ok: a => a.kind === "move" && !danger(G, a), no: "¡Ahí te lo capturan! Elige un punto verde.",
+   done: () => G.turn > 0, end: "¡Esquivado! Mira siempre las flechas antes de mover. Los números dicen el orden."},
+  {n: "El acero", pieces: [["R", "me", 0, 4], ["K", "foe", 0, 1, 1]],
+   say: () => G.pieces.some(p => p.armor) ? "Este rey lleva armadura: aguanta el primer golpe. Atácalo con tu torre." : "¡Armadura rota! Tu torre no se ha movido. Golpea otra vez.",
+   point: () => seeing("piece") ? [0, 1] : [0, 4],
+   ok: a => a.x === 0 && a.y === 1, no: "Ataca al rey: toca su casilla.",
+   done: () => !G.pieces.some(p => p.side === "foe"), end: "¡Cayó! Las piezas de acero siempre necesitan dos golpes."},
+  {n: "La reserva", pieces: [["K", "me", 2, 4], ["P", "foe", 1, 0]], reserve: ["Q"],
+   say: () => seeing("reserve") ? "Elige una casilla marcada para sacarla. Desplegar gasta tu turno." : "Tienes una dama en la reserva. Tócala.",
+   point: () => seeing("reserve") ? [3, 3] : "reserve",
+   ok: a => a.kind === "deploy", no: "Ahora usa la dama de la reserva: tócala primero.",
+   done: () => !G.reserve.length, end: "¡Refuerzos! Las piezas que no caben al empezar esperan en la reserva."},
+  {n: "El derrumbe", pieces: [["B", "me", 0, 4], ["P", "foe", 3, 0]], cracked: ["0,4"],
+   say: () => seeing("piece") ? "Llévalo a cualquier casilla segura." : "¡Esa casilla se agrieta! Caerá al acabar tu turno con lo que tenga encima. Toca tu alfil.",
+   point: () => seeing("piece") ? [2, 2] : [0, 4],
+   ok: a => a.kind === "move" && !danger(G, a), no: "Ahí no está a salvo. Prueba otra casilla.",
+   done: () => G.turn > 0, end: "¡Por los pelos! Tras 4 turnos sin capturas, el tablero empieza a romperse."},
+  {n: "Coronar", pieces: [["P", "me", 2, 1], ["N", "foe", 0, 2]],
+   say: () => seeing("crown") ? "Elige en qué se convierte." : seeing("piece") ? "Un paso más y llega al final." : "Los peones avanzan de uno en uno y capturan en diagonal. Toca el tuyo.",
+   point: () => seeing("crown") ? null : seeing("piece") ? [2, 0] : [2, 1],
+   ok: a => a.kind === "move" && a.y === 0, no: "Lleva el peón a la última fila.",
+   done: () => !!G.crowned, end: "¡Coronado! Al acabar el combate vuelve a ser peón."}
+];
+function setBoard() {
+  run = lesson.kept.run; G = lesson.kept.G; lesson = null; sel = null; note = ""; shownCoins = null;
+  pieceEls.clear(); seen = new Map(); seenHoles = new Set(G.holes); $("board").innerHTML = ""; $("fx").innerHTML = "";
+  $("stage").classList.remove("lesson");
+  render();
+}
+/* finish: where to go after the last lesson. quit: where to go if it is left halfway. */
+function startTutorial(finish, quit) {
+  unlock(); SFX.buy();
+  lesson = {at: -1, kept: {run, G}, finish, quit};
+  run = newRun(); run.items = [];
+  $("stage").classList.add("lesson");
+  nextLesson();
+}
+function nextLesson() {
+  lesson.at++; lesson.won = false; lesson.slip = "";
+  $("fx").querySelectorAll(".banner").forEach(e => e.remove());
+  const L = LESSONS[lesson.at];
+  if (!L) return endTutorial();
+  G = newFight(run); sel = null; note = ""; shownCoins = null;
+  Object.assign(G, {started: true, tiles: {}, reserve: [...(L.reserve || [])], cracked: [...(L.cracked || [])], nextId: 50,
+    pieces: L.pieces.map(([type, side, x, y, armor], i) => ({id: i + 1, type, base: type, side, x, y, armor: armor || 0}))});
+  G.intents = (L.intents || []).map(([id, tx, ty]) => { const p = myPiece(id); return {id, fx: p.x, fy: p.y, tx, ty}; });
+  enterBoard();
+}
+function endTutorial() {
+  openScreen(`<div class="col"><div class="plate sign">¡Ya sabes jugar!</div><div class="panel">
+    <p>Al ganar un combate cobras monedas y pasas por la <b>tienda</b>. Allí se compran gambitos, que son mejoras para toda la partida.</p>
+    <p>Las piezas que te capturan <b>se pierden</b>. Cómpralas de nuevo o recupéralas en el cementerio.</p>
+    <p>Los <b>trucos</b> están junto a la rana: un solo uso y no gastan turno. Cada tres combates te espera un <b>jefe</b> con su propia regla.</p></div></div><div class="col"></div>`);
+  confetti();
+  add($("sheet").children[1], "button", "green big", "¡Entendido!", () => { const go = lesson.finish; setBoard(); go(); });
+}
+function pauseTutorial() {
+  openScreen('<div class="plate sign">Tutorial</div><div class="panel"><p>Tu partida guardada, si la tienes, sigue como estaba.</p></div>');
+  add($("sheet"), "button", "green big", "Seguir", () => { closeScreen(); render(); });
+  add($("sheet"), "button", "big", "Salir del tutorial", () => { const go = lesson.quit; setBoard(); go(); });
+}
+/* The frog's line, and a hand over the thing to touch. */
+const lessonText = () => { const L = LESSONS[lesson.at]; return !L ? "" : lesson.won ? L.end : lesson.slip || L.say(); };
+function drawHand(board) {
+  const L = LESSONS[lesson.at], spot = !L || lesson.won || busy ? null : L.point();
+  if (spot === "reserve") { const b = $("reserve").querySelector(".man"); if (b) b.classList.add("lead"); }
+  if (!Array.isArray(spot)) return;
+  const h = document.createElement("div");
+  h.className = "mark hand"; h.innerHTML = icon("hand"); place(h, spot[0], spot[1]); board.appendChild(h);
+}
+/* After each of the player's turns. */
+function lessonTurn() {
+  if (!LESSONS[lesson.at].done()) return render();
+  lesson.won = true; sel = null;
+  SFX.win(); confetti(30); banner("¡Muy bien!", "", "win"); render();
+}
+
 const myPiece = id => G.pieces.find(p => p.id === id);
 const HOW = {P: "Avanza 1 y captura en diagonal.", N: "Salta en L.", B: "Va en diagonal.", R: "Va en línea recta.", Q: "Va recto y en diagonal.", K: "Da un paso en cualquier dirección."};
 const skinOf = p => p.side === "foe" ? (p.stone ? "stone" : p.armor ? "steel" : p.gold ? "gold" : "foe") : p.ghost ? "ghost" : isProtected(G, p) ? "safe" : "me";
@@ -1788,7 +1887,7 @@ function options() {
     if (sel.id === "cemento") for (const k of [...G.holes, ...G.cracked]) if (!G.water.includes(k)) { const [x, y] = k.split(",").map(Number); map.set(k, {kind: "item", x, y}); }
     return map;
   }
-  if (!G.started || G.skip) return map;
+  if (!G.started || G.skip || (lesson && lesson.won)) return map;
   if (sel.kind === "piece") {
     const p = myPiece(sel.id);
     if (p) for (const [x, y] of moves(G, p)) map.set(key(x, y), {kind: "move", id: p.id, x, y});
@@ -1815,10 +1914,10 @@ function render() {
   const moodNow = f.boss ? 3 : [0, 1, 2, 4, 5][stageNo % 5];
   if (mood !== moodNow) { mood = moodNow; backdrop(mood); $("stage").style.setProperty("--ray", RAYS[mood]); }
   $("stage").style.setProperty("--ray", BOSS_RAY[f.boss] || RAYS[mood]);
-  $("name").textContent = f.n;
-  $("stageNo").textContent = (run.fight + 1) + "/" + runLength(run);
+  $("name").textContent = lesson ? "Tutorial" : f.n;
+  $("stageNo").textContent = lesson ? "Lección " + Math.min(lesson.at + 1, LESSONS.length) + "/" + LESSONS.length : (run.fight + 1) + "/" + runLength(run);
   $("title").classList.toggle("boss", !!f.boss);
-  $("hearts").innerHTML = icon("heart").repeat(Math.max(0, run.hearts));
+  $("hearts").innerHTML = lesson ? "" : icon("heart").repeat(Math.max(0, run.hearts));
   $("hearts").setAttribute("aria-label", run.hearts + " corazones");
   const purse = run.coins + (G.done ? 0 : G.earned);
   $("coins").innerHTML = icon("coin") + purse;
@@ -1924,6 +2023,7 @@ function render() {
   drawArrows(board);
   if (sel && sel.kind === "crown") drawCrown(board);
   drawReserve(f);
+  if (lesson) drawHand(board);
   beast();
   drawItems();
 
@@ -1931,13 +2031,14 @@ function render() {
     : f.boss ? f.n + ": " + f.rule
     : G.started ? "Las flechas rojas son lo que hará el rival después de tu jugada."
     : "Coloca tus piezas: toca una y luego una casilla sin rayas.";
-  say(note || (G.started && fogged(G) ? "La Niebla oculta sus flechas este turno." : hint));
+  say(lesson ? lessonText() : note || (G.started && fogged(G) ? "La Niebla oculta sus flechas este turno." : hint));
   $("dots").innerHTML = Array.from({length: quietLimit(G)}, (_, i) => `<i class="${G.started && i < G.quiet ? "on" : ""}"></i>`).join("");
   $("crumble").classList.toggle("alert", G.cracked.length > 0);
   const go = $("go");
   go.innerHTML = !G.started ? "¡Al ataque!" : G.skip ? "Turno perdido" : G.toll ? `Esperar <small>${icon("coin")}1</small>` : "Esperar";
   go.className = !G.started || G.skip ? "green" : "";
   go.disabled = busy;
+  if (lesson) { go.textContent = lesson.won ? "Siguiente" : "Esperar"; go.className = lesson.won ? "green" : ""; go.disabled = !lesson.won; }
   $("turn").innerHTML = !G.started ? `Piezas <b>${G.pieces.filter(p => p.side === "me").length}/${run.board}</b>` : busy ? "Rival..." : "¡Tu turno!";
 }
 
@@ -1961,6 +2062,12 @@ function drawCrown(board) {
 }
 /* A move that crowns a pawn asks for the piece first. Tapping anywhere else calls it off. */
 function request(action) {
+  if (lesson) {
+    const L = LESSONS[lesson.at];
+    if (lesson.won) return;
+    if (!L.ok(action)) { lesson.slip = L.no; SFX.pick(); return render(); }
+    lesson.slip = "";
+  }
   if (!crowns(G, action)) return act(action);
   sel = {kind: "crown", action}; note = "¡Tu peón corona! Elige su nueva pieza, o toca otra casilla para cancelar.";
   SFX.pick(); render();
@@ -2116,6 +2223,7 @@ function tap(x, y) {
     sel = null; note = "";
   }
   if (!G.started) return setupTap(x, y, p);
+  if (lesson) lesson.slip = "";
   const a = options().get(key(x, y));
   if (a) return request(a);
   if (p) {
@@ -2154,8 +2262,9 @@ function settle(from) {
   if (outcome(g)) return g;
   for (const it of g.intents) { resolveIntent(g, it); if (outcome(g)) return g; }
   g.intents = [];
+  if (lesson) g.quiet = 0;
   endTurn(g);
-  if (!outcome(g)) planEnemy(g);
+  if (!outcome(g) && !lesson) planEnemy(g);
   return g;
 }
 
@@ -2168,7 +2277,7 @@ function spark() {
 async function act(action) {
   busy = true; sel = null; note = "";
   const prey = action.kind === "move" ? at(G, action.x, action.y) : null, before = G.earned;
-  if (prey && !prey.armor) { profile.captures++; run.taken++; }
+  if (prey && !prey.armor && !lesson) { profile.captures++; run.taken++; }
   const {extra} = playerAct(G, action);
   if (action.kind !== "pass") SFX.move();
   spark();
@@ -2196,6 +2305,7 @@ async function act(action) {
   if (!outcome(G)) G = next;
   busy = false;
   spark();
+  if (lesson) return lessonTurn();
   const result = outcome(G);
   render();
   if (result) { busy = true; await wait(500); return conclude(result); }
@@ -2211,6 +2321,7 @@ async function act(action) {
 
 $("go").onclick = () => {
   if (busy) return;
+  if (lesson) { if (lesson.won) { SFX.buy(); nextLesson(); } return; }
   if (!G.started) { sel = null; note = ""; beginFight(G); spark(); SFX.buy(); banner("¡Al ataque!", bossIs(G, "trilero") ? "El Trilero ha barajado tus piezas" : ""); render(); save(); }
   else request({kind: "pass"});
 };
@@ -2252,6 +2363,7 @@ function add(parent, tag, cls, html, fn) {
 }
 
 function announce() {
+  if (lesson) return banner(LESSONS[lesson.at].n, "Lección " + (lesson.at + 1) + " de " + LESSONS.length, "cool");
   const f = fightInfo(run);
   if (f.boss) { banner("¡Jefe! " + f.n, f.rule, "boss"); SFX.lose(); }
   else banner(f.n, "Combate " + (run.fight + 1) + " de " + runLength(run), "cool");
@@ -2492,6 +2604,7 @@ function showHelp(label, back) {
     <p>Las piezas que te capturan <b>se pierden para toda la partida</b>. Puedes comprar otras o recuperarlas en el cementerio de la tienda. Los fantasmas no cuentan.</p>
     <p>Son 5 fases, cada una con su jefe. Tras 4 turnos sin capturas, el tablero empieza a derrumbarse. Los <b>trucos</b> están junto al mensaje: un solo uso y no gastan turno.</p></div></div><div class="col"></div>`);
   add($("sheet").children[1], "button", "green big", label, back);
+  add($("sheet").children[1], "button", "blue big", "Tutorial", () => startTutorial(back, back));
 }
 
 /* ===================== menu and saved game ===================== */
@@ -2522,7 +2635,7 @@ function showMenu() {
   add(pair, "button", "", "Cómo se juega", () => showHelp("Volver", showMenu));
   add(colB, "button", "big", "Partida nueva", () => askNew(showMenu));
 }
-$("menu").onclick = () => { if (!busy && !G.done) { SFX.pick(); showMenu(); } };
+$("menu").onclick = () => { if (lesson) { if (!busy) { SFX.pick(); pauseTutorial(); } } else if (!busy && !G.done) { SFX.pick(); showMenu(); } };
 
 function leave() {
   save(); SFX.pick(); sel = null; note = ""; shopSel = null;
@@ -2540,6 +2653,13 @@ function askNew(back) {
 /* A new run: first the rank, if there is more than one open, and then the wheel. */
 function play(back) {
   unlock(); SFX.buy();
+  if (!profile.helped && profile.tier < 2) {
+    openScreen(`<div class="plate sign">¿Primera vez?</div><div class="panel"><p>El tutorial son ${LESSONS.length} lecciones muy cortas. Podrás repetirlo desde la portada.</p></div>`);
+    const go = () => { profile.helped = true; saveProfile(); begin(1); };
+    add($("sheet"), "button", "green big", "Hacer el tutorial", () => startTutorial(go, back));
+    add($("sheet"), "button", "big", "Ya sé jugar", go);
+    return;
+  }
   if (profile.tier < 2) return begin(1);
   openScreen('<div class="col"><div class="plate sign">Elige rango</div></div><div class="col"></div>');
   const cols = $("sheet").children;
@@ -2567,7 +2687,6 @@ function showWheel(turning) {
   for (const t of run.army) add(reels, "span", "reel", pieceImg(t));
   const go = add(colB, "button", "green big", "¡A luchar!", () => {
     run.wheel = false; SFX.buy(); enterBoard(); save();
-    if (!profile.helped) { profile.helped = true; saveProfile(); showHelp("¡A jugar!", () => { closeScreen(); render(); }); }
   });
   const more = run.rolls > 0 && add(colB, "button", "blue big", "Girar otra vez (" + run.rolls + ")", () => { run.rolls--; run.army = spinWheel(Math.random); rollSquad(true); });
   if (!turning || calm) return;
@@ -2670,9 +2789,10 @@ function showTitle(resumed) {
   });
   if (resumed) add(col, "div", "card saved", `<b>Partida guardada</b><br>${progress()}`);
   if (resumed) add(col, "button", "blue big", "Partida nueva", () => askNew(() => showTitle(true)));
-  const pair = add(col, "div", "choices pair");
-  add(pair, "button", "", "Colección", () => showBook("gambitos", () => showTitle(resumed)));
-  add(pair, "button", "", "Cómo se juega", () => showHelp("Volver", () => showTitle(resumed)));
+  const home = () => showTitle(resumed), learn = add(col, "div", "choices pair"), pair = add(col, "div", "choices pair");
+  add(learn, "button", "", "Tutorial", () => startTutorial(home, home));
+  add(learn, "button", "", "Cómo se juega", () => showHelp("Volver", home));
+  add(pair, "button", "", "Colección", () => showBook("gambitos", home));
   tuneButton(pair);
 }
 
@@ -2688,7 +2808,7 @@ function start(data) {
   if (document.fonts) document.fonts.ready.then(() => { if (!busy) render(); });
   showTitle(resumed);
 }
-window.claude?.hot?.snapshot(() => ({run, G}));
+window.claude?.hot?.snapshot(() => lesson ? lesson.kept : ({run, G}));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start);
 else start(window.claude?.hot?.data ?? {});
 </script>

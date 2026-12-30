@@ -8,6 +8,8 @@ El rival enseña con flechas su próxima jugada: cada turno es un puzle. Gana qu
 
 Abre `index.html` en el navegador. No necesita instalación, compilación ni internet: la tipografía va dentro del archivo.
 
+La primera vez ofrece un tutorial jugable de seis lecciones. Se puede repetir desde la portada y no toca la partida guardada.
+
 La partida se guarda sola en el navegador tras cada jugada, cada compra y cada pieza colocada. Se puede cerrar en cualquier momento y pulsar **¡Continuar!** al volver. Hay una sola partida guardada por navegador y dirección: la del archivo local y la de la web son distintas. Los rangos, los logros y la colección se guardan aparte, en el mismo sitio. Si se borran los datos del navegador, se pierde todo.
 
 ## Créditos

@@ -82,6 +82,8 @@ Cada uno se abre completando una partida en el anterior y mantiene sus reglas.
 
 Colección (gambitos, objetos y jefes), 19 logros y 8 tableros de colores. Música por escena, con su propio botón aparte del de efectos, y ritmo rápido en el menú.
 
+**Tutorial.** Seis lecciones sobre el tablero real: capturar, flechas, acero, reserva, derrumbe y coronar. Se ofrece antes de la primera partida y se repite desde la portada o la ayuda. Usa una partida aparte que nunca se guarda.
+
 ## 9. Lo que el original tiene y aquí no
 
 Unos 135 gambitos más, varios modificadores de rango (cerrojos, promociones de pago, gambitos que caducan) y el modo de rival mejorado.
